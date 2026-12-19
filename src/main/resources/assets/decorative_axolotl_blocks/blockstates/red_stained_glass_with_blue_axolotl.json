@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minecraft:block/red_stained_glass"
+    },
+    "facing=south": {
+      "model": "minecraft:block/red_stained_glass"
+    },
+    "facing=east": {
+      "model": "minecraft:block/red_stained_glass"
+    },
+    "facing=west": {
+      "model": "minecraft:block/red_stained_glass"
+    }
+  }
+}

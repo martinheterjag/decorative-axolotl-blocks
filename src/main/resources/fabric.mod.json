@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "id": "decorative_axolotl_blocks",
+ "version": "${version}",
+ "name": "Decorative Axolotl Blocks",
+ "description": "Put stuffed axolotls in glass and stained glass blocks: every axolotl colour, adult and baby.",
+ "authors": [
+  "martinheterjag"
+ ],
+ "license": "MIT",
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "decorativeaxolotlblocks.DecorativeAxolotlBlocks"
+  ],
+  "client": [
+   "decorativeaxolotlblocks.client.DecorativeAxolotlBlocksClient"
+  ]
+ },
+ "depends": {
+  "fabricloader": ">=0.19.5",
+  "minecraft": "~26.3",
+  "java": ">=25",
+  "fabric-api": "*"
+ },
+ "mixins": [
+  "decorative_axolotl_blocks.mixins.json"
+ ]
+}

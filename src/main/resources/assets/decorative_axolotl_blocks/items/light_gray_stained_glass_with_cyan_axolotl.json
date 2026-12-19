@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "minecraft:block/light_gray_stained_glass"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "minecraft:block/light_gray_stained_glass",
+        "model": {
+          "type": "decorative_axolotl_blocks:stuffed_axolotl",
+          "variant": "cyan"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:black_stained_glass_with_baby_lucy_axolotl"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ],
+  "random_sequence": "decorative_axolotl_blocks:blocks/black_stained_glass_with_baby_lucy_axolotl"
+}
