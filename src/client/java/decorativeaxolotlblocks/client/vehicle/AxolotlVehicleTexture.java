@@ -20,7 +20,7 @@ import net.minecraft.world.entity.animal.axolotl.Axolotl;
  * <p>The left part is the vehicle's own texture recoloured with the axolotl's skin: every pixel keeps
  * the vehicle's light and shade, but takes its colour from the axolotl's back. Boat paddles are kept
  * as they are. The right part ({@link VehicleKind#axolotlU} onwards) is a copy of the axolotl texture,
- * for the head, gills, legs and tail.
+ * for the head, gills, legs and tail, with both sides of the flat parts textured.
  */
 public class AxolotlVehicleTexture extends ReloadableTexture {
 	/** The axolotl's back (the top face of its body cube) in the 64x64 axolotl texture. */
@@ -28,6 +28,19 @@ public class AxolotlVehicleTexture extends ReloadableTexture {
 	private static final int SKIN_V = 11;
 	private static final int SKIN_W = 8;
 	private static final int SKIN_H = 10;
+
+	/**
+	 * Flat parts of the axolotl model ({u, v, width, height} of the textured face, then u of the face on
+	 * the other side). The vanilla texture leaves the other side empty, as vanilla draws the textured face
+	 * from both sides. Axolotl vehicles cull back faces to avoid flicker, so the empty side gets a mirrored
+	 * copy of the textured one: the tail, the top gills and the left and right gills.
+	 */
+	private static final int[][] FLAT_FACES = {
+		{2, 31, 12, 5, 14},
+		{3, 37, 8, 3, 11},
+		{0, 40, 3, 7, 3},
+		{11, 40, 3, 7, 14},
+	};
 
 	private final VehicleKind kind;
 	private final Axolotl.Variant variant;
@@ -72,6 +85,10 @@ public class AxolotlVehicleTexture extends ReloadableTexture {
 					out.setPixel(vehicleW * scale + x, y, axolotl.getPixel(x * axolotl.getWidth() / (64 * scale), y * axolotl.getHeight() / (64 * scale)));
 				}
 			}
+			int axolotlX = vehicleW * scale;
+			for (int[] face : FLAT_FACES) {
+				mirrorIfEmpty(out, axolotlX + face[0] * scale, face[1] * scale, face[2] * scale, face[3] * scale, axolotlX + face[4] * scale);
+			}
 			return new TextureContents(out, null);
 		}
 	}
@@ -79,6 +96,22 @@ public class AxolotlVehicleTexture extends ReloadableTexture {
 	private static NativeImage read(ResourceManager resources, Identifier id) throws IOException {
 		try (InputStream in = resources.getResourceOrThrow(id).open()) {
 			return NativeImage.read(in);
+		}
+	}
+
+	/** Copies the face at {@code u} mirrored left to right onto the face at {@code targetU}, if that one is fully transparent. */
+	private static void mirrorIfEmpty(NativeImage image, int u, int v, int width, int height, int targetU) {
+		for (int y = v; y < v + height; y++) {
+			for (int x = targetU; x < targetU + width; x++) {
+				if (ARGB.alpha(image.getPixel(x, y)) > 0) {
+					return;
+				}
+			}
+		}
+		for (int y = v; y < v + height; y++) {
+			for (int x = 0; x < width; x++) {
+				image.setPixel(targetU + x, y, image.getPixel(u + width - 1 - x, y));
+			}
 		}
 	}
 

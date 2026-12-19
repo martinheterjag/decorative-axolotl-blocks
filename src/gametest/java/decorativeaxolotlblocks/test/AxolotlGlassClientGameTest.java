@@ -192,6 +192,10 @@ public class AxolotlGlassClientGameTest implements FabricClientGameTest {
 		server.runCommand("tp @p -1.5 -58.4 35.0 -30 25");
 		context.waitTicks(20);
 		context.takeScreenshot("axolotl_boat");
+		// The other side, to check that the flat tail and gills are drawn from both sides.
+		server.runCommand("tp @p 2.5 -58.4 40.5 150 25");
+		context.waitTicks(20);
+		context.takeScreenshot("axolotl_vehicles_other_side");
 	}
 
 	/** Summons a vanilla vehicle, uses a bucket of axolotl on it like a player would and checks what it became. */
