@@ -6,6 +6,7 @@ metal axolotl statues.
 - Put any axolotl, adult or baby, inside a vanilla glass or stained glass block:
   170 decorative blocks in every axolotl colour and all 17 glass colours.
 - Craft gold, iron or copper axolotl statues on a quartz pedestal.
+- Ride axolotl minecarts and axolotl boats in every axolotl colour.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
 ![Stuffed axolotls in stained glass](docs/stained_glass.png)
@@ -51,6 +52,21 @@ M M M     A = Bucket of Axolotl
   iron on copper.
 - The statue's textures are built from the vanilla block textures, so they follow resource packs too.
 
+## Axolotl minecarts and boats
+
+Use a **Bucket of Axolotl** on a minecart or a boat. It turns into an axolotl minecart or axolotl
+boat in that axolotl's colour, with the axolotl's skin, head, gills, legs and tail, and you get a
+water bucket back. Boats keep their wooden paddles.
+
+![Axolotl minecarts and boats](docs/axolotl_vehicles.png)
+
+- They ride, roll and float like the vanilla minecart and boat, and drop themselves when broken.
+- Any wood boat and the bamboo raft become the same axolotl boat. Chest boats and chest, furnace,
+  hopper and TNT minecarts are left alone, so nothing inside them is lost.
+- Using another colour of axolotl bucket on an axolotl minecart or boat changes its colour.
+- Their textures are built from the vanilla minecart, oak boat and axolotl textures, so they follow
+  resource packs.
+
 ## Block ids
 
 | Block | Id |
@@ -58,6 +74,8 @@ M M M     A = Bucket of Axolotl
 | Glass with an adult axolotl | `decorative_axolotl_blocks:<glass>_with_<variant>_axolotl` |
 | Glass with a baby axolotl | `decorative_axolotl_blocks:<glass>_with_baby_<variant>_axolotl` |
 | Axolotl statues | `decorative_axolotl_blocks:golden_axolotl_statue`, `iron_axolotl_statue`, `copper_axolotl_statue` |
+| Axolotl minecart (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_minecart` |
+| Axolotl boat (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_boat` |
 
 - `<glass>` is `glass` or `<dye>_stained_glass`, e.g. `red_stained_glass` or `light_blue_stained_glass`.
 - `<variant>` is the vanilla axolotl variant: `lucy` (pink), `wild` (brown), `gold`, `cyan` or `blue`.
@@ -101,7 +119,8 @@ org.gradle.java.installations.paths=/path/to/jdk-25
 
 `src/gametest` contains an automated client test. It starts the game, fills a stained glass
 block with a bucket of axolotl, places every kind of axolotl glass, checks the statue recipes,
-places a statue of each metal, stands on one, removes it, and saves screenshots to
+places a statue of each metal, stands on one, removes it, turns a minecart and a boat into axolotl
+ones with buckets, and saves screenshots to
 `build/run/clientGameTest/screenshots/`:
 
 ```sh
@@ -113,4 +132,4 @@ The test code is not included in the mod jar.
 ## License
 
 [MIT](LICENSE). Minecraft and its assets belong to Mojang; this mod only references the vanilla
-glass, metal, diamond, quartz and axolotl models and textures at runtime and does not include them.
+glass, metal, diamond, quartz, minecart, boat and axolotl models and textures at runtime and does not include them.

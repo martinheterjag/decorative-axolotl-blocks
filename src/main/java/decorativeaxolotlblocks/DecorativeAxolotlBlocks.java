@@ -1,5 +1,8 @@
 package decorativeaxolotlblocks;
 
+import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
+import decorativeaxolotlblocks.vehicle.VehicleConversion;
+
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 
@@ -14,5 +17,7 @@ public class DecorativeAxolotlBlocks implements ModInitializer {
 	public void onInitialize() {
 		ModBlocks.register();
 		GlassFilling.register();
+		AxolotlVehicles.register();
+		VehicleConversion.register();
 	}
 }

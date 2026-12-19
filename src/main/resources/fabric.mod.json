@@ -3,7 +3,7 @@
  "id": "decorative_axolotl_blocks",
  "version": "${version}",
  "name": "Decorative Axolotl Blocks",
- "description": "Put stuffed axolotls in glass and stained glass blocks: every axolotl colour, adult and baby.",
+ "description": "Put stuffed axolotls in glass and stained glass blocks, build metal axolotl statues, and ride axolotl minecarts and boats.",
  "authors": [
   "martinheterjag"
  ],
@@ -24,6 +24,10 @@
   "fabric-api": "*"
  },
  "mixins": [
-  "decorative_axolotl_blocks.mixins.json"
+  "decorative_axolotl_blocks.mixins.json",
+  {
+   "config": "decorative_axolotl_blocks.client.mixins.json",
+   "environment": "client"
+  }
  ]
 }

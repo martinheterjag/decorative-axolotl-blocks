@@ -6,6 +6,14 @@ import java.util.Map;
 import decorativeaxolotlblocks.CaseGlass;
 import decorativeaxolotlblocks.DecorativeAxolotlBlocks;
 import decorativeaxolotlblocks.StatueMaterial;
+import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.axolotl.Axolotl;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.AABB;
+
 import decorativeaxolotlblocks.ModBlocks;
 import decorativeaxolotlblocks.block.AxolotlGlassBlock;
 import decorativeaxolotlblocks.block.AxolotlStatueBlock;
@@ -90,6 +98,7 @@ public class AxolotlGlassClientGameTest implements FabricClientGameTest {
 			context.takeScreenshot("stained_glass");
 
 			testStatues(context, server);
+			testVehicles(context, server);
 		}
 	}
 
@@ -156,6 +165,56 @@ public class AxolotlGlassClientGameTest implements FabricClientGameTest {
 		boolean gone = server.computeOnServer(s -> !s.overworld().getBlockState(origin).is(ModBlocks.AXOLOTL_STATUES.get(StatueMaterial.GOLD)));
 		if (!gone) {
 			throw new AssertionError("Statue origin is still there after removing a part");
+		}
+	}
+
+	/** Turns a vanilla minecart and boat into axolotl ones with buckets, then shows every colour. */
+	private static void testVehicles(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("fill -14 -60 24 14 -50 44 air");
+		server.runCommand("kill @e[type=!player]");
+		convert(context, server, "minecraft:minecart", new BlockPos(0, -60, 28), "blue", AxolotlVehicles.MINECARTS.get(Axolotl.Variant.BLUE));
+		convert(context, server, "minecraft:oak_boat", new BlockPos(4, -60, 28), "gold", AxolotlVehicles.BOATS.get(Axolotl.Variant.GOLD));
+		server.runCommand("kill @e[type=!player]");
+
+		Axolotl.Variant[] variants = Axolotl.Variant.values();
+		for (int i = 0; i < variants.length; i++) {
+			int x = -8 + i * 4;
+			String name = variants[i].getSerializedName();
+			server.runCommand("summon decorative_axolotl_blocks:" + name + "_axolotl_minecart " + (x + 0.5) + " -60 32.5 {Rotation:[90f,0f]}");
+			server.runCommand("summon decorative_axolotl_blocks:" + name + "_axolotl_boat " + (x + 0.5) + " -60 37.5 {Rotation:[90f,0f]}");
+		}
+		server.runCommand("tp @p 0.5 -55.5 25.5 0 30");
+		context.waitTicks(40);
+		context.takeScreenshot("axolotl_vehicles");
+		server.runCommand("tp @p -1.5 -58.6 30.0 -30 25");
+		context.waitTicks(20);
+		context.takeScreenshot("axolotl_minecart");
+		server.runCommand("tp @p -1.5 -58.4 35.0 -30 25");
+		context.waitTicks(20);
+		context.takeScreenshot("axolotl_boat");
+	}
+
+	/** Summons a vanilla vehicle, uses a bucket of axolotl on it like a player would and checks what it became. */
+	private static void convert(ClientGameTestContext context, TestServerContext server, String vanillaType, BlockPos pos, String variant,
+			EntityType<?> expected) {
+		server.runCommand("summon " + vanillaType + " " + (pos.getX() + 0.5) + " " + pos.getY() + " " + (pos.getZ() + 0.5));
+		server.runCommand("tp @p " + (pos.getX() + 0.5) + " -60 " + (pos.getZ() - 1.5) + " 0 30");
+		server.runCommand("item replace entity @p hotbar.5 with minecraft:axolotl_bucket[minecraft:axolotl/variant=\"" + variant + "\"]");
+		context.getInput().pressKey(options -> options.keyHotbarSlots[5]);
+		context.waitTicks(10);
+		context.getInput().lookAt(pos);
+		context.waitTicks(5);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitTicks(10);
+		AABB area = new AABB(pos).inflate(1.5);
+		long converted = server.computeOnServer(s -> s.overworld().getEntitiesOfClass(Entity.class, area).stream()
+			.filter(e -> e.getType() == expected).count());
+		long vanilla = server.computeOnServer(s -> s.overworld().getEntitiesOfClass(Entity.class, area).stream()
+			.filter(e -> BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals(vanillaType)).count());
+		boolean waterBucket = server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().getInventory().getItem(5).is(Items.WATER_BUCKET));
+		if (converted != 1 || vanilla != 0 || !waterBucket) {
+			throw new AssertionError(vanillaType + " was not converted to " + expected + ": converted=" + converted + ", vanilla=" + vanilla
+				+ ", water bucket=" + waterBucket);
 		}
 	}
 }

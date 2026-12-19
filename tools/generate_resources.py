@@ -74,6 +74,7 @@ def main():
                 sv[f'block.{NS}.{name}'] = f'{glass_sv} med {var_sv} {"axolotlunge" if baby else "axolotl"}'
 
     axolotl_statues(en, sv)
+    axolotl_vehicles(en, sv)
 
     write(f'{A}/lang/en_us.json', en)
     write(f'{A}/lang/sv_se.json', sv)
@@ -132,6 +133,25 @@ def axolotl_statues(en, sv):
         sv[f'block.{NS}.{name}'] = sv_name
     for tag, values in tool_tags.items():
         write(f'{R}/data/minecraft/tags/block/{tag}.json', {'replace': False, 'values': values})
+
+
+# Tint for the vehicle item icons, multiplied with the vanilla minecart and birch boat sprites.
+VARIANT_TINTS = {'lucy': 0xFFB7D5, 'wild': 0xB0876A, 'gold': 0xFFD25A, 'cyan': 0xD8F4FA, 'blue': 0x7E8FFF}
+
+
+def axolotl_vehicles(en, sv):
+    """Axolotl minecarts and boats: entities drawn in code, items use a tinted vanilla sprite."""
+    for kind, sprite, en_kind, sv_kind in [('minecart', 'minecraft:item/minecart', 'Minecart', 'gruvvagn'),
+                                           ('boat', 'minecraft:item/birch_boat', 'Boat', 'båt')]:
+        write(f'{A}/models/item/axolotl_{kind}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': sprite}})
+        for variant, colour_en, colour_sv in VARIANTS:
+            name = f'{variant}_axolotl_{kind}'
+            write(f'{A}/items/{name}.json', {'model': {
+                'type': 'minecraft:model', 'model': f'{NS}:item/axolotl_{kind}',
+                'tints': [{'type': 'minecraft:constant', 'value': VARIANT_TINTS[variant]}]}})
+            for prefix in ['item', 'entity']:
+                en[f'{prefix}.{NS}.{name}'] = f'{colour_en} Axolotl {en_kind}'
+                sv[f'{prefix}.{NS}.{name}'] = f'Axolotl{sv_kind} ({colour_sv})'
 
 
 if __name__ == '__main__':

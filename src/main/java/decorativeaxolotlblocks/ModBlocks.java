@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
 import decorativeaxolotlblocks.block.AxolotlGlassBlock;
 import decorativeaxolotlblocks.block.AxolotlGlassBlockEntity;
 import decorativeaxolotlblocks.block.AxolotlStatueBlock;
@@ -106,6 +107,8 @@ public final class ModBlocks {
 			.icon(() -> new ItemStack(get(CaseGlass.CLEAR, Axolotl.Variant.LUCY, false)))
 			.displayItems((params, output) -> {
 				AXOLOTL_STATUES.values().forEach(output::accept);
+				AxolotlVehicles.MINECART_ITEMS.values().forEach(output::accept);
+				AxolotlVehicles.BOAT_ITEMS.values().forEach(output::accept);
 				ALL.forEach(output::accept);
 			})
 			.build();
