@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "M": "minecraft:copper_block",
+    "A": "minecraft:axolotl_bucket"
+  },
+  "pattern": [
+    "MMM",
+    "MAM",
+    "MMM"
+  ],
+  "result": {
+    "id": "decorative_axolotl_blocks:copper_axolotl_statue"
+  }
+}

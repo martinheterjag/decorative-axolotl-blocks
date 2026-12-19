@@ -15,9 +15,16 @@ public class StuffedAdultAxolotlModel extends AdultAxolotlModel {
 
 	private final ModelPart head;
 	private final ModelPart tail;
+	private final float tailCurl;
 
 	public StuffedAdultAxolotlModel(final ModelPart root) {
+		this(root, TAIL_CURL);
+	}
+
+	/** @param tailCurl sideways tail rotation in radians; 0 for a straight tail */
+	public StuffedAdultAxolotlModel(final ModelPart root, final float tailCurl) {
 		super(root);
+		this.tailCurl = tailCurl;
 		ModelPart body = root.getChild("body");
 		this.head = body.getChild("head");
 		this.tail = body.getChild("tail");
@@ -29,6 +36,6 @@ public class StuffedAdultAxolotlModel extends AdultAxolotlModel {
 		this.head.xRot = 0.0F;
 		this.head.yRot = 0.0F;
 		this.head.zRot = 0.0F;
-		this.tail.yRot = TAIL_CURL;
+		this.tail.yRot = tailCurl;
 	}
 }

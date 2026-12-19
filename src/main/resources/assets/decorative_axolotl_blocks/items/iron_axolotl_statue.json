@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "minecraft:block/iron_block",
+    "model": {
+      "type": "decorative_axolotl_blocks:axolotl_statue",
+      "material": "iron"
+    }
+  }
+}

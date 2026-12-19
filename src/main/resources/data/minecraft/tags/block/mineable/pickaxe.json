@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "decorative_axolotl_blocks:golden_axolotl_statue",
+    "decorative_axolotl_blocks:iron_axolotl_statue",
+    "decorative_axolotl_blocks:copper_axolotl_statue"
+  ]
+}

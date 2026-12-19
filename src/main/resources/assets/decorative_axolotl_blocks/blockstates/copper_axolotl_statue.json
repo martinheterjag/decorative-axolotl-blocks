@@ -1,0 +1,20 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "pedestal"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/axolotl_statue_pedestal"
+      }
+    },
+    {
+      "when": {
+        "part": "head|body|tail"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/copper_axolotl_statue"
+      }
+    }
+  ]
+}

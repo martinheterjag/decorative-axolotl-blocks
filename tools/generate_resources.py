@@ -49,7 +49,8 @@ def loot(name):
 
 
 def main():
-    for folder in [f'{A}/blockstates', f'{A}/items', f'{A}/models', f'{D}/loot_table/blocks']:
+    for folder in [f'{A}/blockstates', f'{A}/items', f'{A}/models', f'{D}/loot_table/blocks', f'{D}/recipe',
+                   f'{R}/data/minecraft/tags/block']:
         shutil.rmtree(folder, ignore_errors=True)
     en = {f'itemGroup.{NS}': 'Decorative Axolotl Blocks'}
     sv = {f'itemGroup.{NS}': 'Dekorativa axolotlblock'}
@@ -72,9 +73,65 @@ def main():
                 en[f'block.{NS}.{name}'] = f'{glass_en} with {"Baby " if baby else ""}{var_en} Axolotl'
                 sv[f'block.{NS}.{name}'] = f'{glass_sv} med {var_sv} {"axolotlunge" if baby else "axolotl"}'
 
+    axolotl_statues(en, sv)
+
     write(f'{A}/lang/en_us.json', en)
     write(f'{A}/lang/sv_se.json', sv)
     print(f'{len(en) - 1} blocks')
+
+
+# (block id, metal block, English name, Swedish name, vanilla tool tier tag of the metal block)
+STATUES = [
+    ('golden_axolotl_statue', 'gold_block', 'Golden Axolotl Statue', 'Gyllene axolotlstaty', 'needs_iron_tool'),
+    ('iron_axolotl_statue', 'iron_block', 'Iron Axolotl Statue', 'Axolotlstaty i järn', 'needs_stone_tool'),
+    ('copper_axolotl_statue', 'copper_block', 'Copper Axolotl Statue', 'Axolotlstaty i koppar', 'needs_stone_tool'),
+]
+
+
+def axolotl_statues(en, sv):
+    """Statues: a one block quartz pedestal (block model), with the axolotl drawn on top by a block entity renderer."""
+    # The quartz pedestal, smooth quartz with chiseled quartz bands at top and bottom.
+    pedestal = f'{NS}:block/axolotl_statue_pedestal'
+    chiseled = lambda v: {'uv': v, 'texture': '#chiseled'}
+    smooth = lambda v: {'uv': v, 'texture': '#smooth'}
+    write(f'{A}/models/block/axolotl_statue_pedestal.json', {
+        'parent': 'minecraft:block/block',
+        'textures': {'particle': 'minecraft:block/quartz_block_bottom', 'smooth': 'minecraft:block/quartz_block_bottom',
+                     'chiseled': 'minecraft:block/chiseled_quartz_block', 'chiseled_end': 'minecraft:block/chiseled_quartz_block_top'},
+        'elements': [
+            {'from': [0, 0, 0], 'to': [16, 3, 16], 'faces': {
+                'down': {'uv': [0, 0, 16, 16], 'texture': '#chiseled_end', 'cullface': 'down'},
+                **{d: {**chiseled([0, 13, 16, 16]), 'cullface': d} for d in DIRECTIONS}}},
+            {'from': [0, 3, 0], 'to': [16, 13, 16], 'faces': {
+                **{d: {**smooth([0, 3, 16, 13]), 'cullface': d} for d in DIRECTIONS}}},
+            {'from': [0, 13, 0], 'to': [16, 16, 16], 'faces': {
+                'up': {**smooth([0, 0, 16, 16]), 'cullface': 'up'},
+                **{d: {**chiseled([0, 0, 16, 3]), 'cullface': d} for d in DIRECTIONS}}},
+        ]})
+    tool_tags = {'mineable/pickaxe': []}
+    for name, metal, en_name, sv_name, tier in STATUES:
+        material = name.split('_')[0].replace('golden', 'gold')
+        # Head, body and tail parts: invisible (the axolotl is drawn by a block entity renderer); only used for breaking particles.
+        write(f'{A}/models/block/{name}.json', {'textures': {'particle': f'minecraft:block/{metal}'}})
+        write(f'{A}/blockstates/{name}.json', {'multipart': [
+            {'when': {'part': 'pedestal'}, 'apply': {'model': pedestal}},
+            {'when': {'part': 'head|body|tail'}, 'apply': {'model': f'{NS}:block/{name}'}}]})
+        write(f'{A}/items/{name}.json', {'model': {
+            'type': 'minecraft:special', 'base': f'minecraft:block/{metal}',
+            'model': {'type': f'{NS}:axolotl_statue', 'material': material}}})
+        # Drops are handled in code (one statue for the whole statue), so there is no loot table.
+        write(f'{D}/recipe/{name}.json', {
+            'type': 'minecraft:crafting_shaped', 'category': 'building',
+            'key': {'M': f'minecraft:{metal}', 'A': 'minecraft:axolotl_bucket'},
+            'pattern': ['MMM', 'MAM', 'MMM'],
+            'result': {'id': f'{NS}:{name}'}})
+        # Mined like its metal block: pickaxe of the same tier.
+        tool_tags['mineable/pickaxe'].append(f'{NS}:{name}')
+        tool_tags.setdefault(tier, []).append(f'{NS}:{name}')
+        en[f'block.{NS}.{name}'] = en_name
+        sv[f'block.{NS}.{name}'] = sv_name
+    for tag, values in tool_tags.items():
+        write(f'{R}/data/minecraft/tags/block/{tag}.json', {'replace': False, 'values': values})
 
 
 if __name__ == '__main__':
