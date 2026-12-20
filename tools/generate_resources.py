@@ -79,6 +79,7 @@ def main():
     axolotl_clothing(en, sv)
     axolotl_head_blocks(en, sv)
     axolotl_beds(en, sv)
+    axolotl_cushions(en, sv)
 
     write(f'{A}/lang/en_us.json', en)
     write(f'{A}/lang/sv_se.json', sv)
@@ -417,6 +418,20 @@ def axolotl_beds(en, sv):
     # Beds tag: sleeping cats, villagers sleeping in them, and so on.
     write(f'{R}/data/minecraft/tags/block/beds.json', {'replace': False, 'values': beds})
     write(f'{R}/data/minecraft/tags/item/beds.json', {'replace': False, 'values': beds})
+
+
+# The vanilla cushion icon closest in colour to each axolotl.
+CUSHION_ICONS = {'lucy': 'pink', 'wild': 'brown', 'gold': 'yellow', 'cyan': 'light_blue', 'blue': 'blue'}
+
+
+def axolotl_cushions(en, sv):
+    """Axolotl cushions: entities drawn by the mod; the item shows the vanilla cushion of the nearest colour."""
+    for variant, colour_en, colour_sv in VARIANTS:
+        name = f'{variant}_axolotl_cushion'
+        write(f'{A}/items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'minecraft:item/{CUSHION_ICONS[variant]}_cushion'}})
+        for key in (f'item.{NS}.{name}', f'entity.{NS}.{name}'):
+            en[key] = f'{colour_en} Axolotl Cushion'
+            sv[key] = f'Axolotlkudde ({colour_sv})'
 
 
 if __name__ == '__main__':

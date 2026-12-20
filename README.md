@@ -10,6 +10,7 @@ metal axolotl statues.
 - Dress up in axolotl clothing: a hood, a sweater, pants and slippers.
 - Build with axolotl head blocks in every axolotl colour.
 - Sleep in axolotl beds: empty a bucket of axolotl on any bed.
+- Sit on axolotl cushions: empty a bucket of axolotl on any cushion.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
 ![Stuffed axolotls in stained glass](docs/stained_glass.png)
@@ -132,6 +133,19 @@ Axolotl beds work like any other
 bed: sleep in them, set your spawn point in them, break them to pick them up. Someone sleeping
 in the bed must get out of it before you can change the blanket.
 
+## Axolotl cushions
+
+Empty a **Bucket of Axolotl** on a placed cushion of any colour (or on an axolotl cushion) to turn
+it into an axolotl cushion in the colour of the axolotl in the bucket. You get the empty bucket back.
+
+![Axolotl cushions](docs/axolotl_cushions.png)
+
+- A soft, flat axolotl: its face towards whoever placed it, gills standing up, legs lying flat
+  beside it and the tail out behind.
+- It is a vanilla cushion in every other way: use it to sit on it, sneak to get up, hit it to pick
+  it up. Placing one from your hand puts it on the block you click, as with vanilla cushions.
+- Someone sitting on the cushion must get up before you can change it.
+
 ## Block ids
 
 | Block | Id |
@@ -143,6 +157,7 @@ in the bed must get out of it before you can change the blanket.
 | Axolotl boat (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_boat` |
 | Axolotl head block | `decorative_axolotl_blocks:<variant>_axolotl_head_block` |
 | Axolotl bed | `decorative_axolotl_blocks:<variant>_axolotl_bed`, `<variant>_baby_axolotl_bed` |
+| Axolotl cushion (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_cushion` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
 
 - `<glass>` is `glass` or `<dye>_stained_glass`, e.g. `red_stained_glass` or `light_blue_stained_glass`.
@@ -188,7 +203,7 @@ org.gradle.java.installations.paths=/path/to/jdk-25
 `src/gametest` contains an automated client test. It starts the game, fills a stained glass
 block with a bucket of axolotl, places every kind of axolotl glass, checks the statue recipes,
 places a statue of each metal, stands on one, removes it, turns a minecart and a boat into axolotl
-ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, crafts head blocks, empties buckets on beds, and saves screenshots to
+ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, crafts head blocks, empties buckets on beds and a cushion, sits on a cushion, and saves screenshots to
 `build/run/clientGameTest/screenshots/`:
 
 ```sh

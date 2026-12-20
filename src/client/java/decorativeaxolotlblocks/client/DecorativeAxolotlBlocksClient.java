@@ -13,6 +13,10 @@ import decorativeaxolotlblocks.client.vehicle.AxolotlVehicleTexture;
 import decorativeaxolotlblocks.client.vehicle.VehicleKind;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
 import decorativeaxolotlblocks.client.clothing.ClothingModels;
+import decorativeaxolotlblocks.client.cushion.AxolotlCushionModel;
+import decorativeaxolotlblocks.client.cushion.AxolotlCushionRenderer;
+import decorativeaxolotlblocks.client.cushion.AxolotlCushionTexture;
+import decorativeaxolotlblocks.cushions.AxolotlCushions;
 import decorativeaxolotlblocks.client.clothing.ClothingTextures;
 import decorativeaxolotlblocks.client.clothing.GeneratedTexture;
 import decorativeaxolotlblocks.client.clothing.HoodRenderer;
@@ -43,6 +47,11 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 		registerVehicles();
 		registerClothing();
 		AxolotlBedColors.register();
+		ModelLayerLocation cushionLayer = new ModelLayerLocation(DecorativeAxolotlBlocks.id("axolotl_cushion"), "main");
+		ModelLayerRegistry.registerModelLayer(cushionLayer, AxolotlCushionModel::createLayer);
+		for (Axolotl.Variant variant : Axolotl.Variant.values()) {
+			EntityRendererRegistry.register(AxolotlCushions.TYPES.get(variant), context -> new AxolotlCushionRenderer(context, cushionLayer, variant));
+		}
 		// Statue textures are generated from the metal block textures; the texture manager rebuilds them on every resource reload.
 		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
 			Set<String> blocks = new LinkedHashSet<>();
@@ -57,6 +66,7 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 				registerTexture(client, ClothingTextures.armorTexture("humanoid", variant), r -> ClothingTextures.sweater(r, variant));
 				registerTexture(client, ClothingTextures.armorTexture("humanoid_leggings", variant), r -> ClothingTextures.pants(r, variant));
 				registerTexture(client, ClothingTextures.hoodTexture(variant), r -> ClothingTextures.hood(r, variant));
+				registerTexture(client, AxolotlCushionTexture.id(variant), r -> AxolotlCushionTexture.paint(r, variant));
 				for (VehicleKind kind : VehicleKind.values()) {
 					client.getTextureManager().registerAndLoad(AxolotlVehicleTexture.id(kind, variant), new AxolotlVehicleTexture(kind, variant));
 				}
