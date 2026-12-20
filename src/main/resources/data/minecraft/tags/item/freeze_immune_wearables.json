@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "decorative_axolotl_blocks:lucy_axolotl_hood",
+    "decorative_axolotl_blocks:wild_axolotl_hood",
+    "decorative_axolotl_blocks:gold_axolotl_hood",
+    "decorative_axolotl_blocks:cyan_axolotl_hood",
+    "decorative_axolotl_blocks:blue_axolotl_hood",
+    "decorative_axolotl_blocks:lucy_axolotl_sweater",
+    "decorative_axolotl_blocks:wild_axolotl_sweater",
+    "decorative_axolotl_blocks:gold_axolotl_sweater",
+    "decorative_axolotl_blocks:cyan_axolotl_sweater",
+    "decorative_axolotl_blocks:blue_axolotl_sweater",
+    "decorative_axolotl_blocks:lucy_axolotl_pants",
+    "decorative_axolotl_blocks:wild_axolotl_pants",
+    "decorative_axolotl_blocks:gold_axolotl_pants",
+    "decorative_axolotl_blocks:cyan_axolotl_pants",
+    "decorative_axolotl_blocks:blue_axolotl_pants",
+    "decorative_axolotl_blocks:lucy_axolotl_slippers",
+    "decorative_axolotl_blocks:wild_axolotl_slippers",
+    "decorative_axolotl_blocks:gold_axolotl_slippers",
+    "decorative_axolotl_blocks:cyan_axolotl_slippers",
+    "decorative_axolotl_blocks:blue_axolotl_slippers"
+  ]
+}

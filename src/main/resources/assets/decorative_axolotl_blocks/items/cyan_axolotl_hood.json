@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "decorative_axolotl_blocks:item/axolotl_hood",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 14218490
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16777215
+      }
+    ]
+  }
+}

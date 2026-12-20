@@ -7,6 +7,7 @@ metal axolotl statues.
   170 decorative blocks in every axolotl colour and all 17 glass colours.
 - Craft gold, iron or copper axolotl statues on a quartz pedestal.
 - Ride axolotl minecarts and axolotl boats in every axolotl colour.
+- Dress up in axolotl clothing: a hood, a sweater, pants and slippers.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
 ![Stuffed axolotls in stained glass](docs/stained_glass.png)
@@ -69,6 +70,26 @@ water bucket back. Boats keep their wooden paddles.
 - Their textures are built from the vanilla minecart, oak boat and axolotl textures, so they follow
   resource packs.
 
+## Axolotl clothing
+
+Craft a piece of leather armour together with a **Bucket of Axolotl** (shapeless, the bucket is used
+up). The clothing gets the colour of the axolotl in the bucket, and keeps the armour's enchantments
+and wear.
+
+| Leather armour | Becomes |
+|---|---|
+| Leather Cap | **Axolotl Hood**: an axolotl head with gills and eyes, open at the face |
+| Leather Tunic | **Axolotl Sweater**: a green sweater with the axolotl's face on the chest |
+| Leather Pants | **Axolotl Pants**: green pants with a little axolotl face on each knee |
+| Leather Boots | **Axolotl Slippers**: a small axolotl around each foot |
+
+![Axolotl clothing](docs/axolotl_clothing.png)
+
+- They protect like leather armour, and like leather they keep powder snow from freezing you.
+- Wearing all four pieces, in any colours, lets you hold your breath longer, like Respiration III.
+- The hood and slippers have their own 3D shapes. On player models changed by other mods they may
+  not line up.
+
 ## Block ids
 
 | Block | Id |
@@ -78,6 +99,7 @@ water bucket back. Boats keep their wooden paddles.
 | Axolotl statues | `decorative_axolotl_blocks:golden_axolotl_statue`, `iron_axolotl_statue`, `copper_axolotl_statue` |
 | Axolotl minecart (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_minecart` |
 | Axolotl boat (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_boat` |
+| Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
 
 - `<glass>` is `glass` or `<dye>_stained_glass`, e.g. `red_stained_glass` or `light_blue_stained_glass`.
 - `<variant>` is the vanilla axolotl variant: `lucy` (pink), `wild` (brown), `gold`, `cyan` or `blue`.
@@ -122,7 +144,7 @@ org.gradle.java.installations.paths=/path/to/jdk-25
 `src/gametest` contains an automated client test. It starts the game, fills a stained glass
 block with a bucket of axolotl, places every kind of axolotl glass, checks the statue recipes,
 places a statue of each metal, stands on one, removes it, turns a minecart and a boat into axolotl
-ones with buckets, and saves screenshots to
+ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, and saves screenshots to
 `build/run/clientGameTest/screenshots/`:
 
 ```sh
@@ -134,4 +156,4 @@ The test code is not included in the mod jar.
 ## License
 
 [MIT](LICENSE). Minecraft and its assets belong to Mojang; this mod only references the vanilla
-glass, metal, diamond, quartz, minecart, boat and axolotl models and textures at runtime and does not include them.
+glass, metal, diamond, quartz, minecart, boat, leather armour and axolotl models and textures at runtime and does not include them.

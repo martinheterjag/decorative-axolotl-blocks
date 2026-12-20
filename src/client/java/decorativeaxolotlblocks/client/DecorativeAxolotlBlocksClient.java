@@ -12,7 +12,18 @@ import decorativeaxolotlblocks.client.vehicle.AxolotlVehicleModels;
 import decorativeaxolotlblocks.client.vehicle.AxolotlVehicleTexture;
 import decorativeaxolotlblocks.client.vehicle.VehicleKind;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
+import decorativeaxolotlblocks.client.clothing.ClothingModels;
+import decorativeaxolotlblocks.client.clothing.ClothingTextures;
+import decorativeaxolotlblocks.client.clothing.GeneratedTexture;
+import decorativeaxolotlblocks.client.clothing.HoodRenderer;
+import decorativeaxolotlblocks.client.clothing.SlipperRenderer;
+import decorativeaxolotlblocks.clothing.AxolotlClothing;
+import decorativeaxolotlblocks.clothing.ClothingPiece;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -30,6 +41,7 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("stuffed_axolotl"), StuffedAxolotlSpecialRenderer.Unbaked.MAP_CODEC);
 		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("axolotl_statue"), AxolotlStatueSpecialRenderer.Unbaked.MAP_CODEC);
 		registerVehicles();
+		registerClothing();
 		// Statue textures are generated from the metal block textures; the texture manager rebuilds them on every resource reload.
 		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
 			Set<String> blocks = new LinkedHashSet<>();
@@ -41,11 +53,36 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 				client.getTextureManager().registerAndLoad(AxolotlStatueTexture.id(block), new AxolotlStatueTexture(block));
 			}
 			for (Axolotl.Variant variant : Axolotl.Variant.values()) {
+				registerTexture(client, ClothingTextures.armorTexture("humanoid", variant), r -> ClothingTextures.sweater(r, variant));
+				registerTexture(client, ClothingTextures.armorTexture("humanoid_leggings", variant), r -> ClothingTextures.pants(r, variant));
+				registerTexture(client, ClothingTextures.hoodTexture(variant), r -> ClothingTextures.hood(r, variant));
 				for (VehicleKind kind : VehicleKind.values()) {
 					client.getTextureManager().registerAndLoad(AxolotlVehicleTexture.id(kind, variant), new AxolotlVehicleTexture(kind, variant));
 				}
 			}
 		});
+	}
+
+	private static void registerTexture(Minecraft client, Identifier id, GeneratedTexture.Painter painter) {
+		client.getTextureManager().registerAndLoad(id, new GeneratedTexture(id, painter));
+	}
+
+	/**
+	 * Sweaters and pants are drawn by vanilla from their equipment asset and generated textures.
+	 * Hoods and slippers have their own shapes, so they get armour renderers.
+	 */
+	private static void registerClothing() {
+		ModelLayerLocation hoodLayer = new ModelLayerLocation(DecorativeAxolotlBlocks.id("axolotl_hood"), "main");
+		ModelLayerLocation legsLayer = new ModelLayerLocation(DecorativeAxolotlBlocks.id("axolotl_slippers"), "main");
+		ModelLayerRegistry.registerModelLayer(hoodLayer, ClothingModels::hood);
+		ModelLayerRegistry.registerModelLayer(legsLayer, ClothingModels::legs);
+		for (Axolotl.Variant variant : Axolotl.Variant.values()) {
+			ArmorRenderer.register(context -> new HoodRenderer(new HumanoidModel<>(context.bakeLayer(hoodLayer)), ClothingTextures.hoodTexture(variant)),
+				AxolotlClothing.item(ClothingPiece.HOOD, variant));
+			ArmorRenderer.register(context -> new SlipperRenderer(new HumanoidModel<>(context.bakeLayer(legsLayer)),
+					new StuffedAdultAxolotlModel(context.bakeLayer(ModelLayers.AXOLOTL), 0.0F, SlipperRenderer.TAIL_LIFT), variant),
+				AxolotlClothing.item(ClothingPiece.SLIPPERS, variant));
+		}
 	}
 
 	private static void registerVehicles() {

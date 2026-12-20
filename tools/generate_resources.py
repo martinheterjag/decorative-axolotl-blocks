@@ -50,7 +50,7 @@ def loot(name):
 
 def main():
     for folder in [f'{A}/blockstates', f'{A}/items', f'{A}/models', f'{D}/loot_table/blocks', f'{D}/recipe',
-                   f'{R}/data/minecraft/tags/block']:
+                   f'{R}/data/minecraft/tags/block', f'{R}/data/minecraft/tags/item', f'{A}/equipment']:
         shutil.rmtree(folder, ignore_errors=True)
     en = {f'itemGroup.{NS}': 'Decorative Axolotl Blocks'}
     sv = {f'itemGroup.{NS}': 'Dekorativa axolotlblock'}
@@ -75,6 +75,7 @@ def main():
 
     axolotl_statues(en, sv)
     axolotl_vehicles(en, sv)
+    axolotl_clothing(en, sv)
 
     write(f'{A}/lang/en_us.json', en)
     write(f'{A}/lang/sv_se.json', sv)
@@ -152,6 +153,43 @@ def axolotl_vehicles(en, sv):
             for prefix in ['item', 'entity']:
                 en[f'{prefix}.{NS}.{name}'] = f'{colour_en} Axolotl {en_kind}'
                 sv[f'{prefix}.{NS}.{name}'] = f'Axolotl{sv_kind} ({colour_sv})'
+
+
+# (piece, leather armour item, English, Swedish, item tag, icon tint: None for the axolotl colour, or a colour)
+CLOTHING = [
+    ('hood', 'leather_helmet', 'Hood', 'huva', 'head_armor', None),
+    ('sweater', 'leather_chestplate', 'Sweater', 'tröja', 'chest_armor', 0x6FBF4A),
+    ('pants', 'leather_leggings', 'Pants', 'byxor', 'leg_armor', 0x6FBF4A),
+    ('slippers', 'leather_boots', 'Slippers', 'tofflor', 'foot_armor', None),
+]
+
+
+def axolotl_clothing(en, sv):
+    """Axolotl clothing: one recipe per piece (the colour comes from the bucket), items, equipment assets, tags."""
+    for variant, _, _ in VARIANTS:
+        # Sweaters and pants are drawn by vanilla with these generated textures; hoods and slippers by the mod.
+        layer = [{'texture': f'{NS}:{variant}_axolotl'}]
+        write(f'{A}/equipment/{variant}_axolotl.json', {'layers': {'humanoid': layer, 'humanoid_leggings': layer}})
+    freeze_immune = []
+    for piece, leather, en_piece, sv_piece, tag, tint in CLOTHING:
+        write(f'{D}/recipe/axolotl_{piece}.json', {
+            'type': f'{NS}:axolotl_clothing', 'base': f'minecraft:{leather}', 'piece': piece})
+        write(f'{A}/models/item/axolotl_{piece}.json', {'parent': 'minecraft:item/generated', 'textures': {
+            'layer0': f'minecraft:item/{leather}', 'layer1': f'minecraft:item/{leather}_overlay'}})
+        names = []
+        for variant, colour_en, colour_sv in VARIANTS:
+            name = f'{variant}_axolotl_{piece}'
+            names.append(f'{NS}:{name}')
+            colour = VARIANT_TINTS[variant] if tint is None else tint
+            write(f'{A}/items/{name}.json', {'model': {
+                'type': 'minecraft:model', 'model': f'{NS}:item/axolotl_{piece}',
+                'tints': [{'type': 'minecraft:constant', 'value': colour}, {'type': 'minecraft:constant', 'value': 0xFFFFFF}]}})
+            en[f'item.{NS}.{name}'] = f'{colour_en} Axolotl {en_piece}'
+            sv[f'item.{NS}.{name}'] = f'Axolotl{sv_piece} ({colour_sv})'
+        # Armour tags make them enchantable like armour; like leather, they keep powder snow from freezing you.
+        write(f'{R}/data/minecraft/tags/item/{tag}.json', {'replace': False, 'values': names})
+        freeze_immune += names
+    write(f'{R}/data/minecraft/tags/item/freeze_immune_wearables.json', {'replace': False, 'values': freeze_immune})
 
 
 if __name__ == '__main__':

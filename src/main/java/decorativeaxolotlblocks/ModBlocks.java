@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import decorativeaxolotlblocks.clothing.AxolotlClothing;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
 import decorativeaxolotlblocks.block.AxolotlGlassBlock;
 import decorativeaxolotlblocks.block.AxolotlGlassBlockEntity;
@@ -109,6 +110,7 @@ public final class ModBlocks {
 				AXOLOTL_STATUES.values().forEach(output::accept);
 				AxolotlVehicles.MINECART_ITEMS.values().forEach(output::accept);
 				AxolotlVehicles.BOAT_ITEMS.values().forEach(output::accept);
+				AxolotlClothing.ITEMS.values().forEach(items -> items.values().forEach(output::accept));
 				ALL.forEach(output::accept);
 			})
 			.build();

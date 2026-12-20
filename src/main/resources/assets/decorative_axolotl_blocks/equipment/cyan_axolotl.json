@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "decorative_axolotl_blocks:cyan_axolotl"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "decorative_axolotl_blocks:cyan_axolotl"
+      }
+    ]
+  }
+}
