@@ -82,6 +82,7 @@ def main():
     axolotl_beds(en, sv)
     axolotl_cushions(en, sv)
     axolotl_chests(en, sv)
+    axolotl_lanterns(en, sv)
 
     write(f'{A}/lang/en_us.json', en)
     write(f'{A}/lang/sv_se.json', sv)
@@ -138,6 +139,8 @@ def axolotl_statues(en, sv):
         tool_tags.setdefault(tier, []).append(f'{NS}:{name}')
         en[f'block.{NS}.{name}'] = en_name
         sv[f'block.{NS}.{name}'] = sv_name
+    # Lanterns are mined with a pickaxe too.
+    tool_tags['mineable/pickaxe'] += [f'{NS}:{name}' for name, _, _, _ in lantern_blocks()]
     for tag, values in tool_tags.items():
         write(f'{R}/data/minecraft/tags/block/{tag}.json', {'replace': False, 'values': values})
 
@@ -702,6 +705,59 @@ def axolotl_chests(en, sv):
         sv[f'block.{NS}.{name}'] = f'Axolotlkista ({colour_sv})'
     en[f'container.{NS}.axolotl_chest'] = 'Axolotl Chest'
     sv[f'container.{NS}.axolotl_chest'] = 'Axolotlkista'
+
+
+# Where the chain of a hanging axolotl lantern starts: just above the top gills of the sitting axolotl.
+LANTERN_CHAIN_BOTTOM = {False: 10.5, True: 8.0}
+
+
+def lantern_blocks():
+    """(name, variant, baby, soul) of every axolotl lantern."""
+    return [(f'{variant}{"_baby" if baby else ""}_axolotl_{"soul_" if soul else ""}lantern', variant, baby, soul)
+            for soul in (False, True) for baby in (False, True) for variant, _, _ in VARIANTS]
+
+
+def axolotl_lanterns(en, sv):
+    """Axolotl lanterns: a glowing axolotl sitting up, made with a bucket of axolotl on a lantern or soul lantern."""
+    for soul in (False, True):
+        lantern = f'minecraft:block/{"soul_" if soul else ""}lantern'
+        prefix = 'axolotl_soul_lantern' if soul else 'axolotl_lantern'
+        # Standing: the axolotl is drawn by a block entity renderer, the model only gives breaking particles.
+        write(f'{A}/models/block/{prefix}.json', {'parent': 'minecraft:block/block', 'textures': {'particle': lantern}})
+        for baby in (False, True):
+            bottom = LANTERN_CHAIN_BOTTOM[baby]
+            uv_top = 16 - (16 - bottom)
+            chain = f'{prefix}_{"baby_" if baby else ""}chain'
+            write(f'{A}/models/block/{chain}.json', {
+                'parent': 'minecraft:block/block',
+                'textures': {'particle': lantern, 'chain': 'minecraft:block/iron_chain'},
+                'elements': [
+                    {'from': [6.5, bottom, 8], 'to': [9.5, 16, 8],
+                     'rotation': {'origin': [8, 8, 8], 'axis': 'y', 'angle': 45}, 'shade_direction_override': 'up',
+                     'faces': {'north': {'uv': [3, uv_top, 0, 16], 'texture': '#chain'},
+                               'south': {'uv': [0, uv_top, 3, 16], 'texture': '#chain'}}},
+                    {'from': [8, bottom, 6.5], 'to': [8, 16, 9.5],
+                     'rotation': {'origin': [8, 8, 8], 'axis': 'y', 'angle': 45}, 'shade_direction_override': 'up',
+                     'faces': {'west': {'uv': [6, uv_top, 3, 16], 'texture': '#chain'},
+                               'east': {'uv': [3, uv_top, 6, 16], 'texture': '#chain'}}},
+                ]})
+    colours = {variant: (en_name, sv_name) for variant, en_name, sv_name in VARIANTS}
+    for name, variant, baby, soul in lantern_blocks():
+        prefix = 'axolotl_soul_lantern' if soul else 'axolotl_lantern'
+        write(f'{A}/blockstates/{name}.json', {'variants': {
+            'hanging=false': {'model': f'{NS}:block/{prefix}'},
+            'hanging=true': {'model': f'{NS}:block/{prefix}_{"baby_" if baby else ""}chain'}}})
+        special = {'type': f'{NS}:axolotl_lantern', 'variant': variant}
+        if baby:
+            special['baby'] = True
+        if soul:
+            special['soul'] = True
+        write(f'{A}/items/{name}.json', {'model': {
+            'type': 'minecraft:special', 'base': f'{NS}:block/{prefix}', 'model': special}})
+        loot(name)
+        colour_en, colour_sv = colours[variant]
+        en[f'block.{NS}.{name}'] = f'{colour_en} {"Baby " if baby else ""}Axolotl {"Soul " if soul else ""}Lantern'
+        sv[f'block.{NS}.{name}'] = f'{"Axolotlunge" if baby else "Axolotl"}{"själs" if soul else ""}lykta ({colour_sv})'
 
 
 if __name__ == '__main__':

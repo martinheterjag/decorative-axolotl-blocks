@@ -50,7 +50,7 @@ public class AxolotlGlassRenderer implements BlockEntityRenderer<AxolotlGlassBlo
 		StuffedAxolotlModels.applyTransform(poseStack, state.facing, state.baby);
 		EntityModel<AxolotlRenderState> model = state.baby ? babyModel : adultModel;
 		collector.submitModel(model, StuffedAxolotlModels.pose(state.variant, state.baby), poseStack,
-			StuffedAxolotlModels.texture(state.variant, state.baby), state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+			StuffedAxolotlModels.renderType(state.variant, state.baby), state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 		poseStack.popPose();
 	}
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "decorative_axolotl_blocks:block/axolotl_soul_lantern"
+    },
+    "hanging=true": {
+      "model": "decorative_axolotl_blocks:block/axolotl_soul_lantern_chain"
+    }
+  }
+}

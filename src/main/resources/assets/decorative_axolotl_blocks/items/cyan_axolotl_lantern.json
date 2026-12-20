@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "decorative_axolotl_blocks:block/axolotl_lantern",
+    "model": {
+      "type": "decorative_axolotl_blocks:axolotl_lantern",
+      "variant": "cyan"
+    }
+  }
+}

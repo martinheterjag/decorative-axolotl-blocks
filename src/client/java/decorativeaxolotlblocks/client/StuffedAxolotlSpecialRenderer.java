@@ -36,7 +36,7 @@ public class StuffedAxolotlSpecialRenderer implements NoDataSpecialModelRenderer
 			final boolean hasFoil, final int outlineColor) {
 		poseStack.pushPose();
 		StuffedAxolotlModels.applyTransform(poseStack, Direction.SOUTH, baby);
-		collector.submitModel(model, StuffedAxolotlModels.pose(variant, baby), poseStack, StuffedAxolotlModels.texture(variant, baby),
+		collector.submitModel(model, StuffedAxolotlModels.pose(variant, baby), poseStack, StuffedAxolotlModels.renderType(variant, baby),
 			lightCoords, overlayCoords, outlineColor);
 		poseStack.popPose();
 	}

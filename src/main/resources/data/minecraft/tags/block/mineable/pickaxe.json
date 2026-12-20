@@ -3,6 +3,26 @@
   "values": [
     "decorative_axolotl_blocks:golden_axolotl_statue",
     "decorative_axolotl_blocks:iron_axolotl_statue",
-    "decorative_axolotl_blocks:copper_axolotl_statue"
+    "decorative_axolotl_blocks:copper_axolotl_statue",
+    "decorative_axolotl_blocks:lucy_axolotl_lantern",
+    "decorative_axolotl_blocks:wild_axolotl_lantern",
+    "decorative_axolotl_blocks:gold_axolotl_lantern",
+    "decorative_axolotl_blocks:cyan_axolotl_lantern",
+    "decorative_axolotl_blocks:blue_axolotl_lantern",
+    "decorative_axolotl_blocks:lucy_baby_axolotl_lantern",
+    "decorative_axolotl_blocks:wild_baby_axolotl_lantern",
+    "decorative_axolotl_blocks:gold_baby_axolotl_lantern",
+    "decorative_axolotl_blocks:cyan_baby_axolotl_lantern",
+    "decorative_axolotl_blocks:blue_baby_axolotl_lantern",
+    "decorative_axolotl_blocks:lucy_axolotl_soul_lantern",
+    "decorative_axolotl_blocks:wild_axolotl_soul_lantern",
+    "decorative_axolotl_blocks:gold_axolotl_soul_lantern",
+    "decorative_axolotl_blocks:cyan_axolotl_soul_lantern",
+    "decorative_axolotl_blocks:blue_axolotl_soul_lantern",
+    "decorative_axolotl_blocks:lucy_baby_axolotl_soul_lantern",
+    "decorative_axolotl_blocks:wild_baby_axolotl_soul_lantern",
+    "decorative_axolotl_blocks:gold_baby_axolotl_soul_lantern",
+    "decorative_axolotl_blocks:cyan_baby_axolotl_soul_lantern",
+    "decorative_axolotl_blocks:blue_baby_axolotl_soul_lantern"
   ]
 }

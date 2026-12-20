@@ -14,6 +14,7 @@ clothing.
 - Sleep in axolotl beds: empty a bucket of axolotl on any bed.
 - Sit on axolotl cushions: empty a bucket of axolotl on any cushion.
 - Store things in axolotl chests, as big as a double chest: sneak and empty a bucket of axolotl on a chest.
+- Light up with axolotl lanterns, glowing axolotls sitting up: empty a bucket of axolotl on a lantern.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
 ![Stuffed axolotls in stained glass](docs/stained_glass.png)
@@ -178,6 +179,22 @@ opens. You get the empty bucket back, and nothing in the chest is lost.
 - While someone has the chest open, it can't be changed.
 - A chest's custom name (from an anvil) is not kept when it becomes an axolotl chest.
 
+## Axolotl lanterns
+
+Empty a **Bucket of Axolotl** on a **Lantern** or a **Soul Lantern** to turn it into an
+**Axolotl Lantern**: the axolotl from the bucket sitting up on its bottom, its tail behind it and
+its front legs out to the sides, glowing from inside. You get the empty bucket back.
+
+![Axolotl lanterns at night](docs/axolotl_lanterns.png)
+
+- It is about as big as a lantern and gives the same light: 15 from a lantern, 10 from a soul
+  lantern. Lantern axolotls glow warm, soul lantern axolotls a cooler blue.
+- A baby axolotl in the bucket gives a smaller baby axolotl lantern.
+- A hanging lantern stays hanging, on a chain; it can also be placed hanging, like a lantern.
+  Hanging, the axolotl still looks ahead, with its tail and hind legs hanging down.
+- The axolotl looks at you when you make or place it.
+- Thin parts (gills, legs, fins and tail) glow more, as if the light shone through them.
+
 ## Block ids
 
 | Block | Id |
@@ -191,6 +208,7 @@ opens. You get the empty bucket back, and nothing in the chest is lost.
 | Axolotl bed | `decorative_axolotl_blocks:<variant>_axolotl_bed`, `<variant>_baby_axolotl_bed` |
 | Axolotl cushion (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_cushion` |
 | Axolotl chest | `decorative_axolotl_blocks:<variant>_axolotl_chest` |
+| Axolotl lantern | `decorative_axolotl_blocks:<variant>[_baby]_axolotl_[soul_]lantern` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
 
 - `<glass>` is `glass` or `<dye>_stained_glass`, e.g. `red_stained_glass` or `light_blue_stained_glass`.
@@ -247,6 +265,7 @@ world of its own:
 | `beds` | Empties buckets on beds |
 | `cushions` | Empties a bucket on a cushion and sits on it |
 | `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
+| `lanterns` | Empties buckets on a standing lantern and a hanging soul lantern, checks the light, shows all of them by day and night |
 | `showcase` | Not a check: builds the axolotl house at the top of this README and takes its picture |
 | `icon` | Not a check: takes the picture the mod's icon is made from, with `java tools/MakeIcon.java <picture> src/main/resources/assets/decorative_axolotl_blocks/icon.png 256` |
 

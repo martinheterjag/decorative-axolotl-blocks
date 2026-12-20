@@ -9,6 +9,8 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.animal.axolotl.BabyAxolotlModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.state.AxolotlRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -35,6 +37,14 @@ public final class StuffedAxolotlModels {
 		return baby
 			? new BabyAxolotlModel(models.bakeLayer(ModelLayers.AXOLOTL_BABY))
 			: new StuffedAdultAxolotlModel(models.bakeLayer(ModelLayers.AXOLOTL));
+	}
+
+	/**
+	 * Culls back faces: the tail and fins are flat boxes whose two sides lie in the same plane, and
+	 * drawing both makes them flicker (z-fighting). Vanilla draws them without culling.
+	 */
+	public static RenderType renderType(Axolotl.Variant variant, boolean baby) {
+		return RenderTypes.entityCutoutCull(texture(variant, baby));
 	}
 
 	public static Identifier texture(Axolotl.Variant variant, boolean baby) {

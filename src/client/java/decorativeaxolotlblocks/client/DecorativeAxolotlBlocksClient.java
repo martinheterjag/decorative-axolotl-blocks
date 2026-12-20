@@ -15,6 +15,10 @@ import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
 import decorativeaxolotlblocks.client.chest.AxolotlChestLidModel;
 import decorativeaxolotlblocks.client.chest.AxolotlChestRenderer;
 import decorativeaxolotlblocks.client.chest.AxolotlChestTexture;
+import decorativeaxolotlblocks.client.lantern.AxolotlLanternModels;
+import decorativeaxolotlblocks.client.lantern.AxolotlLanternRenderer;
+import decorativeaxolotlblocks.client.lantern.AxolotlLanternSpecialRenderer;
+import decorativeaxolotlblocks.lanterns.AxolotlLanterns;
 import decorativeaxolotlblocks.chests.AxolotlChests;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import decorativeaxolotlblocks.client.clothing.ClothingModels;
@@ -50,6 +54,8 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 		BlockEntityRenderers.register(ModBlocks.AXOLOTL_STATUE_BLOCK_ENTITY, AxolotlStatueRenderer::new);
 		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("stuffed_axolotl"), StuffedAxolotlSpecialRenderer.Unbaked.MAP_CODEC);
 		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("axolotl_statue"), AxolotlStatueSpecialRenderer.Unbaked.MAP_CODEC);
+		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("axolotl_lantern"), AxolotlLanternSpecialRenderer.Unbaked.MAP_CODEC);
+		BlockEntityRenderers.register(AxolotlLanterns.BLOCK_ENTITY, AxolotlLanternRenderer::new);
 		registerVehicles();
 		registerClothing();
 		AxolotlBedColors.register();
@@ -77,6 +83,11 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 				registerTexture(client, ClothingTextures.hoodTexture(variant), r -> ClothingTextures.hood(r, variant));
 				registerTexture(client, AxolotlCushionTexture.id(variant), r -> AxolotlCushionTexture.paint(r, variant));
 				registerTexture(client, AxolotlChestTexture.id(variant), r -> AxolotlChestTexture.paint(r, variant));
+				for (boolean baby : new boolean[] {false, true}) {
+					for (boolean soul : new boolean[] {false, true}) {
+						registerTexture(client, AxolotlLanternModels.glowTexture(variant, baby, soul), r -> AxolotlLanternModels.paintGlow(r, variant, baby, soul));
+					}
+				}
 				for (VehicleKind kind : VehicleKind.values()) {
 					client.getTextureManager().registerAndLoad(AxolotlVehicleTexture.id(kind, variant), new AxolotlVehicleTexture(kind, variant));
 				}
