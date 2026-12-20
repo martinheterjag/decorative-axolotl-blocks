@@ -1,7 +1,9 @@
 # Decorative Axolotl Blocks
 
-A small Fabric mod for **Minecraft 26.3** that adds stuffed axolotls in glass blocks, and big
-metal axolotl statues.
+A small Fabric mod for **Minecraft 26.3** that adds axolotl-themed blocks, furniture, vehicles and
+clothing.
+
+![An axolotl house built with the mod, and a player in axolotl clothing](docs/axolotl_house.png)
 
 - Put any axolotl, adult or baby, inside a vanilla glass or stained glass block:
   170 decorative blocks in every axolotl colour and all 17 glass colours.
@@ -245,6 +247,7 @@ world of its own:
 | `beds` | Empties buckets on beds |
 | `cushions` | Empties a bucket on a cushion and sits on it |
 | `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
+| `showcase` | Not a check: builds the axolotl house at the top of this README and takes its picture |
 
 Run them all, or only some groups:
 
