@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "decorative_axolotl_blocks:block/cyan_axolotl_head_block"
+    },
+    "facing=east": {
+      "model": "decorative_axolotl_blocks:block/cyan_axolotl_head_block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "decorative_axolotl_blocks:block/cyan_axolotl_head_block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "decorative_axolotl_blocks:block/cyan_axolotl_head_block",
+      "y": 270
+    }
+  }
+}

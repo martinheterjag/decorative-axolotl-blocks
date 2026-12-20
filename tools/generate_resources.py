@@ -50,7 +50,8 @@ def loot(name):
 
 def main():
     for folder in [f'{A}/blockstates', f'{A}/items', f'{A}/models', f'{D}/loot_table/blocks', f'{D}/recipe',
-                   f'{R}/data/minecraft/tags/block', f'{R}/data/minecraft/tags/item', f'{A}/equipment']:
+                   f'{R}/data/minecraft/tags/block', f'{R}/data/minecraft/tags/item', f'{A}/equipment',
+                   f'{R}/assets/minecraft/atlases']:
         shutil.rmtree(folder, ignore_errors=True)
     en = {f'itemGroup.{NS}': 'Decorative Axolotl Blocks'}
     sv = {f'itemGroup.{NS}': 'Dekorativa axolotlblock'}
@@ -76,6 +77,7 @@ def main():
     axolotl_statues(en, sv)
     axolotl_vehicles(en, sv)
     axolotl_clothing(en, sv)
+    axolotl_head_blocks(en, sv)
 
     write(f'{A}/lang/en_us.json', en)
     write(f'{A}/lang/sv_se.json', sv)
@@ -190,6 +192,57 @@ def axolotl_clothing(en, sv):
         write(f'{R}/data/minecraft/tags/item/{tag}.json', {'replace': False, 'values': names})
         freeze_immune += names
     write(f'{R}/data/minecraft/tags/item/freeze_immune_wearables.json', {'replace': False, 'values': freeze_immune})
+
+
+def axolotl_head_blocks(en, sv):
+    """Full axolotl head blocks with the gills sticking out, textured straight from the axolotl textures.
+
+    The axolotl textures are added to the block atlas, so the block models can use them. Model UVs run
+    0..16 over the whole 64x64 texture, so a texture pixel is a quarter of a UV unit. The head cube in
+    the axolotl texture is 8x5x5 at offset (0, 1); its faces are stretched over the whole block.
+    """
+    write(f'{R}/assets/minecraft/atlases/blocks.json', {'sources': [
+        {'type': 'minecraft:single', 'resource': f'minecraft:entity/axolotl/axolotl_{variant}'} for variant, _, _ in VARIANTS]})
+
+    def uv(u0, v0, u1, v1):
+        return [u0 / 4, v0 / 4, u1 / 4, v1 / 4]
+
+    def gill(frm, to, area):
+        # Flat gill, textured on the front; the back shows the same picture mirrored, as on the axolotl.
+        u0, v0, u1, v1 = area
+        return {'from': frm, 'to': to, 'shade': True, 'faces': {
+            'north': {'uv': uv(u0, v0, u1, v1), 'texture': '#axolotl'},
+            'south': {'uv': uv(u1, v0, u0, v1), 'texture': '#axolotl'}}}
+
+    # Gills sit 1 axolotl pixel in front of the back of the head (3.2 block pixels), at twice their size.
+    gill_z = 16 - 3.2
+    elements = [
+        {'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': {
+            'north': {'uv': uv(5, 6, 13, 11), 'texture': '#axolotl', 'cullface': 'north'},
+            'south': {'uv': uv(18, 6, 26, 11), 'texture': '#axolotl', 'cullface': 'south'},
+            'west': {'uv': uv(0, 6, 5, 11), 'texture': '#axolotl', 'cullface': 'west'},
+            'east': {'uv': uv(13, 6, 18, 11), 'texture': '#axolotl', 'cullface': 'east'},
+            'up': {'uv': uv(5, 1, 13, 6), 'texture': '#axolotl', 'cullface': 'up'},
+            'down': {'uv': uv(13, 1, 21, 6), 'texture': '#axolotl', 'cullface': 'down'}}},
+        gill([0, 16, gill_z], [16, 22, gill_z], (3, 37, 11, 40)),
+        gill([-6, 0, gill_z], [0, 22.4, gill_z], (0, 40, 3, 47)),
+        gill([16, 0, gill_z], [22, 22.4, gill_z], (11, 40, 14, 47)),
+    ]
+    rotations = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    for variant, colour_en, colour_sv in VARIANTS:
+        name = f'{variant}_axolotl_head_block'
+        write(f'{A}/models/block/{name}.json', {
+            'parent': 'minecraft:block/block',
+            'textures': {'axolotl': f'minecraft:entity/axolotl/axolotl_{variant}', 'particle': f'minecraft:entity/axolotl/axolotl_{variant}'},
+            'elements': elements})
+        write(f'{A}/blockstates/{name}.json', {'variants': {
+            f'facing={facing}': ({'model': f'{NS}:block/{name}', 'y': y} if y else {'model': f'{NS}:block/{name}'})
+            for facing, y in rotations.items()}})
+        write(f'{A}/items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:block/{name}'}})
+        loot(name)
+        en[f'block.{NS}.{name}'] = f'{colour_en} Axolotl Head Block'
+        sv[f'block.{NS}.{name}'] = f'Axolotlhuvudblock ({colour_sv})'
+    write(f'{D}/recipe/axolotl_head_blocks.json', {'type': f'{NS}:axolotl_head_blocks', 'wool': 'minecraft:white_wool'})
 
 
 if __name__ == '__main__':

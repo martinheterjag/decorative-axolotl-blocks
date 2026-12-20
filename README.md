@@ -8,6 +8,7 @@ metal axolotl statues.
 - Craft gold, iron or copper axolotl statues on a quartz pedestal.
 - Ride axolotl minecarts and axolotl boats in every axolotl colour.
 - Dress up in axolotl clothing: a hood, a sweater, pants and slippers.
+- Build with axolotl head blocks in every axolotl colour.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
 ![Stuffed axolotls in stained glass](docs/stained_glass.png)
@@ -90,6 +91,17 @@ and wear.
 - The hood and slippers have their own 3D shapes. On player models changed by other mods they may
   not line up.
 
+## Axolotl head blocks
+
+Eight blocks of **White Wool** around a **Bucket of Axolotl** make eight **Axolotl Head Blocks** in
+the colour of the axolotl in the bucket (the bucket is used up).
+
+![Axolotl head blocks](docs/axolotl_head_blocks.png)
+
+- A full block with the axolotl's face on the side that looks at you when you place it.
+- The gills stick out of the block. They are only for show: you walk straight through them.
+- They are as soft as wool, and they burn like wool.
+
 ## Block ids
 
 | Block | Id |
@@ -99,6 +111,7 @@ and wear.
 | Axolotl statues | `decorative_axolotl_blocks:golden_axolotl_statue`, `iron_axolotl_statue`, `copper_axolotl_statue` |
 | Axolotl minecart (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_minecart` |
 | Axolotl boat (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_boat` |
+| Axolotl head block | `decorative_axolotl_blocks:<variant>_axolotl_head_block` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
 
 - `<glass>` is `glass` or `<dye>_stained_glass`, e.g. `red_stained_glass` or `light_blue_stained_glass`.
@@ -144,7 +157,7 @@ org.gradle.java.installations.paths=/path/to/jdk-25
 `src/gametest` contains an automated client test. It starts the game, fills a stained glass
 block with a bucket of axolotl, places every kind of axolotl glass, checks the statue recipes,
 places a statue of each metal, stands on one, removes it, turns a minecart and a boat into axolotl
-ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, and saves screenshots to
+ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, crafts head blocks, and saves screenshots to
 `build/run/clientGameTest/screenshots/`:
 
 ```sh

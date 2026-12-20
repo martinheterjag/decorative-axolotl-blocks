@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/axolotl/axolotl_lucy"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/axolotl/axolotl_wild"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/axolotl/axolotl_gold"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/axolotl/axolotl_cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/axolotl/axolotl_blue"
+    }
+  ]
+}

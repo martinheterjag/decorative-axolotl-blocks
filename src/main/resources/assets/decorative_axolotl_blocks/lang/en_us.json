@@ -212,5 +212,10 @@
   "item.decorative_axolotl_blocks.wild_axolotl_slippers": "Brown Axolotl Slippers",
   "item.decorative_axolotl_blocks.gold_axolotl_slippers": "Gold Axolotl Slippers",
   "item.decorative_axolotl_blocks.cyan_axolotl_slippers": "Cyan Axolotl Slippers",
-  "item.decorative_axolotl_blocks.blue_axolotl_slippers": "Blue Axolotl Slippers"
+  "item.decorative_axolotl_blocks.blue_axolotl_slippers": "Blue Axolotl Slippers",
+  "block.decorative_axolotl_blocks.lucy_axolotl_head_block": "Pink Axolotl Head Block",
+  "block.decorative_axolotl_blocks.wild_axolotl_head_block": "Brown Axolotl Head Block",
+  "block.decorative_axolotl_blocks.gold_axolotl_head_block": "Gold Axolotl Head Block",
+  "block.decorative_axolotl_blocks.cyan_axolotl_head_block": "Cyan Axolotl Head Block",
+  "block.decorative_axolotl_blocks.blue_axolotl_head_block": "Blue Axolotl Head Block"
 }

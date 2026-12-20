@@ -9,6 +9,7 @@ import decorativeaxolotlblocks.DecorativeAxolotlBlocks;
 import decorativeaxolotlblocks.StatueMaterial;
 import decorativeaxolotlblocks.clothing.AxolotlClothing;
 import decorativeaxolotlblocks.clothing.ClothingPiece;
+import decorativeaxolotlblocks.heads.AxolotlHeadBlocks;
 import decorativeaxolotlblocks.vehicle.AxolotlMinecart;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -209,6 +210,7 @@ public class AxolotlGlassClientGameTest implements FabricClientGameTest {
 
 		testMinecartHeading(context, server);
 		testClothing(context, server);
+		testHeadBlocks(context, server);
 	}
 
 	/** Summons a vanilla vehicle, uses a bucket of axolotl on it like a player would and checks what it became. */
@@ -326,5 +328,39 @@ public class AxolotlGlassClientGameTest implements FabricClientGameTest {
 		server.runCommand("tp @p -0.5 -59.3 35.0 160 15");
 		context.waitTicks(20);
 		context.takeScreenshot("axolotl_clothing_back");
+	}
+
+	/** Crafts head blocks from wool and a bucket, then shows one of each colour and a small wall of them. */
+	private static void testHeadBlocks(ClientGameTestContext context, TestServerContext server) {
+		ItemStack crafted = server.computeOnServer(s -> {
+			ItemStack bucket = new ItemStack(Items.AXOLOTL_BUCKET);
+			bucket.set(DataComponents.AXOLOTL_VARIANT, Axolotl.Variant.CYAN);
+			List<ItemStack> grid = new java.util.ArrayList<>();
+			for (int slot = 0; slot < 9; slot++) {
+				grid.add(slot == 4 ? bucket : new ItemStack(Items.WOOL.white()));
+			}
+			CraftingInput input = CraftingInput.of(3, 3, grid);
+			return s.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, s.overworld())
+				.map(recipe -> recipe.value().assemble(input)).orElse(ItemStack.EMPTY);
+		});
+		if (crafted.getItem() != AxolotlHeadBlocks.BLOCKS.get(Axolotl.Variant.CYAN).asItem() || crafted.getCount() != 8) {
+			throw new AssertionError("Crafting head blocks with a cyan axolotl gave " + crafted);
+		}
+
+		server.runCommand("kill @e[type=!player]");
+		server.runCommand("fill -14 -60 24 14 -50 44 air");
+		Axolotl.Variant[] variants = Axolotl.Variant.values();
+		for (int i = 0; i < variants.length; i++) {
+			String id = "decorative_axolotl_blocks:" + AxolotlHeadBlocks.name(variants[i]);
+			server.runCommand("setblock " + (-6 + i * 3) + " -60 30 " + id + "[facing=north]");
+			// A small wall of each colour behind it.
+			server.runCommand("fill " + (-7 + i * 3) + " -60 36 " + (-6 + i * 3) + " -59 36 " + id + "[facing=north]");
+		}
+		server.runCommand("tp @p 0.5 -59.0 25.5 0 15");
+		context.waitTicks(30);
+		context.takeScreenshot("axolotl_head_blocks");
+		server.runCommand("tp @p -4.0 -59.0 27.5 -35 20");
+		context.waitTicks(20);
+		context.takeScreenshot("axolotl_head_blocks_close");
 	}
 }
