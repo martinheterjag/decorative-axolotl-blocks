@@ -217,5 +217,15 @@
   "block.decorative_axolotl_blocks.wild_axolotl_head_block": "Axolotlhuvudblock (brun)",
   "block.decorative_axolotl_blocks.gold_axolotl_head_block": "Axolotlhuvudblock (guldfärgad)",
   "block.decorative_axolotl_blocks.cyan_axolotl_head_block": "Axolotlhuvudblock (turkos)",
-  "block.decorative_axolotl_blocks.blue_axolotl_head_block": "Axolotlhuvudblock (blå)"
+  "block.decorative_axolotl_blocks.blue_axolotl_head_block": "Axolotlhuvudblock (blå)",
+  "block.decorative_axolotl_blocks.lucy_axolotl_bed": "Axolotlsäng (rosa)",
+  "block.decorative_axolotl_blocks.wild_axolotl_bed": "Axolotlsäng (brun)",
+  "block.decorative_axolotl_blocks.gold_axolotl_bed": "Axolotlsäng (guldfärgad)",
+  "block.decorative_axolotl_blocks.cyan_axolotl_bed": "Axolotlsäng (turkos)",
+  "block.decorative_axolotl_blocks.blue_axolotl_bed": "Axolotlsäng (blå)",
+  "block.decorative_axolotl_blocks.lucy_baby_axolotl_bed": "Säng med axolotlbebisar (rosa)",
+  "block.decorative_axolotl_blocks.wild_baby_axolotl_bed": "Säng med axolotlbebisar (brun)",
+  "block.decorative_axolotl_blocks.gold_baby_axolotl_bed": "Säng med axolotlbebisar (guldfärgad)",
+  "block.decorative_axolotl_blocks.cyan_baby_axolotl_bed": "Säng med axolotlbebisar (turkos)",
+  "block.decorative_axolotl_blocks.blue_baby_axolotl_bed": "Säng med axolotlbebisar (blå)"
 }

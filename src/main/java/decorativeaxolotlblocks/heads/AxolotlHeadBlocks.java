@@ -30,7 +30,7 @@ public final class AxolotlHeadBlocks {
 		return variant.getSerializedName() + "_axolotl_head_block";
 	}
 
-	private static MapColor mapColor(Axolotl.Variant variant) {
+	public static MapColor mapColor(Axolotl.Variant variant) {
 		return switch (variant) {
 			case LUCY -> MapColor.COLOR_PINK;
 			case WILD -> MapColor.COLOR_BROWN;

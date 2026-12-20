@@ -9,6 +9,7 @@ metal axolotl statues.
 - Ride axolotl minecarts and axolotl boats in every axolotl colour.
 - Dress up in axolotl clothing: a hood, a sweater, pants and slippers.
 - Build with axolotl head blocks in every axolotl colour.
+- Sleep in axolotl beds: empty a bucket of axolotl on any bed.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
 ![Stuffed axolotls in stained glass](docs/stained_glass.png)
@@ -102,6 +103,35 @@ the colour of the axolotl in the bucket (the bucket is used up).
 - The gills stick out of the block. They are only for show: you walk straight through them.
 - They are as soft as wool, and they burn like wool.
 
+## Axolotl beds
+
+Empty a **Bucket of Axolotl** on a bed of any colour (or on an axolotl bed) to give it an axolotl
+blanket in the colour of the axolotl in the bucket. You get the empty bucket back.
+
+| In the bucket | Blanket |
+|---|---|
+| A grown-up axolotl | One big axolotl, looking up from the pillow, its tail hanging over the foot end |
+| A baby axolotl | Nine small axolotls |
+
+| | |
+|---|---|
+| ![Axolotl bed](docs/axolotl_bed.png) | ![Baby axolotl bed](docs/axolotl_baby_bed.png) |
+
+Whatever colour the bed was, the blanket gets the axolotl's complementary colour (the opposite hue
+on the colour wheel), softened to a pastel so the axolotl stands out:
+
+| Axolotl | Blanket |
+|---|---|
+| Pink (Lucy) | Mint green |
+| Brown (Wild) | Steel blue |
+| Gold | Lavender |
+| Cyan | Coral |
+| Blue | Butter yellow |
+
+Axolotl beds work like any other
+bed: sleep in them, set your spawn point in them, break them to pick them up. Someone sleeping
+in the bed must get out of it before you can change the blanket.
+
 ## Block ids
 
 | Block | Id |
@@ -112,6 +142,7 @@ the colour of the axolotl in the bucket (the bucket is used up).
 | Axolotl minecart (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_minecart` |
 | Axolotl boat (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_boat` |
 | Axolotl head block | `decorative_axolotl_blocks:<variant>_axolotl_head_block` |
+| Axolotl bed | `decorative_axolotl_blocks:<variant>_axolotl_bed`, `<variant>_baby_axolotl_bed` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
 
 - `<glass>` is `glass` or `<dye>_stained_glass`, e.g. `red_stained_glass` or `light_blue_stained_glass`.
@@ -157,7 +188,7 @@ org.gradle.java.installations.paths=/path/to/jdk-25
 `src/gametest` contains an automated client test. It starts the game, fills a stained glass
 block with a bucket of axolotl, places every kind of axolotl glass, checks the statue recipes,
 places a statue of each metal, stands on one, removes it, turns a minecart and a boat into axolotl
-ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, crafts head blocks, and saves screenshots to
+ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, crafts head blocks, empties buckets on beds, and saves screenshots to
 `build/run/clientGameTest/screenshots/`:
 
 ```sh

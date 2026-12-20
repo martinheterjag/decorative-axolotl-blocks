@@ -42,6 +42,7 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("axolotl_statue"), AxolotlStatueSpecialRenderer.Unbaked.MAP_CODEC);
 		registerVehicles();
 		registerClothing();
+		AxolotlBedColors.register();
 		// Statue textures are generated from the metal block textures; the texture manager rebuilds them on every resource reload.
 		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
 			Set<String> blocks = new LinkedHashSet<>();

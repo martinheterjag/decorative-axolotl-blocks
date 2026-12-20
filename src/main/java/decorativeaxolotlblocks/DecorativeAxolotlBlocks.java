@@ -1,6 +1,7 @@
 package decorativeaxolotlblocks;
 
 import decorativeaxolotlblocks.clothing.AxolotlClothing;
+import decorativeaxolotlblocks.beds.AxolotlBeds;
 import decorativeaxolotlblocks.heads.AxolotlHeadBlocks;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
 import decorativeaxolotlblocks.vehicle.VehicleConversion;
@@ -23,5 +24,6 @@ public class DecorativeAxolotlBlocks implements ModInitializer {
 		VehicleConversion.register();
 		AxolotlClothing.register();
 		AxolotlHeadBlocks.register();
+		AxolotlBeds.register();
 	}
 }

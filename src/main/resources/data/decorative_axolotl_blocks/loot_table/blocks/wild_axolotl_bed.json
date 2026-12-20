@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_bed",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "decorative_axolotl_blocks:wild_axolotl_bed",
+            "state": {
+              "part": "head"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "decorative_axolotl_blocks:blocks/wild_axolotl_bed"
+}

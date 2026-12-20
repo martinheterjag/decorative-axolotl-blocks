@@ -78,6 +78,7 @@ def main():
     axolotl_vehicles(en, sv)
     axolotl_clothing(en, sv)
     axolotl_head_blocks(en, sv)
+    axolotl_beds(en, sv)
 
     write(f'{A}/lang/en_us.json', en)
     write(f'{A}/lang/sv_se.json', sv)
@@ -202,7 +203,8 @@ def axolotl_head_blocks(en, sv):
     the axolotl texture is 8x5x5 at offset (0, 1); its faces are stretched over the whole block.
     """
     write(f'{R}/assets/minecraft/atlases/blocks.json', {'sources': [
-        {'type': 'minecraft:single', 'resource': f'minecraft:entity/axolotl/axolotl_{variant}'} for variant, _, _ in VARIANTS]})
+        {'type': 'minecraft:single', 'resource': f'minecraft:entity/axolotl/axolotl_{variant}{age}'}
+        for variant, _, _ in VARIANTS for age in ('', '_baby')]})
 
     def uv(u0, v0, u1, v1):
         return [u0 / 4, v0 / 4, u1 / 4, v1 / 4]
@@ -243,6 +245,178 @@ def axolotl_head_blocks(en, sv):
         en[f'block.{NS}.{name}'] = f'{colour_en} Axolotl Head Block'
         sv[f'block.{NS}.{name}'] = f'Axolotlhuvudblock ({colour_sv})'
     write(f'{D}/recipe/axolotl_head_blocks.json', {'type': f'{NS}:axolotl_head_blocks', 'wool': 'minecraft:white_wool'})
+
+
+def bed_frame(part):
+    """A vanilla bed half (as in minecraft:block/template_bed_head/_foot) with a dyeable blanket.
+
+    The mattress is split into the blanket (top and the upper 4 pixels of the sides, tint index 0)
+    and the wooden frame below it, which keeps its colour. On the head half the pillow is laid on
+    top again without tint, so it stays white.
+    """
+    elements = json.loads(json.dumps(BED_FRAME[part]))
+    mattress = elements[0]
+    blanket = {'from': [0, 5, 0], 'to': [16, 9, 16], 'faces': {}}
+    frame = {'from': [0, 3, 0], 'to': [16, 5, 16], 'faces': {}}
+    for face, data in mattress['faces'].items():
+        if face == 'up':
+            blanket['faces'][face] = dict(data, tintindex=0)
+        elif face == 'down':
+            frame['faces'][face] = data
+        else:
+            u0, v0, u1, v1 = data['uv']
+            frame['faces'][face] = dict(data, uv=[u0, 11, u1, 13])
+            upper = dict(data, uv=[u0, 7, u1, 11])
+            # The headboard is wood all the way up.
+            if data['texture'] != '#north':
+                upper['tintindex'] = 0
+            blanket['faces'][face] = upper
+    elements[0:1] = [blanket, frame]
+    if part == 'head':
+        elements.append({'from': [2, 9.01, 1], 'to': [14, 9.01, 7], 'faces': {'up': {'uv': [2, 1, 14, 7], 'texture': '#up'}}})
+    return elements
+
+
+# Blanket colours: each axolotl's complementary colour (the opposite hue on the colour wheel),
+# softened to a pastel so the axolotl stands out without clashing. Keep in step with AxolotlBedColors.java.
+BLANKET_COLOURS = {
+    'lucy': 0x9FD8B8,   # pink axolotl, mint green blanket
+    'wild': 0x7FA7C9,   # brown axolotl, steel blue blanket
+    'gold': 0xA49AD8,   # yellow axolotl, lavender blanket
+    'cyan': 0xF0A58F,   # pale blue axolotl, coral blanket
+    'blue': 0xE8C866,   # blue axolotl, butter yellow blanket
+}
+
+
+BED_FRAME = {"head": [{"from": [0, 3, 0], "to": [16, 9, 16], "faces": {"down": {"uv": [0, 0, 16, 16], "texture": "#down"}, "up": {"uv": [0, 0, 16, 16], "texture": "#up"}, "north": {"uv": [0, 7, 16, 13], "texture": "#north", "cullface": "north"}, "west": {"uv": [0, 7, 16, 13], "texture": "#west", "cullface": "west"}, "east": {"uv": [0, 7, 16, 13], "texture": "#east", "cullface": "east"}}}, {"from": [0, 0, 0], "to": [3, 3, 3], "faces": {"down": {"uv": [6, 13, 9, 16], "texture": "#west", "cullface": "down"}, "north": {"uv": [13, 13, 16, 16], "texture": "#north", "cullface": "north"}, "south": {"uv": [3, 13, 6, 16], "texture": "#west"}, "west": {"uv": [0, 13, 3, 16], "texture": "#west", "cullface": "west"}, "east": {"uv": [10, 13, 13, 16], "texture": "#north"}}}, {"from": [13, 0, 0], "to": [16, 3, 3], "faces": {"down": {"uv": [7, 13, 10, 16], "texture": "#east", "cullface": "down"}, "north": {"uv": [0, 13, 3, 16], "texture": "#north", "cullface": "north"}, "south": {"uv": [10, 13, 13, 16], "texture": "#east"}, "west": {"uv": [3, 13, 6, 16], "texture": "#north"}, "east": {"uv": [13, 13, 16, 16], "texture": "#east", "cullface": "east"}}}], "foot": [{"from": [0, 3, 0], "to": [16, 9, 16], "faces": {"down": {"uv": [0, 0, 16, 16], "texture": "#down"}, "up": {"uv": [0, 0, 16, 16], "texture": "#up"}, "south": {"uv": [0, 7, 16, 13], "texture": "#south", "cullface": "south"}, "west": {"uv": [0, 7, 16, 13], "texture": "#west", "cullface": "west"}, "east": {"uv": [0, 7, 16, 13], "texture": "#east", "cullface": "east"}}}, {"from": [0, 0, 13], "to": [3, 3, 16], "faces": {"down": {"uv": [7, 13, 10, 16], "texture": "#west", "cullface": "down"}, "north": {"uv": [10, 13, 13, 16], "texture": "#west"}, "south": {"uv": [0, 13, 3, 16], "texture": "#south", "cullface": "south"}, "west": {"uv": [13, 13, 16, 16], "texture": "#west", "cullface": "west"}, "east": {"uv": [3, 13, 6, 16], "texture": "#south"}}}, {"from": [13, 0, 13], "to": [16, 3, 16], "faces": {"down": {"uv": [6, 13, 9, 16], "texture": "#east", "cullface": "down"}, "north": {"uv": [3, 13, 6, 16], "texture": "#east"}, "south": {"uv": [13, 13, 16, 16], "texture": "#south", "cullface": "south"}, "west": {"uv": [10, 13, 13, 16], "texture": "#south"}, "east": {"uv": [0, 13, 3, 16], "texture": "#east", "cullface": "east"}}}]}
+
+
+def flat(x0, z0, x1, z1, uv, y=9.02, rotation=0, both=False, scale=4):
+    """A flat picture lying on the bed, its texture top towards the headboard. uv in texture pixels."""
+    u0, v0, u1, v1 = (c * 16 / (scale * 16) for c in uv)
+    face = {'uv': [u0, v0, u1, v1], 'texture': '#axolotl'}
+    if rotation:
+        face['rotation'] = rotation
+    faces = {'up': face}
+    if both:
+        faces['down'] = dict(face)
+    return {'from': [x0, y, z0], 'to': [x1, y, z1], 'shade': True, 'faces': faces}
+
+
+def big_axolotl(part):
+    """One grown-up axolotl lying on the bed, looking up at you from the pillow (texture 64x64, scale 1.5)."""
+    if part == 'head':
+        body_v = 11 + 10 * 4.5 / 14.5
+        return [
+            flat(2, 0, 14, 4.5, (3, 37, 11, 40)),                      # top gills, over the headboard end
+            flat(-2.5, 0.5, 2, 11, (0, 40, 3, 47), both=True),         # side gills, sticking out over the edges
+            flat(14, 0.5, 18.5, 11, (11, 40, 14, 47), both=True),
+            flat(2, 4, 14, 11.5, (5, 6, 13, 11), y=9.04),               # the face, on the pillow
+            flat(2, 11.5, 14, 16, (10, 11, 18, body_v)),                # back
+            flat(-2.5, 12, 2, 15.5, (2, 13, 5, 18), rotation=90, both=True),   # front legs
+            flat(14, 12, 18.5, 15.5, (2, 13, 5, 18), rotation=270, both=True),
+        ]
+    body_v = 11 + 10 * 4.5 / 14.5
+    return [
+        flat(2, 0, 14, 10, (10, body_v, 18, 21)),                      # rest of the back
+        flat(-2.5, 6, 2, 9.5, (2, 13, 5, 18), rotation=90, both=True),     # hind legs
+        flat(14, 6, 18.5, 9.5, (2, 13, 5, 18), rotation=270, both=True),
+        # The tail lies on the blanket and hangs over the foot end of the bed.
+        flat(4.5, 10, 11.5, 16, (2, 31, 8, 36), rotation=90),
+        {'from': [4.5, 3, 16.02], 'to': [11.5, 9, 16.02], 'shade': True, 'faces': {
+            'south': {'uv': [8 / 4, 31 / 4, 14 / 4, 36 / 4], 'rotation': 90, 'texture': '#axolotl'}}},
+    ]
+
+
+def baby_axolotl_figure(c, z0, k):
+    """A small baby axolotl lying on the blanket, seen from above, centred on x = c with its gills at z = z0.
+
+    Pieces are (x0, z0, x1, z1, uv, rotation, y) in bed coordinates: z runs from 0 at the headboard to
+    32 at the foot end. k is the size of one baby texture pixel (texture 32x32).
+    """
+    face_y = 9.04
+    return [
+        (c - 3 * k, z0, c + 3 * k, z0 + 3 * k, (20, 0, 26, 3), 0, 9.02),                     # top gills
+        (c - 6 * k, z0 + k, c - 3 * k, z0 + 6 * k, (20, 3, 23, 8), 0, 9.02),                  # side gills
+        (c + 3 * k, z0 + k, c + 6 * k, z0 + 6 * k, (20, 8, 23, 13), 0, 9.02),
+        (c - 3 * k, z0 + 3 * k, c + 3 * k, z0 + 6 * k, (4, 12, 10, 15), 0, face_y),            # face
+        (c - 2 * k, z0 + 6 * k, c + 2 * k, z0 + 12 * k, (6, 0, 10, 6), 0, 9.02),              # back
+        (c - 5 * k, z0 + 7 * k, c - 2 * k, z0 + 8 * k, (20, 13, 23, 14), 0, 9.02),           # legs
+        (c + 2 * k, z0 + 7 * k, c + 5 * k, z0 + 8 * k, (20, 13, 23, 14), 0, 9.02),
+        (c - 5 * k, z0 + 10 * k, c - 2 * k, z0 + 11 * k, (20, 14, 23, 15), 0, 9.02),
+        (c + 2 * k, z0 + 10 * k, c + 5 * k, z0 + 11 * k, (20, 14, 23, 15), 0, 9.02),
+        (c - 1.5 * k, z0 + 12 * k, c + 1.5 * k, z0 + 20 * k, (10, 17, 18, 20), 90, 9.02),     # tail
+    ]
+
+
+def clip_to_part(pieces, part):
+    """Cuts pieces in bed coordinates to one bed half, in that half's block coordinates, with matching UVs."""
+    lo, hi = (0, 16) if part == 'head' else (16, 32)
+    elements = []
+    for x0, z0, x1, z1, (u0, v0, u1, v1), rotation, y in pieces:
+        a, b = max(z0, lo), min(z1, hi)
+        if b - a < 1e-6:
+            continue
+        t0, t1 = (a - z0) / (z1 - z0), (b - z0) / (z1 - z0)
+        # Without rotation z runs along v; turned 90 degrees, along u.
+        if rotation == 0:
+            uv = (u0, v0 + (v1 - v0) * t0, u1, v0 + (v1 - v0) * t1)
+        else:
+            uv = (u0 + (u1 - u0) * t0, v0, u0 + (u1 - u0) * t1, v1)
+        elements.append(flat(x0, a - lo, x1, b - lo, uv, y=y, rotation=rotation, scale=2))
+    return elements
+
+
+def baby_axolotls(part):
+    """Nine small baby axolotls on the blanket, in three rows of three."""
+    k = 0.4
+    pieces = []
+    for z0 in (7.5, 15.75, 24):
+        for c in (2.9, 8, 13.1):
+            pieces += baby_axolotl_figure(c, z0, k)
+    return clip_to_part(pieces, part)
+
+
+def axolotl_beds(en, sv):
+    """Beds with axolotl blankets, made by emptying a bucket of axolotl on a bed."""
+    rotations = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    beds = []
+    for baby in (False, True):
+        for variant, colour_en, colour_sv in VARIANTS:
+            name = f'{variant}{"_baby" if baby else ""}_axolotl_bed'
+            blanket_tint = [{'type': 'minecraft:constant', 'value': BLANKET_COLOURS[variant]}]
+            beds.append(f'{NS}:{name}')
+            for part in ('head', 'foot'):
+                textures = {
+                    'particle': 'minecraft:block/oak_planks', 'down': 'minecraft:block/bed_down',
+                    'up': f'minecraft:block/white_bed_{part}_up', 'west': f'minecraft:block/white_bed_{part}_west',
+                    'east': f'minecraft:block/white_bed_{part}_east',
+                    'axolotl': f'minecraft:entity/axolotl/axolotl_{variant}{"_baby" if baby else ""}'}
+                textures['north' if part == 'head' else 'south'] = 'minecraft:block/bed_head_north' if part == 'head' else 'minecraft:block/white_bed_foot_south'
+                write(f'{A}/models/block/{name}_{part}.json', {
+                    'parent': 'minecraft:block/template_bed', 'textures': textures,
+                    'elements': bed_frame(part) + (baby_axolotls(part) if baby else big_axolotl(part))})
+            write(f'{A}/blockstates/{name}.json', {'variants': {
+                f'facing={facing},part={part}': ({'model': f'{NS}:block/{name}_{part}', 'y': y} if y else {'model': f'{NS}:block/{name}_{part}'})
+                for facing, y in rotations.items() for part in ('head', 'foot')}})
+            write(f'{A}/items/{name}.json', {'model': {'type': 'minecraft:composite', 'models': [
+                {'type': 'minecraft:model', 'model': f'{NS}:block/{name}_head', 'tints': blanket_tint},
+                {'type': 'minecraft:model', 'model': f'{NS}:block/{name}_foot', 'tints': blanket_tint, 'transformation': {
+                    'left_rotation': [0, 0, 0, 1], 'right_rotation': [0, 0, 0, 1], 'scale': [1, 1, 1], 'translation': [0, 0, 1]}}]}})
+            write(f'{D}/loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{
+                'rolls': 1, 'condition': {'type': 'minecraft:survives_explosion'},
+                'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{name}', 'condition': {
+                    'type': 'minecraft:match_block', 'blocks': f'{NS}:{name}', 'state': {'part': 'head'}}}]}],
+                'random_sequence': f'{NS}:blocks/{name}'})
+            if baby:
+                en[f'block.{NS}.{name}'] = f'{colour_en} Baby Axolotl Bed'
+                sv[f'block.{NS}.{name}'] = f'Säng med axolotlbebisar ({colour_sv})'
+            else:
+                en[f'block.{NS}.{name}'] = f'{colour_en} Axolotl Bed'
+                sv[f'block.{NS}.{name}'] = f'Axolotlsäng ({colour_sv})'
+    # Beds tag: sleeping cats, villagers sleeping in them, and so on.
+    write(f'{R}/data/minecraft/tags/block/beds.json', {'replace': False, 'values': beds})
+    write(f'{R}/data/minecraft/tags/item/beds.json', {'replace': False, 'values': beds})
 
 
 if __name__ == '__main__':

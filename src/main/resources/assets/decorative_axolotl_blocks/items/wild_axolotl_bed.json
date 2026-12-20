@@ -1,0 +1,51 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "decorative_axolotl_blocks:block/wild_axolotl_bed_head",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": 8366025
+          }
+        ]
+      },
+      {
+        "type": "minecraft:model",
+        "model": "decorative_axolotl_blocks:block/wild_axolotl_bed_foot",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": 8366025
+          }
+        ],
+        "transformation": {
+          "left_rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "right_rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    ]
+  }
+}
