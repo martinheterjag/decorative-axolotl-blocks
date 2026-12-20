@@ -3,6 +3,7 @@ package decorativeaxolotlblocks.test;
 import decorativeaxolotlblocks.chests.AxolotlChests;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
 import net.minecraft.world.item.Item;
@@ -87,6 +88,10 @@ public class ChestTest extends AxolotlTestBase {
 		server.runCommand("tp @p -3.5 -58.8 31.0 -30 25");
 		context.waitTicks(30);
 		context.takeScreenshot("axolotl_chests_open");
+		// From the front, larger, for the README and the website.
+		server.runCommand("tp @p 0.5 -59.6 28.5 0 24");
+		context.waitTicks(10);
+		context.takeScreenshot(TestScreenshotOptions.of("axolotl_chests_open_front").withSize(1920, 1080));
 		server.runCommand("tp @p 2.0 -58.5 38.5 160 25");
 		context.waitTicks(10);
 		context.takeScreenshot("axolotl_chests_back");

@@ -166,7 +166,7 @@ Sneak and empty a **Bucket of Axolotl** on a chest (or on an axolotl chest) to t
 **Axolotl Chest** in the colour of the axolotl in the bucket. Without sneaking, the chest just
 opens. You get the empty bucket back, and nothing in the chest is lost.
 
-![Axolotl chests](docs/axolotl_chests.png)
+![Open axolotl chests, and in front a double chest split in two: an axolotl chest and a vanilla chest](docs/axolotl_chests.png)
 
 - An axolotl chest holds as much as a double chest: 54 slots, in one block.
 - On a double chest, only the half you clicked becomes an axolotl chest, keeping its things; the
