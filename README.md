@@ -64,6 +64,8 @@ water bucket back. Boats keep their wooden paddles.
 - Any wood boat and the bamboo raft become the same axolotl boat. Chest boats and chest, furnace,
   hopper and TNT minecarts are left alone, so nothing inside them is lost.
 - Using another colour of axolotl bucket on an axolotl minecart or boat changes its colour.
+- An axolotl minecart looks the way it is going, and keeps looking that way when it stops. A new one
+  looks at the player who placed it.
 - Their textures are built from the vanilla minecart, oak boat and axolotl textures, so they follow
   resource packs.
 

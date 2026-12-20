@@ -6,6 +6,7 @@ import java.util.Map;
 import decorativeaxolotlblocks.CaseGlass;
 import decorativeaxolotlblocks.DecorativeAxolotlBlocks;
 import decorativeaxolotlblocks.StatueMaterial;
+import decorativeaxolotlblocks.vehicle.AxolotlMinecart;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
@@ -196,6 +197,8 @@ public class AxolotlGlassClientGameTest implements FabricClientGameTest {
 		server.runCommand("tp @p 2.5 -58.4 40.5 150 25");
 		context.waitTicks(20);
 		context.takeScreenshot("axolotl_vehicles_other_side");
+
+		testMinecartHeading(context, server);
 	}
 
 	/** Summons a vanilla vehicle, uses a bucket of axolotl on it like a player would and checks what it became. */
@@ -220,5 +223,31 @@ public class AxolotlGlassClientGameTest implements FabricClientGameTest {
 			throw new AssertionError(vanillaType + " was not converted to " + expected + ": converted=" + converted + ", vanilla=" + vanilla
 				+ ", water bucket=" + waterBucket);
 		}
+	}
+
+	/** Rolls an axolotl minecart east and then west along a rail; the axolotl must look the way it goes. */
+	private static void testMinecartHeading(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("kill @e[type=!player]");
+		server.runCommand("fill -14 -60 24 14 -50 44 air");
+		server.runCommand("fill -12 -60 42 12 -60 42 rail");
+		server.runCommand("summon decorative_axolotl_blocks:lucy_axolotl_minecart -9.5 -60 42.5 {Motion:[0.5d,0d,0d]}");
+		checkHeadingAndShow(context, server, 1.0, "axolotl_minecart_east");
+		server.runCommand("execute as @e[type=decorative_axolotl_blocks:lucy_axolotl_minecart] run data merge entity @s {Motion:[-0.5d,0d,0d]}");
+		checkHeadingAndShow(context, server, -1.0, "axolotl_minecart_west");
+	}
+
+	private static void checkHeadingAndShow(ClientGameTestContext context, TestServerContext server, double expectedX, String screenshot) {
+		context.waitTicks(30);
+		double[] state = server.computeOnServer(s -> {
+			AxolotlMinecart cart = s.overworld().getEntitiesOfClass(AxolotlMinecart.class, new AABB(-14, -62, 40, 14, -55, 45)).getFirst();
+			return new double[] {cart.getX(), Math.cos(cart.heading())};
+		});
+		if (state[1] * expectedX < 0.9) {
+			throw new AssertionError("Minecart heading points the wrong way: cos(heading)=" + state[1] + ", expected sign " + expectedX);
+		}
+		// Look at the minecart from the south side, looking north, so east is to the right of the picture.
+		server.runCommand("tp @p " + state[0] + " -59.0 45.5 180 25");
+		context.waitTicks(10);
+		context.takeScreenshot(screenshot);
 	}
 }
