@@ -11,7 +11,8 @@
       "decorativeaxolotlblocks.test.ClothingTest",
       "decorativeaxolotlblocks.test.HeadBlockTest",
       "decorativeaxolotlblocks.test.BedTest",
-      "decorativeaxolotlblocks.test.CushionTest"
+      "decorativeaxolotlblocks.test.CushionTest",
+      "decorativeaxolotlblocks.test.ChestTest"
     ]
   }
 }

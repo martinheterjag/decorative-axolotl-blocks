@@ -247,5 +247,11 @@
   "item.decorative_axolotl_blocks.cyan_axolotl_cushion": "Axolotlkudde (turkos)",
   "entity.decorative_axolotl_blocks.cyan_axolotl_cushion": "Axolotlkudde (turkos)",
   "item.decorative_axolotl_blocks.blue_axolotl_cushion": "Axolotlkudde (blå)",
-  "entity.decorative_axolotl_blocks.blue_axolotl_cushion": "Axolotlkudde (blå)"
+  "entity.decorative_axolotl_blocks.blue_axolotl_cushion": "Axolotlkudde (blå)",
+  "block.decorative_axolotl_blocks.lucy_axolotl_chest": "Axolotlkista (rosa)",
+  "block.decorative_axolotl_blocks.wild_axolotl_chest": "Axolotlkista (brun)",
+  "block.decorative_axolotl_blocks.gold_axolotl_chest": "Axolotlkista (guldfärgad)",
+  "block.decorative_axolotl_blocks.cyan_axolotl_chest": "Axolotlkista (turkos)",
+  "block.decorative_axolotl_blocks.blue_axolotl_chest": "Axolotlkista (blå)",
+  "container.decorative_axolotl_blocks.axolotl_chest": "Axolotlkista"
 }

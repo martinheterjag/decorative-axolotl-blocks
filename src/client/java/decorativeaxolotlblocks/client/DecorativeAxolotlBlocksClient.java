@@ -12,6 +12,11 @@ import decorativeaxolotlblocks.client.vehicle.AxolotlVehicleModels;
 import decorativeaxolotlblocks.client.vehicle.AxolotlVehicleTexture;
 import decorativeaxolotlblocks.client.vehicle.VehicleKind;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
+import decorativeaxolotlblocks.client.chest.AxolotlChestLidModel;
+import decorativeaxolotlblocks.client.chest.AxolotlChestRenderer;
+import decorativeaxolotlblocks.client.chest.AxolotlChestTexture;
+import decorativeaxolotlblocks.chests.AxolotlChests;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import decorativeaxolotlblocks.client.clothing.ClothingModels;
 import decorativeaxolotlblocks.client.cushion.AxolotlCushionModel;
 import decorativeaxolotlblocks.client.cushion.AxolotlCushionRenderer;
@@ -47,6 +52,9 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 		registerVehicles();
 		registerClothing();
 		AxolotlBedColors.register();
+		ModelLayerLocation chestLayer = new ModelLayerLocation(DecorativeAxolotlBlocks.id("axolotl_chest_lid"), "main");
+		ModelLayerRegistry.registerModelLayer(chestLayer, AxolotlChestLidModel::createLayer);
+		BlockEntityRenderers.register(AxolotlChests.BLOCK_ENTITY, context -> new AxolotlChestRenderer(context, chestLayer));
 		ModelLayerLocation cushionLayer = new ModelLayerLocation(DecorativeAxolotlBlocks.id("axolotl_cushion"), "main");
 		ModelLayerRegistry.registerModelLayer(cushionLayer, AxolotlCushionModel::createLayer);
 		for (Axolotl.Variant variant : Axolotl.Variant.values()) {
@@ -67,6 +75,7 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 				registerTexture(client, ClothingTextures.armorTexture("humanoid_leggings", variant), r -> ClothingTextures.pants(r, variant));
 				registerTexture(client, ClothingTextures.hoodTexture(variant), r -> ClothingTextures.hood(r, variant));
 				registerTexture(client, AxolotlCushionTexture.id(variant), r -> AxolotlCushionTexture.paint(r, variant));
+				registerTexture(client, AxolotlChestTexture.id(variant), r -> AxolotlChestTexture.paint(r, variant));
 				for (VehicleKind kind : VehicleKind.values()) {
 					client.getTextureManager().registerAndLoad(AxolotlVehicleTexture.id(kind, variant), new AxolotlVehicleTexture(kind, variant));
 				}

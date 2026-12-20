@@ -34,4 +34,18 @@ public class GeneratedTexture extends ReloadableTexture {
 			return NativeImage.read(in);
 		}
 	}
+
+	/**
+	 * Stretches a w x h area at (u, v) of a texture, in 64-wide texture pixels scaled by {@code scale},
+	 * over a dw x dh area at (du, dv) of another, optionally mirrored left to right.
+	 */
+	public static void stretch(NativeImage from, int scale, int u, int v, int w, int h, NativeImage to, int du, int dv, int dw, int dh, boolean mirror) {
+		for (int y = 0; y < dh; y++) {
+			for (int x = 0; x < dw; x++) {
+				int sx = (mirror ? dw - 1 - x : x) * w * scale / dw;
+				int sy = y * h * scale / dh;
+				to.setPixel(du + x, dv + y, from.getPixel(u * scale + sx, v * scale + sy));
+			}
+		}
+	}
 }

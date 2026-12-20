@@ -11,6 +11,7 @@ metal axolotl statues.
 - Build with axolotl head blocks, stairs and slabs in every axolotl colour.
 - Sleep in axolotl beds: empty a bucket of axolotl on any bed.
 - Sit on axolotl cushions: empty a bucket of axolotl on any cushion.
+- Store things in axolotl chests, as big as a double chest: sneak and empty a bucket of axolotl on a chest.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
 ![Stuffed axolotls in stained glass](docs/stained_glass.png)
@@ -157,6 +158,24 @@ it into an axolotl cushion in the colour of the axolotl in the bucket. You get t
   it up. Placing one from your hand puts it on the block you click, as with vanilla cushions.
 - Someone sitting on the cushion must get up before you can change it.
 
+## Axolotl chests
+
+Sneak and empty a **Bucket of Axolotl** on a chest (or on an axolotl chest) to turn it into an
+**Axolotl Chest** in the colour of the axolotl in the bucket. Without sneaking, the chest just
+opens. You get the empty bucket back, and nothing in the chest is lost.
+
+![Axolotl chests](docs/axolotl_chests.png)
+
+- An axolotl chest holds as much as a double chest: 54 slots, in one block.
+- On a double chest, only the half you clicked becomes an axolotl chest, keeping its things; the
+  other half stays a single chest with its own things.
+- It looks like an axolotl's head: the mouth is the lid, and the upper jaw with the eyes and gills
+  opens when someone looks inside.
+- It works like a chest otherwise: hoppers, comparators and breaking it (which drops its contents)
+  behave as usual. It can't be joined into a double chest; it doesn't need to be.
+- While someone has the chest open, it can't be changed.
+- A chest's custom name (from an anvil) is not kept when it becomes an axolotl chest.
+
 ## Block ids
 
 | Block | Id |
@@ -169,6 +188,7 @@ it into an axolotl cushion in the colour of the axolotl in the bucket. You get t
 | Axolotl head block | `decorative_axolotl_blocks:<variant>_axolotl_head_block`, `_head_stairs`, `_head_slab` |
 | Axolotl bed | `decorative_axolotl_blocks:<variant>_axolotl_bed`, `<variant>_baby_axolotl_bed` |
 | Axolotl cushion (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_cushion` |
+| Axolotl chest | `decorative_axolotl_blocks:<variant>_axolotl_chest` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
 
 - `<glass>` is `glass` or `<dye>_stained_glass`, e.g. `red_stained_glass` or `light_blue_stained_glass`.
@@ -224,6 +244,7 @@ world of its own:
 | `heads` | Crafts head blocks, stairs and slabs |
 | `beds` | Empties buckets on beds |
 | `cushions` | Empties a bucket on a cushion and sits on it |
+| `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
 
 Run them all, or only some groups:
 

@@ -81,6 +81,7 @@ def main():
     axolotl_head_stairs_and_slabs(en, sv)
     axolotl_beds(en, sv)
     axolotl_cushions(en, sv)
+    axolotl_chests(en, sv)
 
     write(f'{A}/lang/en_us.json', en)
     write(f'{A}/lang/sv_se.json', sv)
@@ -629,6 +630,76 @@ def axolotl_cushions(en, sv):
         for key in (f'item.{NS}.{name}', f'entity.{NS}.{name}'):
             en[key] = f'{colour_en} Axolotl Cushion'
             sv[key] = f'Axolotlkudde ({colour_sv})'
+
+
+def stretched_box(frm, to, areas, cull=()):
+    """A box whose every side shows a whole area of the axolotl texture (64x64, texture pixels)."""
+    faces = {}
+    for side, (u0, v0, u1, v1) in areas.items():
+        face = {'uv': [u0 / 4, v0 / 4, u1 / 4, v1 / 4], 'texture': '#axolotl'}
+        if side in cull:
+            face['cullface'] = side
+        faces[side] = face
+    return {'from': frm, 'to': to, 'faces': faces}
+
+
+def flat_plane(frm, to, axis_faces, area, rotation=0):
+    """A flat piece (gill, leg, tail) showing an area of the axolotl texture on both its sides, mirrored on the back."""
+    u0, v0, u1, v1 = area
+    front, back = axis_faces
+    faces = {front: {'uv': [u0 / 4, v0 / 4, u1 / 4, v1 / 4], 'texture': '#axolotl'},
+             back: {'uv': [u1 / 4, v0 / 4, u0 / 4, v1 / 4], 'texture': '#axolotl'}}
+    if rotation:
+        for face in faces.values():
+            face['rotation'] = rotation
+    return {'from': frm, 'to': to, 'shade': True, 'faces': faces}
+
+
+def chest_lower_jaw():
+    """The axolotl chest's lower jaw, legs and tail, facing north. The upper jaw is drawn by the block entity."""
+    return [
+        stretched_box([1, 0, 1], [15, 8, 15], {
+            'north': (10, 21, 18, 25), 'south': (28, 21, 36, 25), 'west': (0, 21, 10, 25), 'east': (18, 21, 28, 25),
+            'up': (13, 1, 21, 6),       # inside the mouth
+            'down': (18, 11, 26, 21)}, cull=('down',)),
+        flat_plane([-2, 0.05, 2], [1, 0.05, 6], ('up', 'down'), (2, 13, 5, 18), rotation=90),     # legs
+        flat_plane([15, 0.05, 2], [18, 0.05, 6], ('up', 'down'), (2, 13, 5, 18), rotation=270),
+        flat_plane([-2, 0.05, 10], [1, 0.05, 14], ('up', 'down'), (2, 13, 5, 18), rotation=90),
+        flat_plane([15, 0.05, 10], [18, 0.05, 14], ('up', 'down'), (2, 13, 5, 18), rotation=270),
+        flat_plane([8, 1, 15], [8, 7, 22], ('west', 'east'), (2, 31, 14, 36)),                    # tail
+    ]
+
+
+def chest_upper_jaw():
+    """The closed upper jaw, for the item model: as AxolotlChestLidModel draws it."""
+    return [
+        stretched_box([1, 8, 1], [15, 14, 15], {
+            'north': (5, 6, 13, 11), 'south': (18, 6, 26, 11), 'west': (0, 6, 5, 11), 'east': (13, 6, 18, 11),
+            'up': (5, 1, 13, 6), 'down': (13, 1, 21, 6)}),
+        flat_plane([2, 14, 12.5], [14, 19, 12.5], ('north', 'south'), (3, 37, 11, 40)),
+        flat_plane([-3, 8, 12], [1, 17, 12], ('north', 'south'), (0, 40, 3, 47)),
+        flat_plane([15, 8, 12], [19, 17, 12], ('north', 'south'), (11, 40, 14, 47)),
+    ]
+
+
+def axolotl_chests(en, sv):
+    """Axolotl chests: made with a bucket of axolotl on a chest; they hold as much as a double chest."""
+    rotations = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    for variant, colour_en, colour_sv in VARIANTS:
+        name = f'{variant}_axolotl_chest'
+        textures = {'axolotl': f'minecraft:entity/axolotl/axolotl_{variant}', 'particle': f'minecraft:entity/axolotl/axolotl_{variant}'}
+        write(f'{A}/models/block/{name}.json', {'parent': 'minecraft:block/block', 'textures': textures, 'elements': chest_lower_jaw()})
+        write(f'{A}/models/item/{name}.json', {'parent': 'minecraft:block/block', 'textures': textures,
+                                                'elements': chest_lower_jaw() + chest_upper_jaw()})
+        write(f'{A}/blockstates/{name}.json', {'variants': {
+            f'facing={facing}': ({'model': f'{NS}:block/{name}', 'y': y} if y else {'model': f'{NS}:block/{name}'})
+            for facing, y in rotations.items()}})
+        write(f'{A}/items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{name}'}})
+        loot(name)
+        en[f'block.{NS}.{name}'] = f'{colour_en} Axolotl Chest'
+        sv[f'block.{NS}.{name}'] = f'Axolotlkista ({colour_sv})'
+    en[f'container.{NS}.axolotl_chest'] = 'Axolotl Chest'
+    sv[f'container.{NS}.axolotl_chest'] = 'Axolotlkista'
 
 
 if __name__ == '__main__':

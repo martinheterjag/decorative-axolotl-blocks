@@ -247,5 +247,11 @@
   "item.decorative_axolotl_blocks.cyan_axolotl_cushion": "Cyan Axolotl Cushion",
   "entity.decorative_axolotl_blocks.cyan_axolotl_cushion": "Cyan Axolotl Cushion",
   "item.decorative_axolotl_blocks.blue_axolotl_cushion": "Blue Axolotl Cushion",
-  "entity.decorative_axolotl_blocks.blue_axolotl_cushion": "Blue Axolotl Cushion"
+  "entity.decorative_axolotl_blocks.blue_axolotl_cushion": "Blue Axolotl Cushion",
+  "block.decorative_axolotl_blocks.lucy_axolotl_chest": "Pink Axolotl Chest",
+  "block.decorative_axolotl_blocks.wild_axolotl_chest": "Brown Axolotl Chest",
+  "block.decorative_axolotl_blocks.gold_axolotl_chest": "Gold Axolotl Chest",
+  "block.decorative_axolotl_blocks.cyan_axolotl_chest": "Cyan Axolotl Chest",
+  "block.decorative_axolotl_blocks.blue_axolotl_chest": "Blue Axolotl Chest",
+  "container.decorative_axolotl_blocks.axolotl_chest": "Axolotl Chest"
 }
