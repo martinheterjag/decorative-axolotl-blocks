@@ -3,7 +3,8 @@
  "id": "decorative_axolotl_blocks",
  "version": "${version}",
  "name": "Decorative Axolotl Blocks",
- "description": "Put stuffed axolotls in glass and stained glass blocks, build metal axolotl statues, and ride axolotl minecarts and boats.",
+ "description": "Axolotl-themed blocks, furniture, vehicles and clothing: stuffed axolotls in glass, statues, head blocks, stairs and slabs, beds, cushions, chests, boats, minecarts and an axolotl outfit.",
+ "icon": "assets/decorative_axolotl_blocks/icon.png",
  "authors": [
   "martinheterjag"
  ],

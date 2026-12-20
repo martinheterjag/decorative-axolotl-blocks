@@ -248,6 +248,7 @@ world of its own:
 | `cushions` | Empties a bucket on a cushion and sits on it |
 | `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
 | `showcase` | Not a check: builds the axolotl house at the top of this README and takes its picture |
+| `icon` | Not a check: takes the picture the mod's icon is made from, with `java tools/MakeIcon.java <picture> src/main/resources/assets/decorative_axolotl_blocks/icon.png 256` |
 
 Run them all, or only some groups:
 
