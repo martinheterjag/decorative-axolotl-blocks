@@ -325,9 +325,10 @@ def big_axolotl(part):
         flat(-2.5, 6, 2, 9.5, (2, 13, 5, 18), rotation=90, both=True),     # hind legs
         flat(14, 6, 18.5, 9.5, (2, 13, 5, 18), rotation=270, both=True),
         # The tail lies on the blanket and hangs over the foot end of the bed.
-        flat(4.5, 10, 11.5, 16, (2, 31, 8, 36), rotation=90),
+        # In the axolotl texture the tail's right end (u 14) is at the body and its left end (u 2) the tip.
+        flat(4.5, 10, 11.5, 16, (14, 31, 8, 36), rotation=90),
         {'from': [4.5, 3, 16.02], 'to': [11.5, 9, 16.02], 'shade': True, 'faces': {
-            'south': {'uv': [8 / 4, 31 / 4, 14 / 4, 36 / 4], 'rotation': 90, 'texture': '#axolotl'}}},
+            'south': {'uv': [8 / 4, 31 / 4, 2 / 4, 36 / 4], 'rotation': 90, 'texture': '#axolotl'}}},
     ]
 
 
@@ -666,7 +667,8 @@ def chest_lower_jaw():
         flat_plane([15, 0.05, 2], [18, 0.05, 6], ('up', 'down'), (2, 13, 5, 18), rotation=270),
         flat_plane([-2, 0.05, 10], [1, 0.05, 14], ('up', 'down'), (2, 13, 5, 18), rotation=90),
         flat_plane([15, 0.05, 10], [18, 0.05, 14], ('up', 'down'), (2, 13, 5, 18), rotation=270),
-        flat_plane([8, 1, 15], [8, 7, 22], ('west', 'east'), (2, 31, 14, 36)),                    # tail
+        # Tail: in the axolotl texture its right end (u 14) is at the body and its left end (u 2) the tip.
+        flat_plane([8, 1, 15], [8, 7, 22], ('west', 'east'), (14, 31, 2, 36)),
     ]
 
 
