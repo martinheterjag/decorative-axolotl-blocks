@@ -78,6 +78,7 @@ def main():
     axolotl_vehicles(en, sv)
     axolotl_clothing(en, sv)
     axolotl_head_blocks(en, sv)
+    axolotl_head_stairs_and_slabs(en, sv)
     axolotl_beds(en, sv)
     axolotl_cushions(en, sv)
 
@@ -376,6 +377,202 @@ def baby_axolotls(part):
         for c in (2.9, 8, 13.1):
             pieces += baby_axolotl_figure(c, z0, k)
     return clip_to_part(pieces, part)
+
+
+# Areas of the axolotl texture (64x64, in texture pixels) that cover each side of the head pieces.
+HEAD_AREAS = {
+    'face': (5, 6, 13, 11),     # the head's front
+    'up': (5, 1, 13, 6),        # top of the head
+    'down': (13, 1, 21, 6),     # under the chin
+    'west': (0, 6, 5, 11),      # sides of the head
+    'east': (13, 6, 18, 11),
+    'south': (18, 6, 26, 11),   # back of the head
+    'north': (10, 11, 18, 21),  # skin of the back, for front faces that are not the face
+}
+
+
+def head_face(side, area, cull, frame):
+    """A face of a head piece showing one HEAD_AREAS area stretched over frame (u0, v0, u1, v1 in 0..16)."""
+    a0, b0, a1, b1 = HEAD_AREAS[area]
+    f0, g0, f1, g1 = frame
+    face = {'uv': [(a0 + (a1 - a0) * f0 / 16) / 4, (b0 + (b1 - b0) * g0 / 16) / 4,
+                   (a0 + (a1 - a0) * f1 / 16) / 4, (b0 + (b1 - b0) * g1 / 16) / 4], 'texture': '#axolotl'}
+    if cull:
+        face['cullface'] = side
+    return face
+
+
+def auto_uv(side, frm, to):
+    """Where a face of a box lies on a 16x16 picture of that side of the block, as vanilla works it out."""
+    x0, y0, z0 = frm
+    x1, y1, z1 = to
+    return {
+        'north': (16 - x1, 16 - y1, 16 - x0, 16 - y0), 'south': (x0, 16 - y1, x1, 16 - y0),
+        'west': (z0, 16 - y1, z1, 16 - y0), 'east': (16 - z1, 16 - y1, 16 - z0, 16 - y0),
+        'up': (x0, z0, x1, z1), 'down': (x0, 16 - z1, x1, 16 - z0),
+    }[side]
+
+
+def head_box(frm, to, face_frame=None, skip=()):
+    """A box of axolotl head. Its sides show the matching side of the head as if the box were part of a
+    whole head block. The north side shows the face if face_frame says where the face goes on the
+    north side, else plain skin."""
+    faces = {}
+    for side in ('north', 'south', 'west', 'east', 'up', 'down'):
+        if side in skip:
+            continue
+        on_edge = {'north': frm[2] == 0, 'south': to[2] == 16, 'west': frm[0] == 0, 'east': to[0] == 16,
+                   'up': to[1] == 16, 'down': frm[1] == 0}[side]
+        frame = auto_uv(side, frm, to)
+        area = side
+        if side == 'north' and face_frame is not None:
+            area = 'face'
+            fx0, fy0, fx1, fy1 = face_frame
+            u0, v0, u1, v1 = frame
+            # Stretch the face over face_frame, the part of the north side it covers.
+            frame = (16 * (u0 - fx0) / (fx1 - fx0), 16 * (v0 - fy0) / (fy1 - fy0), 16 * (u1 - fx0) / (fx1 - fx0), 16 * (v1 - fy0) / (fy1 - fy0))
+        faces[side] = head_face(side, area, on_edge, frame)
+    return {'from': frm, 'to': to, 'faces': faces}
+
+
+def head_gills(bottom, top, x0=0, x1=16):
+    """The gills of a head piece whose head part runs from y = bottom to top and x0 to x1. Like the head
+    block's, they stand near the back and reach 6 pixels above the top."""
+    z = 16 - 3.2
+
+    def gill(frm, to, area):
+        u0, v0, u1, v1 = area
+        return {'from': frm, 'to': to, 'shade': True, 'faces': {
+            'north': {'uv': [u0 / 4, v0 / 4, u1 / 4, v1 / 4], 'texture': '#axolotl'},
+            'south': {'uv': [u1 / 4, v0 / 4, u0 / 4, v1 / 4], 'texture': '#axolotl'}}}
+
+    return [
+        gill([x0, top, z], [x1, top + 6, z], (3, 37, 11, 40)),
+        gill([-6, bottom, z], [0, top + 6.4, z], (0, 40, 3, 47)),
+        gill([16, bottom, z], [22, top + 6.4, z], (11, 40, 14, 47)),
+    ]
+
+
+def flip_y(elements):
+    """Turns a model upside down (for top slabs' and upside-down stairs' geometry), keeping textures upright."""
+    out = []
+    for e in elements:
+        e = json.loads(json.dumps(e))
+        y0, y1 = 16 - e['to'][1], 16 - e['from'][1]
+        e['from'][1], e['to'][1] = y0, y1
+        faces = e['faces']
+        if 'up' in faces or 'down' in faces:
+            up, down = faces.pop('up', None), faces.pop('down', None)
+            if down is not None:
+                faces['up'] = down
+                if 'cullface' in down:
+                    down['cullface'] = 'up'
+            if up is not None:
+                faces['down'] = up
+                if 'cullface' in up:
+                    up['cullface'] = 'down'
+        out.append(e)
+    return out
+
+
+def stairs_elements(shape, half):
+    """Stairs facing south, so the face is on the north side: a slab, and steps of 8x8x8 quarters.
+
+    Right is west, the right hand of someone looking south. The face goes on the north side of the
+    back quarters that have nothing in front of them, stretched over all of them.
+    """
+    back = {'straight': ['w', 'e'], 'inner_right': ['w', 'e'], 'inner_left': ['w', 'e'], 'outer_right': ['w'], 'outer_left': ['e']}[shape]
+    front = {'inner_right': ['w'], 'inner_left': ['e']}.get(shape, [])
+    x = {'w': (0, 8), 'e': (8, 16)}
+    lo, hi = (8, 16) if half == 'bottom' else (0, 8)
+    open_back = [q for q in back if q not in front]
+    fx0 = min(x[q][0] for q in open_back)
+    fx1 = max(x[q][1] for q in open_back)
+    # On the north side, u runs from 16 - x.
+    face_frame = (16 - fx1, 16 - hi, 16 - fx0, 16 - lo)
+    slab_y = (0, 8) if half == 'bottom' else (8, 16)
+    elements = [head_box([0, slab_y[0], 0], [16, slab_y[1], 16])]
+    for q in back:
+        elements.append(head_box([x[q][0], lo, 8], [x[q][1], hi, 16], face_frame if q in open_back else None,
+                                 skip=('down',) if half == 'bottom' else ('up',)))
+    for q in front:
+        elements.append(head_box([x[q][0], lo, 0], [x[q][1], hi, 8], skip=('down',) if half == 'bottom' else ('up',)))
+    gx0 = min(x[q][0] for q in back)
+    gx1 = max(x[q][1] for q in back)
+    return elements + head_gills(0, 16, gx0, gx1)
+
+
+def slab_elements(half):
+    """A slab with the whole face on its north side and the gills above it."""
+    y0, y1 = (0, 8) if half == 'bottom' else (8, 16)
+    box = head_box([0, y0, 0], [16, y1, 16])
+    # Stretch every side over the slab, not just its half of a block.
+    for side, face in box['faces'].items():
+        area = 'face' if side == 'north' else side
+        frame = (0, 0, 16, 16)
+        face.update(head_face(side, area, 'cullface' in face, frame))
+    return [box] + head_gills(y0, y1)
+
+
+def axolotl_head_stairs_and_slabs(en, sv):
+    """Stairs and slabs of axolotl head, with the face and gills, crafted like any stairs and slabs."""
+    rotations = {'south': 0, 'west': 90, 'north': 180, 'east': 270}
+    stairs_all, slabs_all = [], []
+    for variant, colour_en, colour_sv in VARIANTS:
+        block = f'{variant}_axolotl_head_block'
+        stairs = f'{variant}_axolotl_head_stairs'
+        slab = f'{variant}_axolotl_head_slab'
+        stairs_all.append(f'{NS}:{stairs}')
+        slabs_all.append(f'{NS}:{slab}')
+        textures = {'axolotl': f'minecraft:entity/axolotl/axolotl_{variant}', 'particle': f'minecraft:entity/axolotl/axolotl_{variant}'}
+        variants = {}
+        for half in ('bottom', 'top'):
+            for shape in ('straight', 'inner_left', 'inner_right', 'outer_left', 'outer_right'):
+                model = f'{NS}:block/{stairs}_{shape}_{half}'
+                write(f'{A}/models/block/{stairs}_{shape}_{half}.json', {
+                    'parent': 'minecraft:block/stairs' if (shape, half) == ('straight', 'bottom') else 'minecraft:block/block',
+                    'textures': textures, 'elements': stairs_elements(shape, half)})
+                for facing, y in rotations.items():
+                    variants[f'facing={facing},half={half},shape={shape}'] = {'model': model, 'y': y} if y else {'model': model}
+        write(f'{A}/blockstates/{stairs}.json', {'variants': variants})
+        write(f'{A}/items/{stairs}.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:block/{stairs}_straight_bottom'}})
+
+        # The model files are made facing south; the slab's face, like the head block's, is north at y = 0.
+        slab_rotations = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+        variants = {}
+        for half in ('bottom', 'top'):
+            write(f'{A}/models/block/{slab}_{half}.json', {
+                'parent': 'minecraft:block/slab' if half == 'bottom' else 'minecraft:block/block',
+                'textures': textures, 'elements': slab_elements(half)})
+        for facing, y in slab_rotations.items():
+            for kind, model in (('bottom', f'{NS}:block/{slab}_bottom'), ('top', f'{NS}:block/{slab}_top'), ('double', f'{NS}:block/{block}')):
+                variants[f'facing={facing},type={kind}'] = {'model': model, 'y': y} if y else {'model': model}
+        write(f'{A}/blockstates/{slab}.json', {'variants': variants})
+        write(f'{A}/items/{slab}.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:block/{slab}_bottom'}})
+
+        loot(stairs)
+        # As vanilla slabs: a double slab drops two.
+        write(f'{D}/loot_table/blocks/{slab}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{
+            'type': 'minecraft:item', 'name': f'{NS}:{slab}', 'modifier': [
+                {'type': 'minecraft:set_count', 'count': 2,
+                 'condition': {'type': 'minecraft:match_block', 'blocks': f'{NS}:{slab}', 'state': {'type': 'double'}}},
+                {'type': 'minecraft:explosion_decay'}]}]}], 'random_sequence': f'{NS}:blocks/{slab}'})
+
+        key = {'#': f'{NS}:{block}'}
+        write(f'{D}/recipe/{stairs}.json', {'type': 'minecraft:crafting_shaped', 'category': 'building', 'group': 'axolotl_head_stairs',
+                                            'key': key, 'pattern': ['#  ', '## ', '###'], 'result': {'count': 4, 'id': f'{NS}:{stairs}'}})
+        write(f'{D}/recipe/{slab}.json', {'type': 'minecraft:crafting_shaped', 'category': 'building', 'group': 'axolotl_head_slab',
+                                          'key': key, 'pattern': ['###'], 'result': {'count': 6, 'id': f'{NS}:{slab}'}})
+        write(f'{D}/recipe/{block}_from_slabs.json', {'type': 'minecraft:crafting_shaped', 'category': 'building', 'group': 'axolotl_head_block',
+                                                      'key': {'#': f'{NS}:{slab}'}, 'pattern': ['#', '#'], 'result': {'count': 1, 'id': f'{NS}:{block}'}})
+
+        en[f'block.{NS}.{stairs}'] = f'{colour_en} Axolotl Head Stairs'
+        en[f'block.{NS}.{slab}'] = f'{colour_en} Axolotl Head Slab'
+        sv[f'block.{NS}.{stairs}'] = f'Axolotlhuvudtrappa ({colour_sv})'
+        sv[f'block.{NS}.{slab}'] = f'Axolotlhuvudplatta ({colour_sv})'
+    for tag, values in (('stairs', stairs_all), ('slabs', slabs_all)):
+        write(f'{R}/data/minecraft/tags/block/{tag}.json', {'replace': False, 'values': values})
+        write(f'{R}/data/minecraft/tags/item/{tag}.json', {'replace': False, 'values': values})
 
 
 def axolotl_beds(en, sv):

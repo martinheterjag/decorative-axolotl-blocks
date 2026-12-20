@@ -216,6 +216,7 @@ public class AxolotlGlassClientGameTest implements FabricClientGameTest {
 		testHeadBlocks(context, server);
 		testBeds(context, server);
 		testCushions(context, server);
+		testHeadStairsAndSlabs(context, server);
 	}
 
 	/** Summons a vanilla vehicle, uses a bucket of axolotl on it like a player would and checks what it became. */
@@ -488,5 +489,60 @@ public class AxolotlGlassClientGameTest implements FabricClientGameTest {
 		server.runCommand("tp @p 0.5 -58.8 28.0 0 35");
 		context.waitTicks(20);
 		context.takeScreenshot("axolotl_item_icons");
+	}
+
+	/** Crafts head stairs and slabs, then shows every shape and both halves. */
+	private static void testHeadStairsAndSlabs(ClientGameTestContext context, TestServerContext server) {
+		Axolotl.Variant gold = Axolotl.Variant.GOLD;
+		ItemStack head = new ItemStack(AxolotlHeadBlocks.BLOCKS.get(gold));
+		ItemStack none = ItemStack.EMPTY;
+		ItemStack stairs = craft(server, 3, 3, List.of(head, none, none, head, head, none, head, head, head));
+		ItemStack slabs = craft(server, 3, 1, List.of(head, head, head));
+		ItemStack back = craft(server, 1, 2, List.of(new ItemStack(AxolotlHeadBlocks.SLABS.get(gold)), new ItemStack(AxolotlHeadBlocks.SLABS.get(gold))));
+		if (stairs.getItem() != AxolotlHeadBlocks.STAIRS.get(gold).asItem() || stairs.getCount() != 4
+				|| slabs.getItem() != AxolotlHeadBlocks.SLABS.get(gold).asItem() || slabs.getCount() != 6
+				|| back.getItem() != head.getItem()) {
+			throw new AssertionError("Head stairs and slab recipes gave " + stairs + ", " + slabs + ", " + back);
+		}
+
+		server.runCommand("kill @e[type=!player]");
+		server.runCommand("fill -14 -60 24 14 -50 44 air");
+		Axolotl.Variant[] variants = Axolotl.Variant.values();
+		for (int i = 0; i < variants.length; i++) {
+			int x = -6 + i * 3;
+			String id = "decorative_axolotl_blocks:" + variants[i].getSerializedName() + "_axolotl_head_";
+			server.runCommand("setblock " + x + " -60 30 " + id + "stairs[facing=south]");
+			server.runCommand("setblock " + x + " -60 34 " + id + "slab[facing=north,type=bottom]");
+			server.runCommand("setblock " + x + " -59 36 " + id + "slab[facing=north,type=top]");
+			server.runCommand("setblock " + x + " -60 38 " + id + "slab[facing=north,type=double]");
+		}
+		// Every stair shape, both halves, in gold, on its own so neighbours don't change the shape.
+		String[] shapes = {"straight", "inner_left", "inner_right", "outer_left", "outer_right"};
+		for (int i = 0; i < shapes.length; i++) {
+			String id = "decorative_axolotl_blocks:gold_axolotl_head_stairs[facing=south,shape=" + shapes[i];
+			server.runCommand("setblock " + (-6 + i * 3) + " -60 42 " + id + ",half=bottom]");
+			server.runCommand("setblock " + (-6 + i * 3) + " -58 42 " + id + ",half=top]");
+		}
+		server.runCommand("tp @p 0.5 -57.5 25.5 0 25");
+		context.waitTicks(30);
+		context.takeScreenshot("axolotl_head_stairs_slabs");
+		server.runCommand("tp @p -3.5 -58.5 31.5 -30 25");
+		context.waitTicks(20);
+		context.takeScreenshot("axolotl_head_slabs_close");
+		server.runCommand("fill -14 -60 29 14 -50 39 air");
+		server.runCommand("tp @p 0.5 -57.0 36.5 0 25");
+		context.waitTicks(20);
+		context.takeScreenshot("axolotl_head_stair_shapes");
+		server.runCommand("tp @p 8.5 -56.5 47.5 135 30");
+		context.waitTicks(20);
+		context.takeScreenshot("axolotl_head_stair_shapes_back");
+	}
+
+	private static ItemStack craft(TestServerContext server, int width, int height, List<ItemStack> items) {
+		return server.computeOnServer(s -> {
+			CraftingInput input = CraftingInput.of(width, height, items);
+			return s.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, s.overworld())
+				.map(recipe -> recipe.value().assemble(input)).orElse(ItemStack.EMPTY);
+		});
 	}
 }

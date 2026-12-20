@@ -8,7 +8,7 @@ metal axolotl statues.
 - Craft gold, iron or copper axolotl statues on a quartz pedestal.
 - Ride axolotl minecarts and axolotl boats in every axolotl colour.
 - Dress up in axolotl clothing: a hood, a sweater, pants and slippers.
-- Build with axolotl head blocks in every axolotl colour.
+- Build with axolotl head blocks, stairs and slabs in every axolotl colour.
 - Sleep in axolotl beds: empty a bucket of axolotl on any bed.
 - Sit on axolotl cushions: empty a bucket of axolotl on any cushion.
 
@@ -104,6 +104,17 @@ the colour of the axolotl in the bucket (the bucket is used up).
 - The gills stick out of the block. They are only for show: you walk straight through them.
 - They are as soft as wool, and they burn like wool.
 
+### Stairs and slabs
+
+Axolotl head blocks make stairs and slabs the usual way: six in a stair shape give four **Axolotl
+Head Stairs**, three in a row give six **Axolotl Head Slabs**, and two slabs on top of each other
+craft back into a head block.
+
+![Axolotl head stairs and slabs](docs/axolotl_head_stairs_slabs.png)
+
+They have the face and the gills too. On stairs, the face is on the step that faces you; a slab
+has the whole face, a little squashed. Two slabs in one place look like a head block.
+
 ## Axolotl beds
 
 Empty a **Bucket of Axolotl** on a bed of any colour (or on an axolotl bed) to give it an axolotl
@@ -155,7 +166,7 @@ it into an axolotl cushion in the colour of the axolotl in the bucket. You get t
 | Axolotl statues | `decorative_axolotl_blocks:golden_axolotl_statue`, `iron_axolotl_statue`, `copper_axolotl_statue` |
 | Axolotl minecart (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_minecart` |
 | Axolotl boat (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_boat` |
-| Axolotl head block | `decorative_axolotl_blocks:<variant>_axolotl_head_block` |
+| Axolotl head block | `decorative_axolotl_blocks:<variant>_axolotl_head_block`, `_head_stairs`, `_head_slab` |
 | Axolotl bed | `decorative_axolotl_blocks:<variant>_axolotl_bed`, `<variant>_baby_axolotl_bed` |
 | Axolotl cushion (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_cushion` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
@@ -203,7 +214,7 @@ org.gradle.java.installations.paths=/path/to/jdk-25
 `src/gametest` contains an automated client test. It starts the game, fills a stained glass
 block with a bucket of axolotl, places every kind of axolotl glass, checks the statue recipes,
 places a statue of each metal, stands on one, removes it, turns a minecart and a boat into axolotl
-ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, crafts head blocks, empties buckets on beds and a cushion, sits on a cushion, and saves screenshots to
+ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, crafts head blocks, stairs and slabs, empties buckets on beds and a cushion, sits on a cushion, and saves screenshots to
 `build/run/clientGameTest/screenshots/`:
 
 ```sh

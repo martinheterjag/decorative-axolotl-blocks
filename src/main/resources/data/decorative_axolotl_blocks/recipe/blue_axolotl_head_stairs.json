@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "axolotl_head_stairs",
+  "key": {
+    "#": "decorative_axolotl_blocks:blue_axolotl_head_block"
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "decorative_axolotl_blocks:blue_axolotl_head_stairs"
+  }
+}

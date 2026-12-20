@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "axolotl_head_block",
+  "key": {
+    "#": "decorative_axolotl_blocks:gold_axolotl_head_slab"
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decorative_axolotl_blocks:gold_axolotl_head_block"
+  }
+}

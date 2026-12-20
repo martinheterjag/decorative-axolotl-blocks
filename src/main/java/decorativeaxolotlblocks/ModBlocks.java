@@ -112,6 +112,8 @@ public final class ModBlocks {
 			.displayItems((params, output) -> {
 				AXOLOTL_STATUES.values().forEach(output::accept);
 				AxolotlHeadBlocks.BLOCKS.values().forEach(output::accept);
+				AxolotlHeadBlocks.STAIRS.values().forEach(output::accept);
+				AxolotlHeadBlocks.SLABS.values().forEach(output::accept);
 				AxolotlBeds.ADULT.values().forEach(output::accept);
 				AxolotlBeds.BABY.values().forEach(output::accept);
 				AxolotlCushions.ITEMS.values().forEach(output::accept);
