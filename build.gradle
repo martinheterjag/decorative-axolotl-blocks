@@ -72,3 +72,11 @@ fabricApi {
 		eula = false
 	}
 }
+
+// Run only some test groups (see AxolotlTestBase): ./gradlew runClientGameTest -Ptests=chests,beds
+tasks.named("runClientGameTest") {
+	def selected = project.findProperty("tests")
+	if (selected) {
+		jvmArgs "-Daxolotl.tests=${selected}"
+	}
+}

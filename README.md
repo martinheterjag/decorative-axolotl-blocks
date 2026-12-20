@@ -211,14 +211,25 @@ org.gradle.java.installations.paths=/path/to/jdk-25
 
 ## Testing
 
-`src/gametest` contains an automated client test. It starts the game, fills a stained glass
-block with a bucket of axolotl, places every kind of axolotl glass, checks the statue recipes,
-places a statue of each metal, stands on one, removes it, turns a minecart and a boat into axolotl
-ones with buckets, rolls an axolotl minecart both ways, crafts the clothing, checks the set bonus, crafts head blocks, stairs and slabs, empties buckets on beds and a cushion, sits on a cushion, and saves screenshots to
-`build/run/clientGameTest/screenshots/`:
+`src/gametest` contains automated client tests. They start the game, try each feature the way a
+player would and save screenshots to `build/run/clientGameTest/screenshots/`. Each group runs in a
+world of its own:
+
+| Group | What it does |
+|---|---|
+| `glass` | Fills a stained glass block with a bucket of axolotl and places every kind of axolotl glass |
+| `statues` | Checks the statue recipes, places a statue of each metal, stands on one and removes it |
+| `vehicles` | Turns a minecart and a boat into axolotl ones with buckets and rolls an axolotl minecart both ways |
+| `clothing` | Crafts the clothing and checks the set bonus |
+| `heads` | Crafts head blocks, stairs and slabs |
+| `beds` | Empties buckets on beds |
+| `cushions` | Empties a bucket on a cushion and sits on it |
+
+Run them all, or only some groups:
 
 ```sh
 ./gradlew runClientGameTest
+./gradlew runClientGameTest -Ptests=beds,cushions
 ```
 
 The test code is not included in the mod jar.

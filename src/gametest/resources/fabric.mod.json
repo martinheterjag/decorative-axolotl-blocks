@@ -4,6 +4,14 @@
   "version": "1.0.0",
   "environment": "*",
   "entrypoints": {
-    "fabric-client-gametest": ["decorativeaxolotlblocks.test.AxolotlGlassClientGameTest"]
+    "fabric-client-gametest": [
+      "decorativeaxolotlblocks.test.GlassTest",
+      "decorativeaxolotlblocks.test.StatueTest",
+      "decorativeaxolotlblocks.test.VehicleTest",
+      "decorativeaxolotlblocks.test.ClothingTest",
+      "decorativeaxolotlblocks.test.HeadBlockTest",
+      "decorativeaxolotlblocks.test.BedTest",
+      "decorativeaxolotlblocks.test.CushionTest"
+    ]
   }
 }
