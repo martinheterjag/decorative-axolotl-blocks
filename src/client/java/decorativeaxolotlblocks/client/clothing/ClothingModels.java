@@ -1,5 +1,7 @@
 package decorativeaxolotlblocks.client.clothing;
 
+import decorativeaxolotlblocks.DecorativeAxolotlBlocks;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -26,6 +28,20 @@ public final class ClothingModels {
 		root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9F, 12.0F, 0.0F));
 		root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9F, 12.0F, 0.0F));
 		return mesh;
+	}
+
+	public static final ModelLayerLocation TAIL_LAYER = new ModelLayerLocation(DecorativeAxolotlBlocks.id("axolotl_pants_tail"), "main");
+
+	/**
+	 * The axolotl's tail, at its own size, fixed to the body at the back of the waist and pointing
+	 * back and a little up. Uses the copy of the axolotl texture in {@link ClothingTextures#hood}.
+	 */
+	public static LayerDefinition tail() {
+		MeshDefinition mesh = emptyHumanoid();
+		mesh.getRoot().getChild("body").addOrReplaceChild("tail",
+			CubeListBuilder.create().texOffs(ClothingTextures.HOOD_AXOLOTL_U + 2, 19).addBox(0.0F, -2.5F, 0.0F, 0.0F, 5.0F, 12.0F),
+			PartPose.offsetAndRotation(0.0F, 10.5F, 2.0F, 0.15F, 0.0F, 0.0F));
+		return LayerDefinition.create(mesh, 128, 64);
 	}
 
 	public static LayerDefinition legs() {

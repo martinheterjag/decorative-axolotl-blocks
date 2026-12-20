@@ -84,14 +84,14 @@ and wear.
 |---|---|
 | Leather Cap | **Axolotl Hood**: an axolotl head with gills and eyes, open at the face |
 | Leather Tunic | **Axolotl Sweater**: a green sweater with the axolotl's face on the chest |
-| Leather Pants | **Axolotl Pants**: green pants with a little axolotl face on each knee |
+| Leather Pants | **Axolotl Pants**: green pants with a little axolotl face on each knee and an axolotl tail that sways as you walk |
 | Leather Boots | **Axolotl Slippers**: a small axolotl around each foot |
 
 ![Axolotl clothing](docs/axolotl_clothing.png)
 
 - They protect like leather armour, and like leather they keep powder snow from freezing you.
 - Wearing all four pieces, in any colours, lets you hold your breath longer, like Respiration III.
-- The hood and slippers have their own 3D shapes. On player models changed by other mods they may
+- The hood, the slippers and the pants' tail have their own 3D shapes. On player models changed by other mods they may
   not line up.
 
 ## Axolotl head blocks

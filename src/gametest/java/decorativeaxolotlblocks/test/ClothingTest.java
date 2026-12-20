@@ -92,5 +92,9 @@ public class ClothingTest extends AxolotlTestBase {
 		server.runCommand("tp @p -0.5 -59.3 35.0 160 15");
 		context.waitTicks(20);
 		context.takeScreenshot("axolotl_clothing_back");
+		// From the side, to see the pants' tail.
+		server.runCommand("tp @p 3.0 -59.2 32.5 90 10");
+		context.waitTicks(20);
+		context.takeScreenshot("axolotl_clothing_side");
 	}
 }

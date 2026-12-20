@@ -117,8 +117,8 @@ public final class ClothingTextures {
 				}
 			}
 			fill(out, HOOD_EYE_U * a, HOOD_EYE_V * a, 8 * a, 8 * a, darkest(axolotl, FACE_U * a, FACE_V * a, FACE_W * a, FACE_H * a));
-			// The gills are flat and only textured on one side; give the other side a mirrored copy, as the hood culls back faces.
-			int[][] flatFaces = {{3, 37, 8, 3, 11}, {0, 40, 3, 7, 3}, {11, 40, 3, 7, 14}};
+			// The gills and the tail (for the pants) are flat and only textured on one side; give the other side a mirrored copy, as the hood culls back faces.
+			int[][] flatFaces = {{3, 37, 8, 3, 11}, {0, 40, 3, 7, 3}, {11, 40, 3, 7, 14}, {2, 31, 12, 5, 14}};
 			for (int[] face : flatFaces) {
 				mirrorIfEmpty(out, (HOOD_AXOLOTL_U + face[0]) * a, face[1] * a, face[2] * a, face[3] * a, (HOOD_AXOLOTL_U + face[4]) * a);
 			}
