@@ -53,15 +53,6 @@
           ],
           "texture": "#axolotl"
         },
-        "up": {
-          "uv": [
-            3.25,
-            0.25,
-            5.25,
-            1.5
-          ],
-          "texture": "#axolotl"
-        },
         "down": {
           "uv": [
             4.5,

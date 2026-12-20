@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 /**
  * The upper jaw of the axolotl chest: the lid, with the eyes on its front and the gills on top and
- * at the sides. Entity model units (y down, the block's bottom at y = 24, the face towards -z),
+ * at the sides; and the floor of the mouth. Entity model units (y down, the block's bottom at y = 24, the face towards -z),
  * hinged at the back of the lower jaw. The model state is how far it is open, 0 to 1.
  */
 public class AxolotlChestLidModel extends Model<Float> {
@@ -32,6 +32,10 @@ public class AxolotlChestLidModel extends Model<Float> {
 			.texOffs(32, 20).addBox(7.0F, -9.0F, -3.0F, 4.0F, 9.0F, 0.0F),
 			// The hinge: the back of the lower jaw's top, block y 8, z 15.
 			PartPose.offset(0.0F, 16.0F, 7.0F));
+		// The floor of the mouth, on top of the lower jaw (the block model); it stays put.
+		mesh.getRoot().addOrReplaceChild("floor",
+			CubeListBuilder.create().texOffs(0, 30).addBox(-7.0F, 15.99F, -7.0F, 14.0F, 0.0F, 14.0F),
+			PartPose.ZERO);
 		return LayerDefinition.create(mesh, 64, 64);
 	}
 

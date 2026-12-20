@@ -661,7 +661,7 @@ def chest_lower_jaw():
     return [
         stretched_box([1, 0, 1], [15, 8, 15], {
             'north': (10, 21, 18, 25), 'south': (28, 21, 36, 25), 'west': (0, 21, 10, 25), 'east': (18, 21, 28, 25),
-            'up': (13, 1, 21, 6),       # inside the mouth
+            # No top: the block entity renderer draws the floor of the mouth there.
             'down': (18, 11, 26, 21)}, cull=('down',)),
         flat_plane([-2, 0.05, 2], [1, 0.05, 6], ('up', 'down'), (2, 13, 5, 18), rotation=90),     # legs
         flat_plane([15, 0.05, 2], [18, 0.05, 6], ('up', 'down'), (2, 13, 5, 18), rotation=270),
