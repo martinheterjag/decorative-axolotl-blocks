@@ -273,5 +273,8 @@
   "block.decorative_axolotl_blocks.wild_baby_axolotl_soul_lantern": "Axolotlungesjälslykta (brun)",
   "block.decorative_axolotl_blocks.gold_baby_axolotl_soul_lantern": "Axolotlungesjälslykta (guldfärgad)",
   "block.decorative_axolotl_blocks.cyan_baby_axolotl_soul_lantern": "Axolotlungesjälslykta (turkos)",
-  "block.decorative_axolotl_blocks.blue_baby_axolotl_soul_lantern": "Axolotlungesjälslykta (blå)"
+  "block.decorative_axolotl_blocks.blue_baby_axolotl_soul_lantern": "Axolotlungesjälslykta (blå)",
+  "block.decorative_axolotl_blocks.axolotl_chiseled_stone": "Mejslad axolotlsten",
+  "block.decorative_axolotl_blocks.axolotl_portal": "Axolotlportal",
+  "biome.decorative_axolotl_blocks.axolotl_forest": "Axolotlskog"
 }

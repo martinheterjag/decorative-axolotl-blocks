@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    "minecraft:bedrock_floor",
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:above_preliminary_surface"
+      },
+      "then_run": {
+        "type": "minecraft:condition",
+        "if_true": "minecraft:on_floor",
+        "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+            {
+              "type": "minecraft:condition",
+              "if_true": "minecraft:not_underwater",
+              "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                  "id": "decorative_axolotl_blocks:lucy_axolotl_head_block",
+                  "properties": {
+                    "facing": "north"
+                  }
+                }
+              }
+            },
+            {
+              "type": "minecraft:block",
+              "result_state": {
+                "id": "decorative_axolotl_blocks:blue_axolotl_head_block",
+                "properties": {
+                  "facing": "north"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "minecraft:overworld/underground"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/nether_portal_ns",
+  "textures": {
+    "portal": "decorative_axolotl_blocks:block/axolotl_portal",
+    "particle": "decorative_axolotl_blocks:block/axolotl_portal"
+  }
+}

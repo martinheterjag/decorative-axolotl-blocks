@@ -1,0 +1,11 @@
+{
+  "type": "decorative_axolotl_blocks:axolotl_dimension",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "decorative_axolotl_blocks:axolotl_forest"
+    },
+    "settings": "decorative_axolotl_blocks:axolotl_dimension"
+  }
+}

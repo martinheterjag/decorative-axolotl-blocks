@@ -15,6 +15,8 @@ clothing.
 - Sit on axolotl cushions: empty a bucket of axolotl on any cushion.
 - Store things in axolotl chests, as big as a double chest: sneak and empty a bucket of axolotl on a chest.
 - Light up with axolotl lanterns, glowing axolotls sitting up: empty a bucket of axolotl on a lantern.
+- Travel to the Axolotl Dimension through a portal of axolotl head blocks.
+- Build with axolotl chiseled stone, the Axolotl Dimension's stone.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
 ![Stuffed axolotls in stained glass](docs/stained_glass.png)
@@ -195,6 +197,42 @@ its front legs out to the sides, glowing from inside. You get the empty bucket b
 - The axolotl looks at you when you make or place it.
 - Thin parts (gills, legs, fins and tail) glow more, as if the light shone through them.
 
+## The Axolotl Dimension
+
+Build a frame of **axolotl head blocks** like a nether portal frame (at least 4 wide and 5 high,
+corners optional), in any mix of colours, and empty a **Bucket of Axolotl** into it. The frame
+fills with a golden portal, sparkling in all the colours of the rainbow, to the **Axolotl
+Dimension**, and you get the empty bucket back.
+
+![A river in the Axolotl Dimension](docs/axolotl_dimension.png)
+
+- Land like the overworld's, but all of it: no oceans. The ground is pink axolotl head blocks,
+  over axolotl chiseled stone and, deep down, deepslate.
+- A forest of axolotl head block trees: brown trunks, golden crowns.
+- Rivers and lakes run through the valleys, over a bed of blue head blocks.
+- Three times as much ore as in the overworld: coal, copper, iron, gold, redstone, lapis and
+  diamond.
+- Travel is 1:1: you come out at the same x and z. If there is no portal there, one is built for
+  you on the ground, in a frame of pink head blocks. The portal in the Axolotl Dimension leads
+  back to the overworld.
+- Like a nether portal, it takes four seconds of standing in it in survival.
+
+### Axolotl Chiseled Stone
+
+Stone with an axolotl cut into it, like chiseled sandstone with its creeper. Four **Chiseled Stone
+Bricks** in a 2x2 square make four; a stonecutter makes one from **Stone** or **Stone Bricks**. It
+is the stone of the Axolotl Dimension, and ore forms in it as in stone. Mined with a pickaxe, it
+drops itself.
+
+![Axolotl chiseled stone with ore, underground in the Axolotl Dimension](docs/axolotl_chiseled_stone.png)
+
+Coming later: axolotls, strange buildings with chests of axolotl things, and a big flying
+axolotl.
+
+The terrain uses the overworld's noise settings and density functions, copied from the game to
+`tools/overworld_noise_settings.json` and `tools/overworld_density_functions/`; the generator
+writes them into the mod with the continents moved inland.
+
 ## Block ids
 
 | Block | Id |
@@ -209,6 +247,8 @@ its front legs out to the sides, glowing from inside. You get the empty bucket b
 | Axolotl cushion (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_cushion` |
 | Axolotl chest | `decorative_axolotl_blocks:<variant>_axolotl_chest` |
 | Axolotl lantern | `decorative_axolotl_blocks:<variant>[_baby]_axolotl_[soul_]lantern` |
+| Axolotl chiseled stone | `decorative_axolotl_blocks:axolotl_chiseled_stone` |
+| Axolotl portal (not obtainable) | `decorative_axolotl_blocks:axolotl_portal` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
 
 - `<glass>` is `glass` or `<dye>_stained_glass`, e.g. `red_stained_glass` or `light_blue_stained_glass`.
@@ -266,6 +306,7 @@ world of its own:
 | `cushions` | Empties a bucket on a cushion and sits on it |
 | `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
 | `lanterns` | Empties buckets on a standing lantern and a hanging soul lantern, checks the light, shows all of them by day and night |
+| `dimension` | Lights a portal frame of mixed head blocks with a bucket, travels to the Axolotl Dimension and back, checks the chiseled stone recipes, trees, stone, ores and a river bed, and takes pictures of the land |
 | `showcase` | Not a check: builds the axolotl house at the top of this README and takes its picture |
 | `icon` | Not a check: takes the picture the mod's icon is made from, with `java tools/MakeIcon.java <picture> src/main/resources/assets/decorative_axolotl_blocks/icon.png 256` |
 

@@ -273,5 +273,8 @@
   "block.decorative_axolotl_blocks.wild_baby_axolotl_soul_lantern": "Brown Baby Axolotl Soul Lantern",
   "block.decorative_axolotl_blocks.gold_baby_axolotl_soul_lantern": "Gold Baby Axolotl Soul Lantern",
   "block.decorative_axolotl_blocks.cyan_baby_axolotl_soul_lantern": "Cyan Baby Axolotl Soul Lantern",
-  "block.decorative_axolotl_blocks.blue_baby_axolotl_soul_lantern": "Blue Baby Axolotl Soul Lantern"
+  "block.decorative_axolotl_blocks.blue_baby_axolotl_soul_lantern": "Blue Baby Axolotl Soul Lantern",
+  "block.decorative_axolotl_blocks.axolotl_chiseled_stone": "Axolotl Chiseled Stone",
+  "block.decorative_axolotl_blocks.axolotl_portal": "Axolotl Portal",
+  "biome.decorative_axolotl_blocks.axolotl_forest": "Axolotl Forest"
 }

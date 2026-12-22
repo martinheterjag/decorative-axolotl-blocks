@@ -83,6 +83,9 @@ def main():
     axolotl_cushions(en, sv)
     axolotl_chests(en, sv)
     axolotl_lanterns(en, sv)
+    chiseled_stone(en, sv)
+    axolotl_dimension(en, sv)
+    motion_blocking_tag()
 
     write(f'{A}/lang/en_us.json', en)
     write(f'{A}/lang/sv_se.json', sv)
@@ -141,6 +144,7 @@ def axolotl_statues(en, sv):
         sv[f'block.{NS}.{name}'] = sv_name
     # Lanterns are mined with a pickaxe too.
     tool_tags['mineable/pickaxe'] += [f'{NS}:{name}' for name, _, _, _ in lantern_blocks()]
+    tool_tags['mineable/pickaxe'].append(f'{NS}:{CHISELED_STONE}')
     for tag, values in tool_tags.items():
         write(f'{R}/data/minecraft/tags/block/{tag}.json', {'replace': False, 'values': values})
 
@@ -758,6 +762,203 @@ def axolotl_lanterns(en, sv):
         colour_en, colour_sv = colours[variant]
         en[f'block.{NS}.{name}'] = f'{colour_en} {"Baby " if baby else ""}Axolotl {"Soul " if soul else ""}Lantern'
         sv[f'block.{NS}.{name}'] = f'{"Axolotlunge" if baby else "Axolotl"}{"själs" if soul else ""}lykta ({colour_sv})'
+
+
+def motion_blocking_tag():
+    """In 26.3 a block only counts as solid ground in heightmaps (where trees grow, rain falls, portals
+    land), for suffocation and for fluids if it is in minecraft:blocks_motion. Stairs, slabs and beds get
+    there through their own tags; the portal is not solid."""
+    names = sorted(f[:-5] for f in os.listdir(f'{A}/blockstates'))
+    values = [f'{NS}:{n}' for n in names if not any(k in n for k in ('_stairs', '_slab', '_bed', 'axolotl_portal'))]
+    write(f'{R}/data/minecraft/tags/block/blocks_motion_no_leaves.json', {'replace': False, 'values': values})
+
+
+# Vanilla's ore placements (placed feature name, configured feature, count, height range); the Axolotl
+# Dimension places each three times as often. Counts are ints, ('uniform', min, max) or ('rarity', chance).
+def trapezoid(lo, hi):
+    return {'type': 'minecraft:trapezoid', 'min_inclusive': lo, 'max_inclusive': hi}
+
+
+def uniform(lo, hi):
+    return {'type': 'minecraft:uniform', 'min_inclusive': lo, 'max_inclusive': hi}
+
+
+ORES = [
+    ('ore_coal_upper', 'ore_coal', 30, uniform({'absolute': 136}, {'below_top': 0})),
+    ('ore_coal_lower', 'ore_coal_buried', 20, trapezoid({'absolute': 0}, {'absolute': 192})),
+    ('ore_iron_upper', 'ore_iron', 90, trapezoid({'absolute': 80}, {'absolute': 384})),
+    ('ore_iron_middle', 'ore_iron', 10, trapezoid({'absolute': -24}, {'absolute': 56})),
+    ('ore_iron_small', 'ore_iron_small', 10, uniform({'above_bottom': 0}, {'absolute': 72})),
+    ('ore_gold', 'ore_gold_buried', 4, trapezoid({'absolute': -64}, {'absolute': 32})),
+    ('ore_gold_lower', 'ore_gold_buried', ('uniform', 0, 1), uniform({'absolute': -64}, {'absolute': -48})),
+    ('ore_redstone', 'ore_redstone', 4, uniform({'above_bottom': 0}, {'absolute': 15})),
+    ('ore_redstone_lower', 'ore_redstone', 8, trapezoid({'above_bottom': -32}, {'above_bottom': 32})),
+    ('ore_diamond', 'ore_diamond_small', 7, trapezoid({'above_bottom': -80}, {'above_bottom': 80})),
+    ('ore_diamond_medium', 'ore_diamond_medium', 2, uniform({'absolute': -64}, {'absolute': -4})),
+    ('ore_diamond_large', 'ore_diamond_large', ('rarity', 9), trapezoid({'above_bottom': -80}, {'above_bottom': 80})),
+    ('ore_diamond_buried', 'ore_diamond_buried', 4, trapezoid({'above_bottom': -80}, {'above_bottom': 80})),
+    ('ore_lapis', 'ore_lapis', 2, trapezoid({'absolute': -32}, {'absolute': 32})),
+    ('ore_lapis_buried', 'ore_lapis_buried', 4, uniform({'above_bottom': 0}, {'absolute': 64})),
+    ('ore_copper', 'ore_copper_small', 16, trapezoid({'absolute': -16}, {'absolute': 112})),
+]
+ORE_DENSITY = 3
+DIMENSION = 'axolotl_dimension'
+CHISELED_STONE = 'axolotl_chiseled_stone'
+
+
+def chiseled_stone(en, sv):
+    """Axolotl Chiseled Stone: stone with an axolotl cut into it (texture from tools/MakeChiseledStoneTexture.java).
+    Four chiseled stone bricks make four; a stonecutter makes one from stone or stone bricks."""
+    write(f'{A}/models/block/{CHISELED_STONE}.json', {'parent': 'minecraft:block/cube_all',
+                                                     'textures': {'all': f'{NS}:block/{CHISELED_STONE}'}})
+    write(f'{A}/blockstates/{CHISELED_STONE}.json', {'variants': {'': {'model': f'{NS}:block/{CHISELED_STONE}'}}})
+    write(f'{A}/items/{CHISELED_STONE}.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:block/{CHISELED_STONE}'}})
+    loot(CHISELED_STONE)
+    write(f'{D}/recipe/{CHISELED_STONE}.json', {
+        'type': 'minecraft:crafting_shaped', 'category': 'building',
+        'key': {'#': 'minecraft:chiseled_stone_bricks'}, 'pattern': ['##', '##'],
+        'result': {'count': 4, 'id': f'{NS}:{CHISELED_STONE}'}})
+    for source in ('stone', 'stone_bricks'):
+        write(f'{D}/recipe/{CHISELED_STONE}_from_{source}_stonecutting.json', {
+            'type': 'minecraft:stonecutting', 'ingredient': f'minecraft:{source}', 'result': {'id': f'{NS}:{CHISELED_STONE}'}})
+    # Ores form in it, as in stone.
+    write(f'{R}/data/minecraft/tags/block/stone_ore_replaceables.json', {'replace': False, 'values': [f'{NS}:{CHISELED_STONE}']})
+    en[f'block.{NS}.{CHISELED_STONE}'] = 'Axolotl Chiseled Stone'
+    sv[f'block.{NS}.{CHISELED_STONE}'] = 'Mejslad axolotlsten'
+
+
+def head_block_state(variant):
+    return {'id': f'{NS}:{variant}_axolotl_head_block', 'properties': {'facing': 'north'}}
+
+
+def axolotl_dimension(en, sv):
+    """The Axolotl Dimension: land like the overworld's, but pink head blocks for ground, blue ones under
+    the rivers, a forest of brown-trunked, golden-crowned head block trees, and three times the ores."""
+    W = f'{D}/worldgen'
+    # The portal: vanilla's nether portal shape with our own golden swirl.
+    for axis, model in (('x', 'nether_portal_ns'), ('z', 'nether_portal_ew')):
+        write(f'{A}/models/block/axolotl_portal_{model.split("_")[-1]}.json', {
+            'parent': f'minecraft:block/{model}',
+            'textures': {'portal': f'{NS}:block/axolotl_portal', 'particle': f'{NS}:block/axolotl_portal'}})
+    write(f'{A}/blockstates/axolotl_portal.json', {'variants': {
+        'axis=x': {'model': f'{NS}:block/axolotl_portal_ns'}, 'axis=z': {'model': f'{NS}:block/axolotl_portal_ew'}}})
+    en[f'block.{NS}.axolotl_portal'] = 'Axolotl Portal'
+    sv[f'block.{NS}.axolotl_portal'] = 'Axolotlportal'
+    write(f'{D}/tags/block/axolotl_portal_frame.json', {'values': [f'{NS}:{v}_axolotl_head_block' for v, _, _ in VARIANTS]})
+
+    # Overworld-like, with a pink sky and fog.
+    write(f'{D}/dimension_type/{DIMENSION}.json', {
+        'ambient_light': 0.0,
+        'attributes': {
+            'minecraft:gameplay/nether_portal_spawns_piglin': False,
+            'minecraft:gameplay/respawn_anchor_works': False,
+            'minecraft:visual/cloud_color': '#ccfff0f6',
+            'minecraft:visual/fog_color': '#ffd9ea',
+            'minecraft:visual/sky_color': '#ffb0d0',
+        },
+        'coordinate_scale': 1.0, 'default_clock': 'minecraft:overworld', 'has_ceiling': False,
+        'has_ender_dragon_fight': False, 'has_skylight': True, 'height': 384, 'logical_height': 384, 'min_y': -64,
+        'infiniburn': '#minecraft:infiniburn_overworld',
+        'monster_spawn_block_light_limit': 0,
+        'monster_spawn_light_level': {'type': 'minecraft:uniform', 'min_inclusive': 0, 'max_inclusive': 7},
+        'timelines': '#minecraft:in_overworld'})
+    write(f'{D}/dimension/{DIMENSION}.json', {
+        'type': f'{NS}:{DIMENSION}',
+        'generator': {'type': 'minecraft:noise',
+                      'biome_source': {'type': 'minecraft:fixed', 'biome': f'{NS}:axolotl_forest'},
+                      'settings': f'{NS}:{DIMENSION}'}})
+    write(f'{W}/noise_settings/{DIMENSION}.json', overworld_noise_settings(f'{NS}:{DIMENSION}'))
+    # Pink head blocks on the ground, blue ones under water; deepslate deep down, as in the overworld, and
+    # axolotl chiseled stone (the default block) between.
+    write(f'{W}/material_rule/{DIMENSION}.json', {'type': 'minecraft:sequence', 'sequence': [
+        'minecraft:bedrock_floor',
+        {'type': 'minecraft:condition', 'if_true': {'type': 'minecraft:above_preliminary_surface'},
+         'then_run': {'type': 'minecraft:condition', 'if_true': 'minecraft:on_floor',
+                      'then_run': {'type': 'minecraft:sequence', 'sequence': [
+                          {'type': 'minecraft:condition', 'if_true': 'minecraft:not_underwater',
+                           'then_run': {'type': 'minecraft:block', 'result_state': head_block_state('lucy')}},
+                          {'type': 'minecraft:block', 'result_state': head_block_state('blue')}]}}},
+        'minecraft:overworld/underground']})
+
+    # The forest: straight trunks of brown head blocks with round crowns of golden ones.
+    write(f'{W}/feature/axolotl_tree.json', {
+        'type': 'minecraft:tree',
+        'below_trunk_provider': {'type': 'minecraft:rule_based', 'rules': []},
+        'decorators': [],
+        'foliage_placer': {'type': 'minecraft:blob_foliage_placer', 'height': 3, 'offset': 0, 'radius': 2},
+        'foliage_provider': {'id': f'{NS}:gold_axolotl_head_block', 'properties': {'facing': 'north'}},
+        'ignore_vines': True,
+        'minimum_size': {'type': 'minecraft:two_layers_feature_size'},
+        'trunk_placer': {'type': 'minecraft:straight_trunk_placer', 'base_height': 4, 'height_rand_a': 3, 'height_rand_b': 0},
+        'trunk_provider': {'id': f'{NS}:wild_axolotl_head_block', 'properties': {'facing': 'north'}}})
+    write(f'{W}/placed_feature/axolotl_trees.json', {
+        'feature': f'{NS}:axolotl_tree',
+        'placement': [
+            {'type': 'minecraft:count', 'count': 6},
+            {'type': 'minecraft:in_square'},
+            {'type': 'minecraft:surface_water_depth_filter', 'max_water_depth': 0},
+            {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'},
+            {'type': 'minecraft:block_predicate_filter', 'predicate': {
+                'type': 'minecraft:matching_blocks', 'offset': [0, -1, 0], 'blocks': f'{NS}:lucy_axolotl_head_block'}},
+            {'type': 'minecraft:biome'}]})
+    ores = []
+    for name, feature, count, height in ORES:
+        if isinstance(count, int):
+            frequency = {'type': 'minecraft:count', 'count': count * ORE_DENSITY}
+        elif count[0] == 'uniform':
+            frequency = {'type': 'minecraft:count', 'count': {'type': 'minecraft:uniform',
+                                                             'min_inclusive': count[1] * ORE_DENSITY, 'max_inclusive': count[2] * ORE_DENSITY}}
+        else:
+            frequency = {'type': 'minecraft:rarity_filter', 'chance': max(1, count[1] // ORE_DENSITY)}
+        write(f'{W}/placed_feature/axolotl_{name}.json', {'feature': f'minecraft:{feature}', 'placement': [
+            frequency, {'type': 'minecraft:in_square'}, {'type': 'minecraft:height_range', 'height': height}, {'type': 'minecraft:biome'}]})
+        ores.append(f'{NS}:axolotl_{name}')
+    # Steps: raw generation, lakes, local modifications, underground structures, surface structures,
+    # strongholds, underground ores, underground decoration, fluid springs, vegetal decoration, top layer.
+    write(f'{W}/biome/axolotl_forest.json', {
+        'attributes': {'minecraft:visual/sky_color': '#ffb0d0'},
+        'carvers': ['minecraft:cave', 'minecraft:cave_extra_underground', 'minecraft:canyon'],
+        'downfall': 0.4,
+        'effects': {'water_color': '#5fc8ff'},
+        'features': [[], [], [], [], [], [], ores, [], ['minecraft:spring_water'], [f'{NS}:axolotl_trees'], []],
+        'has_precipitation': True,
+        'temperature': 0.8})
+    en[f'biome.{NS}.axolotl_forest'] = 'Axolotl Forest'
+    sv[f'biome.{NS}.axolotl_forest'] = 'Axolotlskog'
+
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+# All land: continentalness is squeezed from [-1, 1] into [LAND_MIN, 1], above the coast (-0.11) and the
+# oceans. Rivers still cut through where the ridges noise makes valleys.
+LAND_MIN = 0.05
+
+
+def overworld_density(text):
+    """Points vanilla overworld density function references at our copies."""
+    return text.replace('"minecraft:overworld/', f'"{NS}:{DIMENSION}/')
+
+
+def overworld_noise_settings(material_rule):
+    """Vanilla's overworld noise settings and density functions (copied to tools/overworld_noise_settings.json
+    and tools/overworld_density_functions), with our own surface and no oceans."""
+    source = os.path.join(TOOLS, 'overworld_density_functions')
+    for root, _, files in os.walk(source):
+        for name in files:
+            relative = os.path.relpath(os.path.join(root, name), source)
+            with open(os.path.join(root, name)) as f:
+                function = json.loads(overworld_density(f.read()))
+            if relative == 'continents.json':
+                half = (1 - LAND_MIN) / 2
+                function = {'type': 'minecraft:cache', 'input': {
+                    'type': 'minecraft:add', 'left': 1 - half,
+                    'right': {'type': 'minecraft:mul', 'left': half, 'right': function['input']}}}
+            write(f'{D}/worldgen/density_function/{DIMENSION}/{relative}', function)
+    with open(os.path.join(TOOLS, 'overworld_noise_settings.json')) as f:
+        settings = json.loads(overworld_density(f.read()))
+    settings['material_rule'] = material_rule
+    # Below the surface (and above the deepslate), axolotl chiseled stone instead of stone.
+    settings['default_block'] = f'{NS}:{CHISELED_STONE}'
+    return settings
 
 
 if __name__ == '__main__':

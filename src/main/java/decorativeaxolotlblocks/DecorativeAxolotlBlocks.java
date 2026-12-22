@@ -4,6 +4,7 @@ import decorativeaxolotlblocks.clothing.AxolotlClothing;
 import decorativeaxolotlblocks.beds.AxolotlBeds;
 import decorativeaxolotlblocks.cushions.AxolotlCushions;
 import decorativeaxolotlblocks.chests.AxolotlChests;
+import decorativeaxolotlblocks.dimension.AxolotlDimension;
 import decorativeaxolotlblocks.lanterns.AxolotlLanterns;
 import decorativeaxolotlblocks.heads.AxolotlHeadBlocks;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
@@ -31,5 +32,6 @@ public class DecorativeAxolotlBlocks implements ModInitializer {
 		AxolotlCushions.register();
 		AxolotlChests.register();
 		AxolotlLanterns.register();
+		AxolotlDimension.register();
 	}
 }

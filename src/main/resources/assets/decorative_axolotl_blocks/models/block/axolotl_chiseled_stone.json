@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "decorative_axolotl_blocks:block/axolotl_chiseled_stone"
+  }
+}
