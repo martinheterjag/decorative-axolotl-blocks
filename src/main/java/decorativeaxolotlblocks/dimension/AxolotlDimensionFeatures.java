@@ -6,6 +6,8 @@ import decorativeaxolotlblocks.CaseGlass;
 import decorativeaxolotlblocks.DecorativeAxolotlBlocks;
 import decorativeaxolotlblocks.ModBlocks;
 import decorativeaxolotlblocks.beds.AxolotlBeds;
+import decorativeaxolotlblocks.cacti.Axocacti;
+import decorativeaxolotlblocks.cacti.AxocactusBlock;
 import decorativeaxolotlblocks.block.AxolotlHeadBlock;
 import decorativeaxolotlblocks.chests.AxolotlChestBlock;
 import decorativeaxolotlblocks.chests.AxolotlChests;
@@ -39,7 +41,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
  * World generation for the Axolotl Dimension that data alone cannot do: schools of axolotls in the
- * rivers, and three strange buildings with axolotl chests full of the mod's things.
+ * rivers, three strange buildings with axolotl chests full of the mod's things, and tropical islands
+ * with axolotl palms in the ocean.
  */
 public final class AxolotlDimensionFeatures {
 	public static final ResourceKey<LootTable> BUILDING_LOOT =
@@ -53,6 +56,8 @@ public final class AxolotlDimensionFeatures {
 		register("axolotl_head_house", HeadHouse.CODEC);
 		register("axolotl_upside_down_tower", UpsideDownTower.CODEC);
 		register("axolotl_aquarium", Aquarium.CODEC);
+		register("axolotl_island", TropicalIsland.CODEC);
+		register("axocactus", AxocactusColumn.CODEC);
 	}
 
 	private static void register(String name, MapCodec<? extends Feature> codec) {
@@ -152,10 +157,12 @@ public final class AxolotlDimensionFeatures {
 
 		/**
 		 * Clears the space (out to {@code clear}) and whole trees nearby, fills under the building (out to
-		 * {@code base}) with the foundation down to the ground, and patches holes around it with pink ground.
+		 * {@code base}) with the foundation down to the ground, and patches holes around it with the ground
+		 * it stands on.
 		 */
 		void prepare(int clear, int base, int height, BlockState foundation) {
-			BlockState ground = AxolotlHeadBlocks.BLOCKS.get(Axolotl.Variant.LUCY).defaultBlockState();
+			BlockState found = level.getBlockState(at(0, -1, 0));
+			BlockState ground = AxolotlDimension.isGround(found) ? found : head(Axolotl.Variant.LUCY, AxolotlDimension.GROUND_FACING);
 			int reach = clear + 4;
 			for (int x = -reach; x <= reach; x++) {
 				for (int z = -reach; z <= reach; z++) {
@@ -210,7 +217,7 @@ public final class AxolotlDimensionFeatures {
 	}
 
 	/**
-	 * Finds dry, fairly flat pink ground for a building of the given radius under the origin, looking
+	 * Finds dry, fairly flat ground (head blocks the surface rules made) for a building of the given radius under the origin, looking
 	 * past trees. Returns the first free block above the ground, or null.
 	 */
 	static BlockPos findGround(WorldGenLevel level, BlockPos origin, int radius) {
@@ -234,7 +241,7 @@ public final class AxolotlDimensionFeatures {
 		for (int i = 0; i < 24; i++) {
 			BlockState state = level.getBlockState(pos);
 			if (state.isSolid() && !AxolotlDimension.isTreeBlock(state)) {
-				return state.is(AxolotlHeadBlocks.BLOCKS.get(Axolotl.Variant.LUCY)) ? pos.above().immutable() : null;
+				return AxolotlDimension.isGround(state) ? pos.above().immutable() : null;
 			}
 			if (!state.getFluidState().isEmpty()) {
 				return null;
@@ -477,6 +484,148 @@ public final class AxolotlDimensionFeatures {
 			}
 			for (int i = 0; i < 4 + random.nextInt(3); i++) {
 				spawnAxolotl(level, random, plan.at(random.nextInt(7) - 3, 2 + random.nextInt(3), random.nextInt(7) - 3));
+			}
+			return true;
+		}
+	}
+
+	/**
+	 * A tropical island in the ocean: a low, round hill of golden head blocks (the dimension's sand) on
+	 * chiseled sandstone, rising from the sea floor to a few blocks above the sea, with one to three
+	 * axolotl palms on it.
+	 */
+	public record TropicalIsland() implements Feature {
+		public static final MapCodec<TropicalIsland> CODEC = MapCodec.unit(TropicalIsland::new);
+
+		@Override
+		public MapCodec<TropicalIsland> codec() {
+			return CODEC;
+		}
+
+		@Override
+		public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+			int sea = generator.getSeaLevel();
+			// The origin is on the sea floor; not too deep, and really under water.
+			if (origin.getY() < sea - 24 || origin.getY() > sea - 3 || !isWater(level, origin.atY(sea - 1))) {
+				return false;
+			}
+			int radius = 6 + random.nextInt(4);
+			double stretchX = 0.8 + random.nextDouble() * 0.4;
+			double stretchZ = 0.8 + random.nextDouble() * 0.4;
+			BlockState sand = AxolotlHeadBlocks.BLOCKS.get(Axolotl.Variant.GOLD).defaultBlockState()
+				.setValue(AxolotlHeadBlock.FACING, AxolotlDimension.GROUND_FACING);
+			BlockState sandstone = AxolotlDimension.CHISELED_SANDSTONE.defaultBlockState();
+			BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+			for (int dx = -radius - 2; dx <= radius + 2; dx++) {
+				for (int dz = -radius - 2; dz <= radius + 2; dz++) {
+					double d = Math.sqrt(dx * dx / (stretchX * stretchX) + dz * dz / (stretchZ * stretchZ)) / radius;
+					// A dome 3 above the sea in the middle, its edge sloping under the water.
+					int top = sea - 2 + (int) Math.round(5 * (1 - d * d) + random.nextDouble() * 0.6);
+					if (d > 1.25 || top < sea - 6) {
+						continue;
+					}
+					int x = origin.getX() + dx;
+					int z = origin.getZ() + dz;
+					int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+					for (int y = floor; y <= top; y++) {
+						level.setBlock(pos.set(x, y, z), y > top - 3 ? sand : sandstone, 2);
+					}
+				}
+			}
+			int palms = 1 + random.nextInt(3);
+			for (int i = 0; i < palms; i++) {
+				int dx = random.nextInt(radius) - radius / 2;
+				int dz = random.nextInt(radius) - radius / 2;
+				int x = origin.getX() + dx;
+				int z = origin.getZ() + dz;
+				// The heightmaps do not know about the island yet: look down for its top.
+				int y = sea + 6;
+				while (y > sea && level.isEmptyBlock(new BlockPos(x, y - 1, z))) {
+					y--;
+				}
+				if (y > sea && level.getBlockState(new BlockPos(x, y - 1, z)).is(sand.getBlock())) {
+					palm(level, random, new BlockPos(x, y, z));
+				}
+			}
+			return true;
+		}
+
+		/**
+		 * An axolotl palm: a trunk of brown head blocks leaning more and more one way, and fronds of pink
+		 * head blocks hanging out and down from its top, like gills.
+		 */
+		static void palm(WorldGenLevel level, RandomSource random, BlockPos base) {
+			BlockState trunk = AxolotlHeadBlocks.BLOCKS.get(Axolotl.Variant.WILD).defaultBlockState()
+				.setValue(AxolotlHeadBlock.FACING, AxolotlDimension.TREE_FACING);
+			BlockState frond = AxolotlHeadBlocks.BLOCKS.get(Axolotl.Variant.LUCY).defaultBlockState()
+				.setValue(AxolotlHeadBlock.FACING, AxolotlDimension.TREE_FACING);
+			Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+			int height = 6 + random.nextInt(3);
+			BlockPos top = base;
+			for (int i = 0; i < height; i++) {
+				int offset = (int) Math.round(3.0 * i * i / ((height - 1) * (height - 1)));
+				top = base.above(i).relative(lean, offset);
+				setIfFree(level, top, trunk);
+			}
+			BlockPos crown = top.above();
+			setIfFree(level, crown, frond);
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					if (dx == 0 && dz == 0) {
+						continue;
+					}
+					boolean straight = dx == 0 || dz == 0;
+					int length = straight ? 4 : 3;
+					for (int step = 1; step <= length; step++) {
+						// Out level for two blocks, then drooping a block per step.
+						int drop = Math.max(0, step - 2);
+						setIfFree(level, crown.offset(dx * step, -drop, dz * step), frond);
+					}
+				}
+			}
+		}
+
+		private static void setIfFree(WorldGenLevel level, BlockPos pos, BlockState state) {
+			BlockState there = level.getBlockState(pos);
+			if (there.isAir() || there.canBeReplaced()) {
+				level.setBlock(pos, state, 2);
+			}
+		}
+	}
+
+	/**
+	 * An axocactus of one to three blocks, looking a random way, now and then with a cactus flower on
+	 * top, like vanilla's desert cacti. Placed here rather than with a block column so that each block
+	 * knows whether it is the top (face and gills) or the bottom (legs).
+	 */
+	public record AxocactusColumn() implements Feature {
+		public static final MapCodec<AxocactusColumn> CODEC = MapCodec.unit(AxocactusColumn::new);
+
+		@Override
+		public MapCodec<AxocactusColumn> codec() {
+			return CODEC;
+		}
+
+		@Override
+		public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+			AxocactusBlock block = Axocacti.AXOCACTUS;
+			// Biased to short ones, as vanilla's are.
+			int height = 1 + random.nextInt(random.nextInt(3) + 1);
+			Direction facing = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+			int placed = 0;
+			while (placed < height && level.isEmptyBlock(origin.above(placed))
+					&& block.defaultBlockState().canSurvive(level, origin.above(placed))) {
+				placed++;
+			}
+			if (placed == 0) {
+				return false;
+			}
+			for (int i = 0; i < placed; i++) {
+				level.setBlock(origin.above(i), block.defaultBlockState().setValue(AxocactusBlock.FACING, facing)
+					.setValue(AxocactusBlock.TOP, i == placed - 1).setValue(AxocactusBlock.BOTTOM, i == 0), 2);
+			}
+			if (random.nextInt(4) == 0 && level.isEmptyBlock(origin.above(placed))) {
+				level.setBlock(origin.above(placed), Blocks.CACTUS_FLOWER.defaultBlockState(), 2);
 			}
 			return true;
 		}

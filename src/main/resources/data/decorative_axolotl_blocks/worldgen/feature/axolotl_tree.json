@@ -14,7 +14,7 @@
   "foliage_provider": {
     "id": "decorative_axolotl_blocks:gold_axolotl_head_block",
     "properties": {
-      "facing": "north"
+      "facing": "east"
     }
   },
   "ignore_vines": true,
@@ -30,7 +30,7 @@
   "trunk_provider": {
     "id": "decorative_axolotl_blocks:wild_axolotl_head_block",
     "properties": {
-      "facing": "north"
+      "facing": "east"
     }
   }
 }

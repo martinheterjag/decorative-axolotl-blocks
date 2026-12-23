@@ -3,8 +3,198 @@
   "generator": {
     "type": "minecraft:noise",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "decorative_axolotl_blocks:axolotl_forest"
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "decorative_axolotl_blocks:axolotl_ocean",
+          "parameters": {
+            "temperature": [
+              -1.2,
+              1.2
+            ],
+            "humidity": [
+              -1.2,
+              1.2
+            ],
+            "continentalness": [
+              -1.2,
+              -0.19
+            ],
+            "erosion": [
+              -1.2,
+              1.2
+            ],
+            "weirdness": [
+              -1.2,
+              1.2
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "decorative_axolotl_blocks:axolotl_mountains",
+          "parameters": {
+            "temperature": [
+              -1.2,
+              1.2
+            ],
+            "humidity": [
+              -1.2,
+              1.2
+            ],
+            "continentalness": [
+              0.03,
+              1.2
+            ],
+            "erosion": [
+              -1.2,
+              -0.375
+            ],
+            "weirdness": [
+              -1.2,
+              1.2
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "decorative_axolotl_blocks:axolotl_forest",
+          "parameters": {
+            "temperature": [
+              -1.2,
+              -0.1
+            ],
+            "humidity": [
+              -1.2,
+              0.05
+            ],
+            "continentalness": [
+              -0.19,
+              1.2
+            ],
+            "erosion": [
+              -0.375,
+              1.2
+            ],
+            "weirdness": [
+              -1.2,
+              1.2
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "decorative_axolotl_blocks:axolotl_cyan_forest",
+          "parameters": {
+            "temperature": [
+              -1.2,
+              -0.1
+            ],
+            "humidity": [
+              0.05,
+              1.2
+            ],
+            "continentalness": [
+              -0.19,
+              1.2
+            ],
+            "erosion": [
+              -0.375,
+              1.2
+            ],
+            "weirdness": [
+              -1.2,
+              1.2
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "decorative_axolotl_blocks:axolotl_blue_forest",
+          "parameters": {
+            "temperature": [
+              -0.1,
+              1.2
+            ],
+            "humidity": [
+              0.05,
+              1.2
+            ],
+            "continentalness": [
+              -0.19,
+              1.2
+            ],
+            "erosion": [
+              -0.375,
+              1.2
+            ],
+            "weirdness": [
+              -1.2,
+              1.2
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "decorative_axolotl_blocks:axolotl_brown_forest",
+          "parameters": {
+            "temperature": [
+              -0.1,
+              0.15
+            ],
+            "humidity": [
+              -1.2,
+              0.05
+            ],
+            "continentalness": [
+              -0.19,
+              1.2
+            ],
+            "erosion": [
+              -0.375,
+              1.2
+            ],
+            "weirdness": [
+              -1.2,
+              1.2
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "decorative_axolotl_blocks:axolotl_desert",
+          "parameters": {
+            "temperature": [
+              0.15,
+              1.2
+            ],
+            "humidity": [
+              -1.2,
+              0.05
+            ],
+            "continentalness": [
+              -0.19,
+              1.2
+            ],
+            "erosion": [
+              -0.375,
+              1.2
+            ],
+            "weirdness": [
+              -1.2,
+              1.2
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
     },
     "settings": "decorative_axolotl_blocks:axolotl_dimension"
   }

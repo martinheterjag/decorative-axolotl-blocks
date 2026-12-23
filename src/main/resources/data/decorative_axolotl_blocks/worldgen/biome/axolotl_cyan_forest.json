@@ -1,0 +1,75 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#ffb0d0",
+    "minecraft:gameplay/natural_mob_spawns": {
+      "modifier": "overlay",
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "axolotls": [
+            {
+              "type": "minecraft:axolotl",
+              "weight": 10,
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 3,
+                "max_inclusive": 6
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "downfall": 0.4,
+  "effects": {
+    "water_color": "#5fc8ff"
+  },
+  "features": [
+    [],
+    [
+      "decorative_axolotl_blocks:axolotl_pond"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "decorative_axolotl_blocks:axolotl_ore_coal_upper",
+      "decorative_axolotl_blocks:axolotl_ore_coal_lower",
+      "decorative_axolotl_blocks:axolotl_ore_iron_upper",
+      "decorative_axolotl_blocks:axolotl_ore_iron_middle",
+      "decorative_axolotl_blocks:axolotl_ore_iron_small",
+      "decorative_axolotl_blocks:axolotl_ore_gold",
+      "decorative_axolotl_blocks:axolotl_ore_gold_lower",
+      "decorative_axolotl_blocks:axolotl_ore_redstone",
+      "decorative_axolotl_blocks:axolotl_ore_redstone_lower",
+      "decorative_axolotl_blocks:axolotl_ore_diamond",
+      "decorative_axolotl_blocks:axolotl_ore_diamond_medium",
+      "decorative_axolotl_blocks:axolotl_ore_diamond_large",
+      "decorative_axolotl_blocks:axolotl_ore_diamond_buried",
+      "decorative_axolotl_blocks:axolotl_ore_lapis",
+      "decorative_axolotl_blocks:axolotl_ore_lapis_buried",
+      "decorative_axolotl_blocks:axolotl_ore_copper"
+    ],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "decorative_axolotl_blocks:axolotl_cyan_trees",
+      "decorative_axolotl_blocks:axolotl_head_house",
+      "decorative_axolotl_blocks:axolotl_upside_down_tower",
+      "decorative_axolotl_blocks:axolotl_aquarium",
+      "decorative_axolotl_blocks:axolotl_schools"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.8
+}

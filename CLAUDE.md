@@ -16,6 +16,14 @@
   except stairs, slabs and beds (which vanilla tags cover), the portal and potted axolotls; add new
   non-solid blocks to its exclusions.
 
+## Axolotl Dimension worldgen
+
+- Every colour of head block is ground in one biome and tree in another, so code tells them apart
+  by facing: ground from the surface rules faces **south**, tree and palm blocks face **east**
+  (`AxolotlDimension.isGround` / `isTreeBlock`, `ground_block_state` / `tree_block_state` in the
+  generator). Keep to it in new worldgen, or buildings and portals will treat trees as ground.
+- Inside a Java feature, the `*_WG` heightmaps do not see blocks placed earlier in the same feature.
+
 ## Tests
 
 Client game tests are split into groups (see the Testing section of the README). While working on a

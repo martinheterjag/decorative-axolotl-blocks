@@ -15,6 +15,7 @@ import decorativeaxolotlblocks.chests.AxolotlChests;
 import decorativeaxolotlblocks.dimension.AxolotlDimension;
 import decorativeaxolotlblocks.lanterns.AxolotlLanterns;
 import decorativeaxolotlblocks.pots.AxolotlPots;
+import decorativeaxolotlblocks.cacti.Axocacti;
 import decorativeaxolotlblocks.heads.AxolotlHeadBlocks;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
 import decorativeaxolotlblocks.block.AxolotlGlassBlock;
@@ -125,6 +126,8 @@ public final class ModBlocks {
 				AxolotlLanterns.BLOCKS.forEach(output::accept);
 				AxolotlPots.BLOCKS.forEach(output::accept);
 				output.accept(AxolotlDimension.CHISELED_STONE);
+				output.accept(AxolotlDimension.CHISELED_SANDSTONE);
+				output.accept(Axocacti.AXOCACTUS);
 				AxolotlVehicles.MINECART_ITEMS.values().forEach(output::accept);
 				AxolotlVehicles.BOAT_ITEMS.values().forEach(output::accept);
 				AxolotlClothing.ITEMS.values().forEach(items -> items.values().forEach(output::accept));

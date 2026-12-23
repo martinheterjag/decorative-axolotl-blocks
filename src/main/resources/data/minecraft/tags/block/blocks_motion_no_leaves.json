@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "decorative_axolotl_blocks:axocactus",
+    "decorative_axolotl_blocks:axolotl_chiseled_sandstone",
     "decorative_axolotl_blocks:axolotl_chiseled_stone",
     "decorative_axolotl_blocks:black_stained_glass_with_baby_blue_axolotl",
     "decorative_axolotl_blocks:black_stained_glass_with_baby_cyan_axolotl",

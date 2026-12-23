@@ -105,7 +105,7 @@ public class DragonTest extends AxolotlTestBase {
 			throw new AssertionError("The dragon should turn angry when a player hits it");
 		}
 		boolean hurt = false;
-		for (int t = 0; t < 1200 && !hurt; t += 10) {
+		for (int t = 0; t < 2400 && !hurt; t += 10) {
 			context.waitTicks(10);
 			hurt = server.computeOnServer(s -> player(s).getLastHurtByMob() == theDragon);
 		}

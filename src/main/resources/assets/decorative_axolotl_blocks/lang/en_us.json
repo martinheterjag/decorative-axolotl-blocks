@@ -285,7 +285,15 @@
   "block.decorative_axolotl_blocks.potted_blue_axolotl": "Potted Blue Axolotl",
   "block.decorative_axolotl_blocks.potted_blue_baby_axolotl": "Potted Blue Baby Axolotl",
   "block.decorative_axolotl_blocks.axolotl_chiseled_stone": "Axolotl Chiseled Stone",
+  "block.decorative_axolotl_blocks.axolotl_chiseled_sandstone": "Axolotl Chiseled Sandstone",
+  "block.decorative_axolotl_blocks.axocactus": "Axocactus",
   "block.decorative_axolotl_blocks.axolotl_portal": "Axolotl Portal",
-  "entity.decorative_axolotl_blocks.axolotl_dragon": "Axolotl Dragon",
-  "biome.decorative_axolotl_blocks.axolotl_forest": "Axolotl Forest"
+  "biome.decorative_axolotl_blocks.axolotl_forest": "Axolotl Forest",
+  "biome.decorative_axolotl_blocks.axolotl_cyan_forest": "Cyan Axolotl Forest",
+  "biome.decorative_axolotl_blocks.axolotl_blue_forest": "Blue Axolotl Forest",
+  "biome.decorative_axolotl_blocks.axolotl_brown_forest": "Brown Axolotl Forest",
+  "biome.decorative_axolotl_blocks.axolotl_desert": "Axolotl Desert",
+  "biome.decorative_axolotl_blocks.axolotl_mountains": "Axolotl Mountains",
+  "biome.decorative_axolotl_blocks.axolotl_ocean": "Axolotl Ocean",
+  "entity.decorative_axolotl_blocks.axolotl_dragon": "Axolotl Dragon"
 }

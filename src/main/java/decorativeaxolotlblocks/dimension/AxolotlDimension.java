@@ -1,6 +1,7 @@
 package decorativeaxolotlblocks.dimension;
 
 import decorativeaxolotlblocks.DecorativeAxolotlBlocks;
+import decorativeaxolotlblocks.block.AxolotlHeadBlock;
 import decorativeaxolotlblocks.heads.AxolotlHeadBlocks;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
@@ -40,6 +41,7 @@ public final class AxolotlDimension {
 	public static AxolotlPortalBlock PORTAL;
 	/** Stone with an axolotl cut into it: the Axolotl Dimension's stone, and craftable from chiseled stone bricks. */
 	public static Block CHISELED_STONE;
+	public static Block CHISELED_SANDSTONE;
 
 	private AxolotlDimension() {
 	}
@@ -52,6 +54,12 @@ public final class AxolotlDimension {
 		CHISELED_STONE = Registry.register(BuiltInRegistries.BLOCK, stoneKey, new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_STONE_BRICKS).setId(stoneKey)));
 		ResourceKey<Item> stoneItemKey = ResourceKey.create(Registries.ITEM, stoneKey.identifier());
 		Registry.register(BuiltInRegistries.ITEM, stoneItemKey, new BlockItem(CHISELED_STONE, new Item.Properties().setId(stoneItemKey).useBlockDescriptionPrefix()));
+		ResourceKey<Block> sandstoneKey = ResourceKey.create(Registries.BLOCK, DecorativeAxolotlBlocks.id("axolotl_chiseled_sandstone"));
+		CHISELED_SANDSTONE = Registry.register(BuiltInRegistries.BLOCK, sandstoneKey,
+			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_SANDSTONE).setId(sandstoneKey)));
+		ResourceKey<Item> sandstoneItemKey = ResourceKey.create(Registries.ITEM, sandstoneKey.identifier());
+		Registry.register(BuiltInRegistries.ITEM, sandstoneItemKey,
+			new BlockItem(CHISELED_SANDSTONE, new Item.Properties().setId(sandstoneItemKey).useBlockDescriptionPrefix()));
 
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			ItemStack stack = player.getItemInHand(hand);
@@ -78,8 +86,31 @@ public final class AxolotlDimension {
 		});
 	}
 
-	/** Trunks and crowns of the dimension's trees, which a new portal is built under, not on. */
+	/**
+	 * Trunks and crowns of the dimension's trees (and palms), which a new portal is built under, not on.
+	 * Every colour of head block is ground in one biome and tree in another, so worldgen tells them
+	 * apart by which way they face: trees face east, ground faces south. Chunks made before there were
+	 * several biomes have north-facing brown trunks and golden crowns.
+	 */
 	static boolean isTreeBlock(BlockState state) {
-		return state.is(AxolotlHeadBlocks.BLOCKS.get(Axolotl.Variant.WILD)) || state.is(AxolotlHeadBlocks.BLOCKS.get(Axolotl.Variant.GOLD));
+		if (!(state.getBlock() instanceof AxolotlHeadBlock head)) {
+			return false;
+		}
+		Direction facing = state.getValue(AxolotlHeadBlock.FACING);
+		return facing == TREE_FACING
+			|| facing == Direction.NORTH && (head.variant() == Axolotl.Variant.WILD || head.variant() == Axolotl.Variant.GOLD);
 	}
+
+	/** Ground the dimension's surface rules made: head blocks facing south (or, in older chunks, pink ones facing north). */
+	static boolean isGround(BlockState state) {
+		if (!(state.getBlock() instanceof AxolotlHeadBlock head)) {
+			return false;
+		}
+		Direction facing = state.getValue(AxolotlHeadBlock.FACING);
+		return facing == GROUND_FACING || facing == Direction.NORTH && head.variant() == Axolotl.Variant.LUCY;
+	}
+
+	/** Which way worldgen's tree and ground head blocks face; see {@link #isTreeBlock}. */
+	static final Direction TREE_FACING = Direction.EAST;
+	static final Direction GROUND_FACING = Direction.SOUTH;
 }

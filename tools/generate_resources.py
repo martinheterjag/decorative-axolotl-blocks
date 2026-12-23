@@ -85,6 +85,8 @@ def main():
     axolotl_lanterns(en, sv)
     potted_axolotls(en, sv)
     chiseled_stone(en, sv)
+    chiseled_sandstone(en, sv)
+    axocactus(en, sv)
     axolotl_dimension(en, sv)
     motion_blocking_tag()
 
@@ -145,7 +147,7 @@ def axolotl_statues(en, sv):
         sv[f'block.{NS}.{name}'] = sv_name
     # Lanterns are mined with a pickaxe too.
     tool_tags['mineable/pickaxe'] += [f'{NS}:{name}' for name, _, _, _ in lantern_blocks()]
-    tool_tags['mineable/pickaxe'].append(f'{NS}:{CHISELED_STONE}')
+    tool_tags['mineable/pickaxe'] += [f'{NS}:{CHISELED_STONE}', f'{NS}:{CHISELED_SANDSTONE}']
     for tag, values in tool_tags.items():
         write(f'{R}/data/minecraft/tags/block/{tag}.json', {'replace': False, 'values': values})
 
@@ -826,6 +828,7 @@ ORES = [
 ORE_DENSITY = 3
 DIMENSION = 'axolotl_dimension'
 CHISELED_STONE = 'axolotl_chiseled_stone'
+CHISELED_SANDSTONE = 'axolotl_chiseled_sandstone'
 
 
 def chiseled_stone(en, sv):
@@ -849,13 +852,201 @@ def chiseled_stone(en, sv):
     sv[f'block.{NS}.{CHISELED_STONE}'] = 'Mejslad axolotlsten'
 
 
-def head_block_state(variant):
-    return {'id': f'{NS}:{variant}_axolotl_head_block', 'properties': {'facing': 'north'}}
+# The forests: (biome, English, Swedish, ground, trunks, crowns, river beds). The first is the original one.
+FORESTS = [
+    ('axolotl_forest', 'Axolotl Forest', 'Axolotlskog', 'lucy', 'wild', 'gold', 'blue'),
+    ('axolotl_cyan_forest', 'Cyan Axolotl Forest', 'Turkos axolotlskog', 'cyan', 'blue', 'lucy', 'gold'),
+    ('axolotl_blue_forest', 'Blue Axolotl Forest', 'Blå axolotlskog', 'blue', 'gold', 'cyan', 'lucy'),
+    ('axolotl_brown_forest', 'Brown Axolotl Forest', 'Brun axolotlskog', 'wild', 'lucy', 'blue', 'cyan'),
+]
+# Ground of the mountains' lower slopes, below the snow and where it is not too steep for it.
+MOUNTAIN_GROUND = 'wild'
+MOUNTAIN_SNOW_LINE = 135
+# Where each biome goes: (biome, temperature, humidity, continentalness, erosion). The ocean is below the
+# coast's continentalness, the mountains inland where low erosion makes peaks; the forests and the desert share
+# the rest by temperature and humidity.
+LAND = [-0.19, 1.2]
+FLAT = [-0.375, 1.2]
+BIOME_CLIMATES = [
+    ('axolotl_ocean', [-1.2, 1.2], [-1.2, 1.2], [-1.2, -0.19], [-1.2, 1.2]),
+    ('axolotl_mountains', [-1.2, 1.2], [-1.2, 1.2], [0.03, 1.2], [-1.2, -0.375]),
+    ('axolotl_forest', [-1.2, -0.1], [-1.2, 0.05], LAND, FLAT),
+    ('axolotl_cyan_forest', [-1.2, -0.1], [0.05, 1.2], LAND, FLAT),
+    ('axolotl_blue_forest', [-0.1, 1.2], [0.05, 1.2], LAND, FLAT),
+    ('axolotl_brown_forest', [-0.1, 0.15], [-1.2, 0.05], LAND, FLAT),
+    ('axolotl_desert', [0.15, 1.2], [-1.2, 0.05], LAND, FLAT),
+]
+
+
+def ground_block_state(variant):
+    """A head block of the ground: worldgen's ground faces south, its trees east (see AxolotlDimension.isTreeBlock)."""
+    return {'id': f'{NS}:{variant}_axolotl_head_block', 'properties': {'facing': 'south'}}
+
+
+def tree_block_state(variant):
+    return {'id': f'{NS}:{variant}_axolotl_head_block', 'properties': {'facing': 'east'}}
+
+
+def forest_tree(biome):
+    return 'axolotl_tree' if biome == 'axolotl_forest' else biome.replace('_forest', '_tree')
+
+
+def tree_placement(tree, count, ground):
+    return {'feature': f'{NS}:{tree}', 'placement': [
+        {'type': 'minecraft:count', 'count': count},
+        {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:surface_water_depth_filter', 'max_water_depth': 0},
+        {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'},
+        {'type': 'minecraft:block_predicate_filter', 'predicate': {
+            'type': 'minecraft:matching_blocks', 'offset': [0, -1, 0], 'blocks': ground}},
+        {'type': 'minecraft:biome'}]}
+
+
+def int_trapezoid(lo, hi):
+    """An int provider (unlike trapezoid(), a height provider)."""
+    return {'type': 'minecraft:trapezoid', 'min': lo, 'max': hi, 'plateau': 0}
+
+
+def block_rule(state):
+    return {'type': 'minecraft:block', 'result_state': state}
+
+
+def when(condition, rule):
+    return {'type': 'minecraft:condition', 'if_true': condition, 'then_run': rule}
+
+
+def biome_surfaces():
+    """The surface of each biome. Forests: their ground, and their river bed under water. The desert: golden
+    head blocks as sand, chiseled sandstone a good way down, then the stone. The mountains: stone where
+    steep, snow up high, else brown ground. The ocean: a golden sandy floor."""
+    rules = []
+    for name, _, _, ground, _, _, river_bed in FORESTS:
+        rules.append(when({'type': 'minecraft:biome', 'biome_is': f'{NS}:{name}'}, when('minecraft:on_floor', {
+            'type': 'minecraft:sequence', 'sequence': [
+                when('minecraft:not_underwater', block_rule(ground_block_state(ground))),
+                block_rule(ground_block_state(river_bed))]})))
+    sand = block_rule(ground_block_state('gold'))
+    deep_sandstone = {'type': 'minecraft:stone_depth', 'add_surface_depth': True, 'offset': 6,
+                      'secondary_depth_range': 8, 'surface_type': 'floor'}
+    rules.append(when({'type': 'minecraft:biome', 'biome_is': [f'{NS}:axolotl_desert', f'{NS}:axolotl_ocean']}, {
+        'type': 'minecraft:sequence', 'sequence': [
+            when('minecraft:on_floor', sand),
+            when('minecraft:under_floor', sand),
+            when({'type': 'minecraft:biome', 'biome_is': f'{NS}:axolotl_desert'},
+                 when(deep_sandstone, block_rule({'id': f'{NS}:{CHISELED_SANDSTONE}'})))]}))
+    rules.append(when({'type': 'minecraft:biome', 'biome_is': f'{NS}:axolotl_mountains'}, when('minecraft:on_floor', {
+        'type': 'minecraft:sequence', 'sequence': [
+            when({'type': 'minecraft:steep'}, block_rule({'id': f'{NS}:{CHISELED_STONE}'})),
+            when({'type': 'minecraft:y_above', 'anchor': {'absolute': MOUNTAIN_SNOW_LINE}, 'surface_depth_multiplier': 0,
+                  'add_stone_depth': False}, block_rule({'id': 'minecraft:snow_block'})),
+            when('minecraft:not_underwater', block_rule(ground_block_state(MOUNTAIN_GROUND))),
+            block_rule(ground_block_state('blue'))]})))
+    return rules
+
+
+def dimension_biome(features, temperature=0.8, downfall=0.4, precipitation=True, tropical_fish=False):
+    """A biome of the Axolotl Dimension: pink sky, lots of axolotls in the water and nothing hostile."""
+    spawns = {'axolotls': [{'type': 'minecraft:axolotl', 'weight': 10,
+                            'count': {'type': 'minecraft:uniform', 'min_inclusive': 3, 'max_inclusive': 6}}]}
+    if tropical_fish:
+        spawns['water_ambient'] = [{'type': 'minecraft:tropical_fish', 'weight': 25,
+                                    'count': {'type': 'minecraft:uniform', 'min_inclusive': 8, 'max_inclusive': 8}}]
+    return {
+        'attributes': {
+            'minecraft:visual/sky_color': '#ffb0d0',
+            'minecraft:gameplay/natural_mob_spawns': {'modifier': 'overlay', 'argument': {
+                'spawn_costs': {}, 'spawns_by_category': spawns}}},
+        'carvers': ['minecraft:cave', 'minecraft:cave_extra_underground', 'minecraft:canyon'],
+        'downfall': downfall,
+        'effects': {'water_color': '#5fc8ff'},
+        'features': features,
+        'has_precipitation': precipitation,
+        'temperature': temperature}
+
+
+def chiseled_sandstone(en, sv):
+    """Axolotl Chiseled Sandstone: sandstone with an axolotl cut into its sides (texture from
+    tools/MakeChiseledStoneTexture.java ... sandstone), the layer under the Axolotl Desert's sand. Four
+    chiseled sandstone make four; a stonecutter makes one from sandstone or cut sandstone."""
+    write(f'{A}/models/block/{CHISELED_SANDSTONE}.json', {'parent': 'minecraft:block/cube_column', 'textures': {
+        'side': f'{NS}:block/{CHISELED_SANDSTONE}', 'end': 'minecraft:block/sandstone_top'}})
+    write(f'{A}/blockstates/{CHISELED_SANDSTONE}.json', {'variants': {'': {'model': f'{NS}:block/{CHISELED_SANDSTONE}'}}})
+    write(f'{A}/items/{CHISELED_SANDSTONE}.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:block/{CHISELED_SANDSTONE}'}})
+    loot(CHISELED_SANDSTONE)
+    write(f'{D}/recipe/{CHISELED_SANDSTONE}.json', {
+        'type': 'minecraft:crafting_shaped', 'category': 'building',
+        'key': {'#': 'minecraft:chiseled_sandstone'}, 'pattern': ['##', '##'],
+        'result': {'count': 4, 'id': f'{NS}:{CHISELED_SANDSTONE}'}})
+    for source in ('sandstone', 'cut_sandstone'):
+        write(f'{D}/recipe/{CHISELED_SANDSTONE}_from_{source}_stonecutting.json', {
+            'type': 'minecraft:stonecutting', 'ingredient': f'minecraft:{source}', 'result': {'id': f'{NS}:{CHISELED_SANDSTONE}'}})
+    en[f'block.{NS}.{CHISELED_SANDSTONE}'] = 'Axolotl Chiseled Sandstone'
+    sv[f'block.{NS}.{CHISELED_SANDSTONE}'] = 'Mejslad axolotlsandsten'
+
+
+def axocactus(en, sv):
+    """The axocactus: a vanilla cactus with, on its top block, black eyes and pink gills, and on its bottom
+    block four pink legs. The parts are separate models, turned by the facing in a multipart blockstate."""
+    def uv(u0, v0, u1, v1):
+        return [u0 / 4, v0 / 4, u1 / 4, v1 / 4]
+
+    skin = uv(5, 1, 13, 6)  # the top of the pink axolotl's head
+
+    def skin_box(frm, to):
+        return {'from': frm, 'to': to, 'faces': {side: {'uv': skin, 'texture': '#axolotl'}
+                                                 for side in ('north', 'south', 'west', 'east', 'up', 'down')}}
+
+    def eye(x0):
+        return {'from': [x0, 9, 0.4], 'to': [x0 + 3, 12, 1], 'faces': {
+            side: {'uv': [0, 0, 3, 3], 'texture': '#eye'} for side in ('north', 'west', 'east', 'up', 'down')}}
+
+    def gill(frm, to, area):
+        # Flat, like the head block's gills: the back shows the picture mirrored.
+        u0, v0, u1, v1 = area
+        return {'from': frm, 'to': to, 'shade': True, 'faces': {
+            'north': {'uv': uv(u0, v0, u1, v1), 'texture': '#axolotl'},
+            'south': {'uv': uv(u1, v0, u0, v1), 'texture': '#axolotl'}}}
+
+    head = [eye(3), eye(10),
+            gill([3, 16, 8], [13, 20, 8], (3, 37, 11, 40)),
+            gill([-4, 7, 8], [1, 19, 8], (0, 40, 3, 47)),
+            gill([15, 7, 8], [20, 19, 8], (11, 40, 14, 47))]
+    legs = [skin_box([-2, 0, 2], [1, 3, 5]), skin_box([15, 0, 2], [18, 3, 5]),
+            skin_box([-2, 0, 11], [1, 3, 14]), skin_box([15, 0, 11], [18, 3, 14])]
+    textures = {'particle': 'minecraft:block/cactus_side', 'axolotl': 'minecraft:entity/axolotl/axolotl_lucy',
+                'eye': 'minecraft:block/black_concrete'}
+    write(f'{A}/models/block/axocactus_head.json', {'parent': 'minecraft:block/block', 'textures': textures, 'elements': head})
+    write(f'{A}/models/block/axocactus_legs.json', {'parent': 'minecraft:block/block', 'textures': textures, 'elements': legs})
+    # The item: the vanilla cactus model's elements with both parts.
+    cactus = [
+        {'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': {
+            'down': {'uv': [0, 0, 16, 16], 'texture': '#bottom'}, 'up': {'uv': [0, 0, 16, 16], 'texture': '#top'}}},
+        {'from': [0, 0, 1], 'to': [16, 16, 15], 'faces': {
+            'north': {'uv': [0, 0, 16, 16], 'texture': '#side'}, 'south': {'uv': [0, 0, 16, 16], 'texture': '#side'}}},
+        {'from': [1, 0, 0], 'to': [15, 16, 16], 'faces': {
+            'west': {'uv': [0, 0, 16, 16], 'texture': '#side'}, 'east': {'uv': [0, 0, 16, 16], 'texture': '#side'}}}]
+    write(f'{A}/models/item/axocactus.json', {'parent': 'minecraft:block/block', 'textures': {
+        **textures, 'bottom': 'minecraft:block/cactus_bottom', 'top': 'minecraft:block/cactus_top', 'side': 'minecraft:block/cactus_side'},
+        'elements': cactus + head + legs})
+    rotations = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+
+    def part(model, when):
+        return [{'when': {when: 'true', 'facing': facing}, 'apply': {'model': f'{NS}:block/{model}', **({'y': y} if y else {})}}
+                for facing, y in rotations.items()]
+    write(f'{A}/blockstates/axocactus.json', {'multipart': [{'apply': {'model': 'minecraft:block/cactus'}}]
+                                              + part('axocactus_head', 'top') + part('axocactus_legs', 'bottom')})
+    write(f'{A}/items/axocactus.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/axocactus'}})
+    loot('axocactus')
+    # Cactus flowers grow on it as on a cactus.
+    write(f'{R}/data/minecraft/tags/block/support_override_cactus_flower.json', {'replace': False, 'values': [f'{NS}:axocactus']})
+    en[f'block.{NS}.axocactus'] = 'Axocactus'
+    sv[f'block.{NS}.axocactus'] = 'Axokaktus'
 
 
 def axolotl_dimension(en, sv):
-    """The Axolotl Dimension: land like the overworld's, but pink head blocks for ground, blue ones under
-    the rivers, a forest of brown-trunked, golden-crowned head block trees, and three times the ores."""
+    """The Axolotl Dimension: land like the overworld's, with seas, made of axolotl head blocks: four forests
+    in different colours, a desert of axocacti, snowy mountains and an ocean of palm islands, and three
+    times the ores."""
     W = f'{D}/worldgen'
     # The portal: vanilla's nether portal shape with our own golden swirl.
     for axis, model in (('x', 'nether_portal_ns'), ('z', 'nether_portal_ew')):
@@ -887,42 +1078,59 @@ def axolotl_dimension(en, sv):
     write(f'{D}/dimension/{DIMENSION}.json', {
         'type': f'{NS}:{DIMENSION}',
         'generator': {'type': 'minecraft:noise',
-                      'biome_source': {'type': 'minecraft:fixed', 'biome': f'{NS}:axolotl_forest'},
+                      'biome_source': {'type': 'minecraft:multi_noise', 'biomes': [
+                          {'biome': f'{NS}:{name}', 'parameters': {
+                              'temperature': t, 'humidity': h, 'continentalness': c, 'erosion': e,
+                              'weirdness': [-1.2, 1.2], 'depth': 0.0, 'offset': 0.0}}
+                          for name, t, h, c, e in BIOME_CLIMATES]},
                       'settings': f'{NS}:{DIMENSION}'}})
     write(f'{W}/noise_settings/{DIMENSION}.json', overworld_noise_settings(f'{NS}:{DIMENSION}'))
-    # Pink head blocks on the ground, blue ones under water; deepslate deep down, as in the overworld, and
-    # axolotl chiseled stone (the default block) between.
     write(f'{W}/material_rule/{DIMENSION}.json', {'type': 'minecraft:sequence', 'sequence': [
         'minecraft:bedrock_floor',
         {'type': 'minecraft:condition', 'if_true': {'type': 'minecraft:above_preliminary_surface'},
-         'then_run': {'type': 'minecraft:condition', 'if_true': 'minecraft:on_floor',
-                      'then_run': {'type': 'minecraft:sequence', 'sequence': [
-                          {'type': 'minecraft:condition', 'if_true': 'minecraft:not_underwater',
-                           'then_run': {'type': 'minecraft:block', 'result_state': head_block_state('lucy')}},
-                          {'type': 'minecraft:block', 'result_state': head_block_state('blue')}]}}},
+         'then_run': {'type': 'minecraft:sequence', 'sequence': biome_surfaces()}},
         'minecraft:overworld/underground']})
 
-    # The forest: straight trunks of brown head blocks with round crowns of golden ones.
-    write(f'{W}/feature/axolotl_tree.json', {
+    # Each forest's trees: straight trunks with round crowns, in its own colours.
+    for name, _, _, ground, trunk, crown, _ in FORESTS:
+        tree = forest_tree(name)
+        write(f'{W}/feature/{tree}.json', {
+            'type': 'minecraft:tree',
+            'below_trunk_provider': {'type': 'minecraft:rule_based', 'rules': []},
+            'decorators': [],
+            'foliage_placer': {'type': 'minecraft:blob_foliage_placer', 'height': 3, 'offset': 0, 'radius': 2},
+            'foliage_provider': tree_block_state(crown),
+            'ignore_vines': True,
+            'minimum_size': {'type': 'minecraft:two_layers_feature_size'},
+            'trunk_placer': {'type': 'minecraft:straight_trunk_placer', 'base_height': 4, 'height_rand_a': 3, 'height_rand_b': 0},
+            'trunk_provider': tree_block_state(trunk)})
+        write(f'{W}/placed_feature/{tree}s.json', tree_placement(tree, 6, f'{NS}:{ground}_axolotl_head_block'))
+    # A few pointed trees on the mountains' lower slopes: brown trunks, cyan crowns.
+    write(f'{W}/feature/axolotl_mountain_tree.json', {
         'type': 'minecraft:tree',
         'below_trunk_provider': {'type': 'minecraft:rule_based', 'rules': []},
         'decorators': [],
-        'foliage_placer': {'type': 'minecraft:blob_foliage_placer', 'height': 3, 'offset': 0, 'radius': 2},
-        'foliage_provider': {'id': f'{NS}:gold_axolotl_head_block', 'properties': {'facing': 'north'}},
+        'foliage_placer': {'type': 'minecraft:spruce_foliage_placer', 'offset': uniform(0, 1), 'radius': uniform(2, 3),
+                           'trunk_height': uniform(1, 2)},
+        'foliage_provider': tree_block_state('cyan'),
         'ignore_vines': True,
-        'minimum_size': {'type': 'minecraft:two_layers_feature_size'},
-        'trunk_placer': {'type': 'minecraft:straight_trunk_placer', 'base_height': 4, 'height_rand_a': 3, 'height_rand_b': 0},
-        'trunk_provider': {'id': f'{NS}:wild_axolotl_head_block', 'properties': {'facing': 'north'}}})
-    write(f'{W}/placed_feature/axolotl_trees.json', {
-        'feature': f'{NS}:axolotl_tree',
-        'placement': [
-            {'type': 'minecraft:count', 'count': 6},
-            {'type': 'minecraft:in_square'},
-            {'type': 'minecraft:surface_water_depth_filter', 'max_water_depth': 0},
-            {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'},
-            {'type': 'minecraft:block_predicate_filter', 'predicate': {
-                'type': 'minecraft:matching_blocks', 'offset': [0, -1, 0], 'blocks': f'{NS}:lucy_axolotl_head_block'}},
-            {'type': 'minecraft:biome'}]})
+        'minimum_size': {'type': 'minecraft:two_layers_feature_size', 'limit': 2, 'upper_size': 2},
+        'trunk_placer': {'type': 'minecraft:straight_trunk_placer', 'base_height': 5, 'height_rand_a': 2, 'height_rand_b': 1},
+        'trunk_provider': tree_block_state('wild')})
+    write(f'{W}/placed_feature/axolotl_mountain_trees.json',
+          tree_placement('axolotl_mountain_tree', 2, f'{NS}:{MOUNTAIN_GROUND}_axolotl_head_block'))
+    # Axocacti in the desert, in patches like vanilla's cacti.
+    write(f'{W}/feature/axocactus.json', {'type': f'{NS}:axocactus'})
+    write(f'{W}/placed_feature/axocacti.json', {'feature': f'{NS}:axocactus', 'placement': [
+        {'type': 'minecraft:rarity_filter', 'chance': 2}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:heightmap', 'heightmap': 'MOTION_BLOCKING'}, {'type': 'minecraft:biome'},
+        {'type': 'minecraft:count', 'count': 10},
+        {'type': 'minecraft:offset', 'x': int_trapezoid(-7, 7), 'y': int_trapezoid(-3, 3), 'z': int_trapezoid(-7, 7)}]})
+    # Tropical islands with axolotl palms in the ocean.
+    write(f'{W}/feature/axolotl_island.json', {'type': f'{NS}:axolotl_island'})
+    write(f'{W}/placed_feature/axolotl_islands.json', {'feature': f'{NS}:axolotl_island', 'placement': [
+        {'type': 'minecraft:rarity_filter', 'chance': 14}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR_WG'}, {'type': 'minecraft:biome'}]})
     ores = []
     for name, feature, count, height in ORES:
         if isinstance(count, int):
@@ -937,26 +1145,31 @@ def axolotl_dimension(en, sv):
         ores.append(f'{NS}:axolotl_{name}')
     # Steps: raw generation, lakes, local modifications, underground structures, surface structures,
     # strongholds, underground ores, underground decoration, fluid springs, vegetal decoration, top layer.
-    write(f'{W}/biome/axolotl_forest.json', {
-        'attributes': {
-            'minecraft:visual/sky_color': '#ffb0d0',
-            # Lots of axolotls in the water, and nothing hostile.
-            'minecraft:gameplay/natural_mob_spawns': {'modifier': 'overlay', 'argument': {
-                'spawn_costs': {}, 'spawns_by_category': {'axolotls': [{
-                    'type': 'minecraft:axolotl', 'weight': 10,
-                    'count': {'type': 'minecraft:uniform', 'min_inclusive': 3, 'max_inclusive': 6}}]}}}},
-        'carvers': ['minecraft:cave', 'minecraft:cave_extra_underground', 'minecraft:canyon'],
-        'downfall': 0.4,
-        'effects': {'water_color': '#5fc8ff'},
-        'features': [[], [f'{NS}:axolotl_pond'], [], [], [], [], ores, [], ['minecraft:spring_water'],
-                     [f'{NS}:axolotl_trees'] + [f'{NS}:{b}' for b, _ in BUILDINGS] + [f'{NS}:axolotl_schools'], []],
-        'has_precipitation': True,
-        'temperature': 0.8})
+    buildings = [f'{NS}:{b}' for b, _ in BUILDINGS]
+    schools = [f'{NS}:axolotl_schools']
+    for name, en_name, sv_name, *_ in FORESTS:
+        write(f'{W}/biome/{name}.json', dimension_biome(
+            [[], [f'{NS}:axolotl_pond'], [], [], [], [], ores, [], ['minecraft:spring_water'],
+             [f'{NS}:{forest_tree(name)}s'] + buildings + schools, []]))
+        en[f'biome.{NS}.{name}'] = en_name
+        sv[f'biome.{NS}.{name}'] = sv_name
+    write(f'{W}/biome/axolotl_desert.json', dimension_biome(
+        [[], [], [], [], [], [], ores, [], [], [f'{NS}:axocacti'] + buildings + schools, []],
+        temperature=2.0, downfall=0.0, precipitation=False))
+    write(f'{W}/biome/axolotl_mountains.json', dimension_biome(
+        [[], [], [], [], [], [], ores, [], ['minecraft:spring_water'], [f'{NS}:axolotl_mountain_trees'] + buildings + schools, []],
+        temperature=0.3))
+    write(f'{W}/biome/axolotl_ocean.json', dimension_biome(
+        [[], [], [], [], [], [], ores, [], [], [f'{NS}:axolotl_islands', f'{NS}:axolotl_ocean_schools'], []],
+        tropical_fish=True))
+    for name, en_name, sv_name in (('axolotl_desert', 'Axolotl Desert', 'Axolotlöken'),
+                                   ('axolotl_mountains', 'Axolotl Mountains', 'Axolotlberg'),
+                                   ('axolotl_ocean', 'Axolotl Ocean', 'Axolotlhav')):
+        en[f'biome.{NS}.{name}'] = en_name
+        sv[f'biome.{NS}.{name}'] = sv_name
     axolotl_dimension_life(W)
     en[f'entity.{NS}.axolotl_dragon'] = 'Axolotl Dragon'
     sv[f'entity.{NS}.axolotl_dragon'] = 'Axolotldrake'
-    en[f'biome.{NS}.axolotl_forest'] = 'Axolotl Forest'
-    sv[f'biome.{NS}.axolotl_forest'] = 'Axolotlskog'
 
 
 # The strange buildings (features in AxolotlDimensionFeatures) and how rare each is, in chunks.
@@ -965,12 +1178,12 @@ BUILDINGS = [('axolotl_head_house', 48), ('axolotl_upside_down_tower', 64), ('ax
 
 def axolotl_dimension_life(W):
     """Axolotls, ponds for them, and the strange buildings with chests of the mod's things."""
-    # Axolotls spawn on the blue river beds, as on clay in lush caves.
+    # Axolotls spawn on the river beds, whatever colour they are, as on clay in lush caves.
     write(f'{R}/data/minecraft/tags/block/axolotls_spawnable_on.json', {'replace': False,
-          'values': [f'{NS}:blue_axolotl_head_block', f'{NS}:cyan_axolotl_head_block']})
+          'values': [f'{NS}:{v}_axolotl_head_block' for v, _, _ in VARIANTS]})
     write(f'{W}/feature/axolotl_pond.json', {
         'type': 'minecraft:lake',
-        'barrier': head_block_state('blue'),
+        'barrier': ground_block_state('blue'),
         'can_place_feature': {'type': 'minecraft:true'},
         'can_replace_with_air_or_fluid': {'type': 'minecraft:not', 'predicate': {
             'type': 'minecraft:matching_block_tag', 'tag': 'minecraft:features_cannot_replace'}},
@@ -981,11 +1194,14 @@ def axolotl_dimension_life(W):
         {'type': 'minecraft:rarity_filter', 'chance': 6}, {'type': 'minecraft:in_square'},
         {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'}, {'type': 'minecraft:biome'}]})
     write(f'{W}/feature/axolotl_school.json', {'type': f'{NS}:axolotl_school'})
-    write(f'{W}/placed_feature/axolotl_schools.json', {'feature': f'{NS}:axolotl_school', 'placement': [
-        {'type': 'minecraft:count', 'count': 3}, {'type': 'minecraft:in_square'},
-        {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'},
-        {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:matching_fluids', 'fluids': 'minecraft:water'}},
-        {'type': 'minecraft:biome'}]})
+    # Three schools a chunk in the rivers and ponds; in the open sea, one now and then.
+    for name, frequency in (('axolotl_schools', {'type': 'minecraft:count', 'count': 3}),
+                            ('axolotl_ocean_schools', {'type': 'minecraft:rarity_filter', 'chance': 3})):
+        write(f'{W}/placed_feature/{name}.json', {'feature': f'{NS}:axolotl_school', 'placement': [
+            frequency, {'type': 'minecraft:in_square'},
+            {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'},
+            {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:matching_fluids', 'fluids': 'minecraft:water'}},
+            {'type': 'minecraft:biome'}]})
     for name, chance in BUILDINGS:
         write(f'{W}/feature/{name}.json', {'type': f'{NS}:{name}'})
         write(f'{W}/placed_feature/{name}.json', {'feature': f'{NS}:{name}', 'placement': [
@@ -1017,9 +1233,9 @@ def axolotl_dimension_life(W):
 
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
-# All land: continentalness is squeezed from [-1, 1] into [LAND_MIN, 1], above the coast (-0.11) and the
-# oceans. Rivers still cut through where the ridges noise makes valleys.
-LAND_MIN = 0.05
+# Mostly land: continentalness is squeezed from [-1, 1] into [LAND_MIN, 1], so there are seas (below the
+# coast, -0.19) but few, and no deep oceans. Rivers still cut through where the ridges noise makes valleys.
+LAND_MIN = -0.7
 
 
 def overworld_density(text):
@@ -1029,7 +1245,7 @@ def overworld_density(text):
 
 def overworld_noise_settings(material_rule):
     """Vanilla's overworld noise settings and density functions (copied to tools/overworld_noise_settings.json
-    and tools/overworld_density_functions), with our own surface and no oceans."""
+    and tools/overworld_density_functions), with our own surface and fewer seas."""
     source = os.path.join(TOOLS, 'overworld_density_functions')
     for root, _, files in os.walk(source):
         for name in files:

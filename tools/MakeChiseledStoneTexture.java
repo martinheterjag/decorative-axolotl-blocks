@@ -8,7 +8,10 @@ import javax.imageio.ImageIO;
  * Draws the Axolotl Chiseled Stone texture: grey stone with a bevelled edge and an axolotl face with
  * its gills cut into it. The cut is shadowed along its upper edge and lit along the stone just below.
  *
- * Usage: java tools/MakeChiseledStoneTexture.java <out.png>
+ * With "sandstone" it draws Axolotl Chiseled Sandstone instead: the same carving in sandstone, with
+ * smoother grain and a band along the top and bottom, like chiseled sandstone.
+ *
+ * Usage: java tools/MakeChiseledStoneTexture.java <out.png> [sandstone]
  */
 public class MakeChiseledStoneTexture {
 	private static final String[] CARVING = {
@@ -31,16 +34,17 @@ public class MakeChiseledStoneTexture {
 	};
 
 	public static void main(String[] args) throws Exception {
+		boolean sandstone = args.length > 1 && args[1].equals("sandstone");
 		Random random = new Random(1_000_003L);
 		BufferedImage image = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
 		double[][] grey = new double[16][16];
 		for (int y = 0; y < 16; y++) {
 			for (int x = 0; x < 16; x++) {
-				grey[y][x] = 124 + random.nextGaussian() * 7;
+				grey[y][x] = 124 + random.nextGaussian() * (sandstone ? 3.5 : 7);
 			}
 		}
 		// A few lighter and darker specks, as in stone.
-		for (int i = 0; i < 14; i++) {
+		for (int i = 0; i < (sandstone ? 6 : 14); i++) {
 			int x = random.nextInt(16);
 			int y = random.nextInt(16);
 			grey[y][x] += random.nextBoolean() ? 14 : -14;
@@ -64,11 +68,27 @@ public class MakeChiseledStoneTexture {
 				} else if (y == 14 || x == 14) {
 					g *= 0.86;
 				}
-				int v = (int) Math.max(0, Math.min(255, Math.round(g)));
-				image.setRGB(x, y, 0xFF000000 | v << 16 | v << 8 | v);
+				if (sandstone && (y == 2 || y == 13)) {
+					// The bands of chiseled sandstone: a groove along the top and bottom.
+					g *= 0.8;
+				}
+				int rgb;
+				if (sandstone) {
+					// Vanilla sandstone's colour, as bright as the grey would be.
+					double k = g / 124.0;
+					rgb = channel(216 * k) << 16 | channel(203 * k) << 8 | channel(156 * k);
+				} else {
+					int v = channel(g);
+					rgb = v << 16 | v << 8 | v;
+				}
+				image.setRGB(x, y, 0xFF000000 | rgb);
 			}
 		}
 		ImageIO.write(image, "png", new File(args[0]));
+	}
+
+	private static int channel(double value) {
+		return (int) Math.max(0, Math.min(255, Math.round(value)));
 	}
 
 	private static boolean carved(int x, int y) {

@@ -3,7 +3,7 @@
   "barrier": {
     "id": "decorative_axolotl_blocks:blue_axolotl_head_block",
     "properties": {
-      "facing": "north"
+      "facing": "south"
     }
   },
   "can_place_feature": {

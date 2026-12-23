@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "decorative_axolotl_blocks:block/axolotl_chiseled_sandstone",
+    "end": "minecraft:block/sandstone_top"
+  }
+}

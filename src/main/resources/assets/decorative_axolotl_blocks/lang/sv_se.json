@@ -285,7 +285,15 @@
   "block.decorative_axolotl_blocks.potted_blue_axolotl": "Axolotl i kruka (blå)",
   "block.decorative_axolotl_blocks.potted_blue_baby_axolotl": "Axolotlunge i kruka (blå)",
   "block.decorative_axolotl_blocks.axolotl_chiseled_stone": "Mejslad axolotlsten",
+  "block.decorative_axolotl_blocks.axolotl_chiseled_sandstone": "Mejslad axolotlsandsten",
+  "block.decorative_axolotl_blocks.axocactus": "Axokaktus",
   "block.decorative_axolotl_blocks.axolotl_portal": "Axolotlportal",
-  "entity.decorative_axolotl_blocks.axolotl_dragon": "Axolotldrake",
-  "biome.decorative_axolotl_blocks.axolotl_forest": "Axolotlskog"
+  "biome.decorative_axolotl_blocks.axolotl_forest": "Axolotlskog",
+  "biome.decorative_axolotl_blocks.axolotl_cyan_forest": "Turkos axolotlskog",
+  "biome.decorative_axolotl_blocks.axolotl_blue_forest": "Blå axolotlskog",
+  "biome.decorative_axolotl_blocks.axolotl_brown_forest": "Brun axolotlskog",
+  "biome.decorative_axolotl_blocks.axolotl_desert": "Axolotlöken",
+  "biome.decorative_axolotl_blocks.axolotl_mountains": "Axolotlberg",
+  "biome.decorative_axolotl_blocks.axolotl_ocean": "Axolotlhav",
+  "entity.decorative_axolotl_blocks.axolotl_dragon": "Axolotldrake"
 }

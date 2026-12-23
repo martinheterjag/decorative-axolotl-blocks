@@ -1,0 +1,87 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/cactus"
+      }
+    },
+    {
+      "when": {
+        "top": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/axocactus_head"
+      }
+    },
+    {
+      "when": {
+        "top": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/axocactus_head",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "top": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/axocactus_head",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "top": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/axocactus_head",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bottom": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/axocactus_legs"
+      }
+    },
+    {
+      "when": {
+        "bottom": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/axocactus_legs",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bottom": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/axocactus_legs",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bottom": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/axocactus_legs",
+        "y": 270
+      }
+    }
+  ]
+}

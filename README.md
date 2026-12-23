@@ -16,7 +16,8 @@ clothing.
 - Store things in axolotl chests, as big as a double chest: sneak and empty a bucket of axolotl on a chest.
 - Light up with axolotl lanterns, glowing axolotls sitting up: empty a bucket of axolotl on a lantern.
 - Decorate with potted axolotls: empty a bucket of axolotl on an empty flower pot.
-- Travel to the Axolotl Dimension through a portal of axolotl head blocks, and meet the Axolotl Dragon.
+- Travel to the Axolotl Dimension through a portal of axolotl head blocks: forests, a desert of axocacti,
+  mountains and an ocean of palm islands. Meet the Axolotl Dragon there.
 - Build with axolotl chiseled stone, the Axolotl Dimension's stone.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
@@ -220,16 +221,44 @@ Dimension**, and you get the empty bucket back.
 
 ![A river in the Axolotl Dimension](docs/axolotl_dimension.png)
 
-- Land like the overworld's, but all of it: no oceans. The ground is pink axolotl head blocks,
-  over axolotl chiseled stone and, deep down, deepslate.
-- A forest of axolotl head block trees: brown trunks, golden crowns.
-- Rivers and lakes run through the valleys, over a bed of blue head blocks.
+- Land like the overworld's, with a few seas, made of axolotl head blocks over axolotl chiseled
+  stone and, deep down, deepslate. Seven biomes (see below), each with its own colours.
+- Rivers and lakes run through the valleys, over a bed of head blocks in each biome's colour.
 - Three times as much ore as in the overworld: coal, copper, iron, gold, redstone, lapis and
   diamond.
 - Travel is 1:1: you come out at the same x and z. If there is no portal there, one is built for
   you on the ground, in a frame of pink head blocks. The portal in the Axolotl Dimension leads
   back to the overworld.
 - Like a nether portal, it takes four seconds of standing in it in survival.
+
+### Biomes
+
+![A brown axolotl forest](docs/axolotl_forests.png)
+
+- **Four axolotl forests**, with the colours swapped around: the **Axolotl Forest** (pink ground,
+  brown trunks, golden crowns, blue river beds), the **Cyan Axolotl Forest** (cyan, blue, pink,
+  golden), the **Blue Axolotl Forest** (blue, golden, cyan, pink) and the **Brown Axolotl Forest**
+  (brown, pink, blue, cyan).
+- The **Axolotl Desert**: golden head blocks for sand, a thick layer of axolotl chiseled sandstone
+  under it, and axocacti.
+- The **Axolotl Mountains**, inland where the land rises highest: brown ground with pointed trees
+  of brown trunks and cyan crowns low down, snow up high and stone on the steep sides.
+- The **Axolotl Ocean**: a golden sandy floor, tropical fish, and tropical islands of golden head
+  blocks with axolotl palms, their leaning brown trunks crowned by drooping pink fronds.
+
+![The Axolotl Desert](docs/axolotl_desert.png)
+![The Axolotl Mountains](docs/axolotl_mountains.png)
+![A tropical island in the Axolotl Ocean](docs/axolotl_ocean_island.png)
+
+### Axocactus
+
+Empty a **Bucket of Axolotl** on a **Cactus** to turn the whole cactus into an **Axocactus**: a
+cactus with black eyes and pink gills on its top block and four pink legs under its bottom block,
+looking at you. You get the empty bucket back. It is a cactus in every other way: it hurts, grows
+up to three blocks on sand (or golden head blocks), flowers, and breaks when something solid is
+next to it.
+
+![Axocacti](docs/axocacti.png)
 
 ### Axolotl Chiseled Stone
 
@@ -239,6 +268,12 @@ is the stone of the Axolotl Dimension, and ore forms in it as in stone. Mined wi
 drops itself.
 
 ![Axolotl chiseled stone with ore, underground in the Axolotl Dimension](docs/axolotl_chiseled_stone.png)
+
+### Axolotl Chiseled Sandstone
+
+Sandstone with the same axolotl cut into its sides. Four **Chiseled Sandstone** in a 2x2 square make
+four; a stonecutter makes one from **Sandstone** or **Cut Sandstone**. It lies under the sand of the
+Axolotl Desert. Mined with a pickaxe, it drops itself.
 
 ### Axolotls and strange buildings
 
@@ -295,6 +330,8 @@ writes them into the mod with the continents moved inland.
 | Axolotl lantern | `decorative_axolotl_blocks:<variant>[_baby]_axolotl_[soul_]lantern` |
 | Potted axolotl | `decorative_axolotl_blocks:potted_<variant>[_baby]_axolotl` |
 | Axolotl chiseled stone | `decorative_axolotl_blocks:axolotl_chiseled_stone` |
+| Axolotl chiseled sandstone | `decorative_axolotl_blocks:axolotl_chiseled_sandstone` |
+| Axocactus | `decorative_axolotl_blocks:axocactus` |
 | Axolotl portal (not obtainable) | `decorative_axolotl_blocks:axolotl_portal` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
 
@@ -355,6 +392,7 @@ world of its own:
 | `lanterns` | Empties buckets on a standing lantern and a hanging soul lantern, checks the light, shows all of them by day and night |
 | `pots` | Empties buckets on flower pots, takes a baby out again with an empty bucket, and shows all of them |
 | `dimension` | Lights a portal frame of mixed head blocks with a bucket, travels to the Axolotl Dimension and back, checks the chiseled stone recipes, trees, stone, ores and a river bed, builds each strange building, checks the building chests' loot and the axolotls, and takes pictures |
+| `biomes` | Turns a cactus into an axocactus and checks it hurts, checks the chiseled sandstone recipes and how much each biome covers, finds each biome and checks its ground, trees, sandstone, cacti, mountains and palm islands, and takes pictures |
 | `dragon` | Waits for an Axolotl Dragon in the Axolotl Dimension, checks that it breaks no blocks and hurts nobody while calm, angers it and checks that it attacks, kills it and checks for the statue, and takes pictures |
 | `showcase` | Not a check: builds the axolotl house at the top of this README and takes its picture |
 | `icon` | Not a check: takes the picture the mod's icon is made from, with `java tools/MakeIcon.java <picture> src/main/resources/assets/decorative_axolotl_blocks/icon.png 256` |

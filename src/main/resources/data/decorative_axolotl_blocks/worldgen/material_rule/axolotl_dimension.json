@@ -8,35 +8,292 @@
         "type": "minecraft:above_preliminary_surface"
       },
       "then_run": {
-        "type": "minecraft:condition",
-        "if_true": "minecraft:on_floor",
-        "then_run": {
-          "type": "minecraft:sequence",
-          "sequence": [
-            {
-              "type": "minecraft:condition",
-              "if_true": "minecraft:not_underwater",
-              "then_run": {
-                "type": "minecraft:block",
-                "result_state": {
-                  "id": "decorative_axolotl_blocks:lucy_axolotl_head_block",
-                  "properties": {
-                    "facing": "north"
-                  }
-                }
-              }
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": "decorative_axolotl_blocks:axolotl_forest"
             },
-            {
-              "type": "minecraft:block",
-              "result_state": {
-                "id": "decorative_axolotl_blocks:blue_axolotl_head_block",
-                "properties": {
-                  "facing": "north"
-                }
+            "then_run": {
+              "type": "minecraft:condition",
+              "if_true": "minecraft:on_floor",
+              "then_run": {
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": "minecraft:not_underwater",
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "id": "decorative_axolotl_blocks:lucy_axolotl_head_block",
+                        "properties": {
+                          "facing": "south"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "id": "decorative_axolotl_blocks:blue_axolotl_head_block",
+                      "properties": {
+                        "facing": "south"
+                      }
+                    }
+                  }
+                ]
               }
             }
-          ]
-        }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": "decorative_axolotl_blocks:axolotl_cyan_forest"
+            },
+            "then_run": {
+              "type": "minecraft:condition",
+              "if_true": "minecraft:on_floor",
+              "then_run": {
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": "minecraft:not_underwater",
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "id": "decorative_axolotl_blocks:cyan_axolotl_head_block",
+                        "properties": {
+                          "facing": "south"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "id": "decorative_axolotl_blocks:gold_axolotl_head_block",
+                      "properties": {
+                        "facing": "south"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": "decorative_axolotl_blocks:axolotl_blue_forest"
+            },
+            "then_run": {
+              "type": "minecraft:condition",
+              "if_true": "minecraft:on_floor",
+              "then_run": {
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": "minecraft:not_underwater",
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "id": "decorative_axolotl_blocks:blue_axolotl_head_block",
+                        "properties": {
+                          "facing": "south"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "id": "decorative_axolotl_blocks:lucy_axolotl_head_block",
+                      "properties": {
+                        "facing": "south"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": "decorative_axolotl_blocks:axolotl_brown_forest"
+            },
+            "then_run": {
+              "type": "minecraft:condition",
+              "if_true": "minecraft:on_floor",
+              "then_run": {
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": "minecraft:not_underwater",
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "id": "decorative_axolotl_blocks:wild_axolotl_head_block",
+                        "properties": {
+                          "facing": "south"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "id": "decorative_axolotl_blocks:cyan_axolotl_head_block",
+                      "properties": {
+                        "facing": "south"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+                "decorative_axolotl_blocks:axolotl_desert",
+                "decorative_axolotl_blocks:axolotl_ocean"
+              ]
+            },
+            "then_run": {
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": "minecraft:on_floor",
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "id": "decorative_axolotl_blocks:gold_axolotl_head_block",
+                      "properties": {
+                        "facing": "south"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": "minecraft:under_floor",
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "id": "decorative_axolotl_blocks:gold_axolotl_head_block",
+                      "properties": {
+                        "facing": "south"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": "decorative_axolotl_blocks:axolotl_desert"
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "add_surface_depth": true,
+                      "offset": 6,
+                      "secondary_depth_range": 8,
+                      "surface_type": "floor"
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "id": "decorative_axolotl_blocks:axolotl_chiseled_sandstone"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": "decorative_axolotl_blocks:axolotl_mountains"
+            },
+            "then_run": {
+              "type": "minecraft:condition",
+              "if_true": "minecraft:on_floor",
+              "then_run": {
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:steep"
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "id": "decorative_axolotl_blocks:axolotl_chiseled_stone"
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:y_above",
+                      "anchor": {
+                        "absolute": 135
+                      },
+                      "surface_depth_multiplier": 0,
+                      "add_stone_depth": false
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "id": "minecraft:snow_block"
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": "minecraft:not_underwater",
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "id": "decorative_axolotl_blocks:wild_axolotl_head_block",
+                        "properties": {
+                          "facing": "south"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "id": "decorative_axolotl_blocks:blue_axolotl_head_block",
+                      "properties": {
+                        "facing": "south"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
       }
     },
     "minecraft:overworld/underground"
