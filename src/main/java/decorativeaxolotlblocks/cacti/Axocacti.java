@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -26,10 +27,11 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
  * The axocactus. Emptying a bucket of axolotl on a cactus turns the whole cactus, every block of it,
- * into an axocactus looking at the player.
+ * into an axocactus looking at the player. An axocactus can also be put in a flower pot.
  */
 public final class Axocacti {
 	public static AxocactusBlock AXOCACTUS;
+	public static PottedAxocactusBlock POTTED_AXOCACTUS;
 
 	private Axocacti() {
 	}
@@ -39,6 +41,26 @@ public final class Axocacti {
 		AXOCACTUS = Registry.register(BuiltInRegistries.BLOCK, key, new AxocactusBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CACTUS).setId(key)));
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, key.identifier());
 		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(AXOCACTUS, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
+
+		ResourceKey<Block> pottedKey = ResourceKey.create(Registries.BLOCK, DecorativeAxolotlBlocks.id("potted_axocactus"));
+		POTTED_AXOCACTUS = Registry.register(BuiltInRegistries.BLOCK, pottedKey,
+			new PottedAxocactusBlock(AXOCACTUS, Blocks.flowerPotProperties().setId(pottedKey)));
+
+		// Potting an axocactus by hand, like any plant, but with its face towards the player.
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			ItemStack stack = player.getItemInHand(hand);
+			BlockPos pos = hit.getBlockPos();
+			if (player.isSpectator() || !stack.is(AXOCACTUS.asItem()) || !level.getBlockState(pos).is(Blocks.FLOWER_POT)) {
+				return InteractionResult.PASS;
+			}
+			if (!level.isClientSide()) {
+				level.setBlockAndUpdate(pos, POTTED_AXOCACTUS.defaultBlockState().setValue(PottedAxocactusBlock.FACING, player.getDirection().getOpposite()));
+				level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+				player.awardStat(Stats.POT_FLOWER);
+				stack.consume(1, player);
+			}
+			return InteractionResult.SUCCESS;
+		});
 
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			ItemStack stack = player.getItemInHand(hand);

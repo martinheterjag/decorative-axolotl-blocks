@@ -262,6 +262,9 @@ looking at you. You get the empty bucket back. It is a cactus in every other way
 up to three blocks on sand (or golden head blocks), flowers, and breaks when something solid is
 next to it.
 
+Put an axocactus in a **Flower Pot** like any plant and it looks at you from the pot; use the pot
+with an empty hand to take it out again.
+
 ![Axocacti](docs/axocacti.png)
 
 ### Axolotl Chiseled Stone
@@ -372,6 +375,7 @@ writes them into the mod with the continents moved inland.
 | Axolotl chiseled stone | `decorative_axolotl_blocks:axolotl_chiseled_stone` |
 | Axolotl chiseled sandstone | `decorative_axolotl_blocks:axolotl_chiseled_sandstone` |
 | Axocactus | `decorative_axolotl_blocks:axocactus` |
+| Potted axocactus | `decorative_axolotl_blocks:potted_axocactus` |
 | Axolotl pearl (item) | `decorative_axolotl_blocks:axolotl_pearl` |
 | Axolotl portal (not obtainable) | `decorative_axolotl_blocks:axolotl_portal` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
@@ -431,7 +435,7 @@ world of its own:
 | `cushions` | Empties a bucket on a cushion and sits on it |
 | `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
 | `lanterns` | Empties buckets on a standing lantern and a hanging soul lantern, checks the light, shows all of them by day and night |
-| `pots` | Empties buckets on flower pots, takes a baby out again with an empty bucket, and shows all of them |
+| `pots` | Empties buckets on flower pots, takes a baby out again with an empty bucket, pots an axocactus and takes it out by hand, and shows all of them |
 | `dimension` | Lights a portal frame of mixed head blocks with a bucket, travels to the Axolotl Dimension and back, checks the chiseled stone recipes, trees, stone, ores and a river bed, builds each strange building, checks the building chests' loot, the axolotls and the axolotl villagers, and takes pictures |
 | `biomes` | Turns a cactus into an axocactus and checks it hurts, checks the chiseled sandstone recipes and how much each biome covers, finds each biome and checks its ground, trees, sandstone, cacti, mountains, meadow flowers and palm islands and its axolotl animals, and takes pictures |
 | `mobs` | Shows every axolotl mob and the sheep in all 16 colours, gives an axolotl villager a job, checks that enderlotls drop axolotl pearls, and throws one |

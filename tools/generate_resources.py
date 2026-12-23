@@ -1061,6 +1061,32 @@ def axocactus(en, sv):
     en[f'block.{NS}.axocactus'] = 'Axocactus'
     sv[f'block.{NS}.axocactus'] = 'Axokaktus'
 
+    # The potted axocactus: the vanilla potted cactus with the face at a quarter of the size, on a
+    # column four pixels wide. Its legs would be in the soil, so it has none. Like a vanilla potted
+    # plant it has no item and drops the flower pot and the axocactus.
+    small = [
+        {'from': [6.5, 13, 5.8], 'to': [7.5, 14, 6], 'faces': {
+            side: {'uv': [0, 0, 1, 1], 'texture': '#eye'} for side in ('north', 'west', 'east', 'up', 'down')}},
+        {'from': [8.5, 13, 5.8], 'to': [9.5, 14, 6], 'faces': {
+            side: {'uv': [0, 0, 1, 1], 'texture': '#eye'} for side in ('north', 'west', 'east', 'up', 'down')}},
+        gill([6.75, 16, 8], [9.25, 17, 8], (3, 37, 11, 40)),
+        gill([4.75, 12.5, 8], [6, 15.5, 8], (0, 40, 3, 47)),
+        gill([10, 12.5, 8], [11.25, 15.5, 8], (11, 40, 14, 47))]
+    write(f'{A}/models/block/potted_axocactus_face.json', {'parent': 'minecraft:block/block', 'ambientocclusion': False,
+                                                            'textures': textures, 'elements': small})
+    write(f'{A}/blockstates/potted_axocactus.json', {'multipart': [{'apply': {'model': 'minecraft:block/potted_cactus'}}] + [
+        {'when': {'facing': facing}, 'apply': {'model': f'{NS}:block/potted_axocactus_face', **({'y': y} if y else {})}}
+        for facing, y in rotations.items()]})
+    write(f'{D}/loot_table/blocks/potted_axocactus.json', {
+        'type': 'minecraft:block',
+        'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': item}],
+                   'condition': {'type': 'minecraft:survives_explosion'}}
+                  for item in ('minecraft:flower_pot', f'{NS}:axocactus')],
+        'random_sequence': f'{NS}:blocks/potted_axocactus'})
+    write(f'{R}/data/minecraft/tags/block/flower_pots.json', {'replace': False, 'values': [f'{NS}:potted_axocactus']})
+    en[f'block.{NS}.potted_axocactus'] = 'Potted Axocactus'
+    sv[f'block.{NS}.potted_axocactus'] = 'Axokaktus i kruka'
+
 
 def axolotl_dimension(en, sv):
     """The Axolotl Dimension: land like the overworld's, with seas, made of axolotl head blocks: four forests

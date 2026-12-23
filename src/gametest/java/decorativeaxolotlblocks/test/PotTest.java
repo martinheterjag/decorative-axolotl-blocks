@@ -1,6 +1,8 @@
 package decorativeaxolotlblocks.test;
 
 import decorativeaxolotlblocks.beds.AxolotlBeds;
+import decorativeaxolotlblocks.cacti.Axocacti;
+import decorativeaxolotlblocks.cacti.PottedAxocactusBlock;
 import decorativeaxolotlblocks.pots.AxolotlPots;
 import decorativeaxolotlblocks.pots.PottedAxolotlBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -15,7 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Potted axolotls: a bucket of axolotl on a flower pot, an empty bucket to take it out again, and pictures. */
+/** Potted axolotls and the potted axocactus: a bucket of axolotl on a flower pot, an empty bucket to take it out again, and pictures. */
 public class PotTest extends AxolotlTestBase {
 	public PotTest() {
 		super("pots");
@@ -46,6 +48,24 @@ public class PotTest extends AxolotlTestBase {
 		}
 		checkHeld(server, Items.AXOLOTL_BUCKET, Axolotl.Variant.BLUE, true, "The empty bucket should hold the blue baby axolotl");
 
+		// An axocactus put in a flower pot by hand looks at the player; an empty hand takes it out again.
+		BlockPos cactus = new BlockPos(0, -60, 30);
+		server.runCommand("setblock 0 -60 30 flower_pot");
+		useItem(context, server, cactus, "decorative_axolotl_blocks:axocactus");
+		BlockState potted = server.computeOnServer(s -> s.overworld().getBlockState(cactus));
+		if (!potted.is(Axocacti.POTTED_AXOCACTUS) || potted.getValue(PottedAxocactusBlock.FACING) != Direction.NORTH) {
+			throw new AssertionError("Expected a potted axocactus looking north at " + cactus + ", found " + potted);
+		}
+		useItem(context, server, cactus, "air");
+		BlockState unpotted = server.computeOnServer(s -> s.overworld().getBlockState(cactus));
+		if (!unpotted.is(Blocks.FLOWER_POT)) {
+			throw new AssertionError("An empty hand should take the axocactus out of the pot, found " + unpotted);
+		}
+		boolean gotCactus = server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().getInventory().contains(new ItemStack(Axocacti.AXOCACTUS)));
+		if (!gotCactus) {
+			throw new AssertionError("The axocactus taken out of the pot should be in the player's inventory");
+		}
+
 		// Every potted axolotl in a row on a shelf: adults in front, babies behind.
 		server.runCommand("fill -10 -60 26 10 -50 44 air");
 		server.runCommand("fill -10 -60 32 10 -60 35 spruce_planks");
@@ -56,6 +76,9 @@ public class PotTest extends AxolotlTestBase {
 			server.runCommand("setblock " + x + " -59 32 decorative_axolotl_blocks:potted_" + v + "_axolotl[facing=north]");
 			server.runCommand("setblock " + (x + 1) + " -59 33 decorative_axolotl_blocks:potted_" + v + "_baby_axolotl[facing=north]");
 		}
+		// Potted axocacti at both ends of the shelf, looking different ways.
+		server.runCommand("setblock -10 -59 33 decorative_axolotl_blocks:potted_axocactus[facing=north]");
+		server.runCommand("setblock 10 -59 33 decorative_axolotl_blocks:potted_axocactus[facing=west]");
 		server.runCommand("tp @p 0.5 -58.0 27.0 0 20");
 		context.waitTicks(40);
 		context.takeScreenshot(TestScreenshotOptions.of("potted_axolotls").withSize(1920, 1080));
@@ -69,6 +92,17 @@ public class PotTest extends AxolotlTestBase {
 		server.runCommand("tp @p -7.5 -58.5 35.0 180 25");
 		context.waitTicks(20);
 		context.takeScreenshot("potted_axolotl_back");
+
+		// The potted axocactus close up, from the front, the side and behind.
+		server.runCommand("tp @p -9.5 -58.9 30.6 0 12");
+		context.waitTicks(20);
+		context.takeScreenshot("potted_axocactus_close");
+		server.runCommand("tp @p -12.2 -58.9 33.5 -90 12");
+		context.waitTicks(20);
+		context.takeScreenshot("potted_axocactus_side");
+		server.runCommand("tp @p -9.5 -58.4 35.3 180 25");
+		context.waitTicks(20);
+		context.takeScreenshot("potted_axocactus_back");
 
 		// The items, as dropped on the ground.
 		String[] items = {"potted_lucy_axolotl", "potted_gold_baby_axolotl", "potted_wild_axolotl", "potted_cyan_baby_axolotl"};

@@ -1,0 +1,44 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/potted_cactus"
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/potted_axocactus_face"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/potted_axocactus_face",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/potted_axocactus_face",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "decorative_axolotl_blocks:block/potted_axocactus_face",
+        "y": 270
+      }
+    }
+  ]
+}
