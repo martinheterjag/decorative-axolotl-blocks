@@ -135,10 +135,10 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(legsLayer, ClothingModels::legs);
 		ModelLayerRegistry.registerModelLayer(ClothingModels.TAIL_LAYER, ClothingModels::tail);
 		for (Axolotl.Variant variant : Axolotl.Variant.values()) {
-			ArmorRenderer.register(context -> new HoodRenderer(new HumanoidModel<>(context.bakeLayer(hoodLayer)), ClothingTextures.hoodTexture(variant)),
+			ArmorRenderer.register(context -> new HoodRenderer(new HumanoidModel<>(FlatFaces.showFrontFromBehind(context.bakeLayer(hoodLayer))), ClothingTextures.hoodTexture(variant)),
 				AxolotlClothing.item(ClothingPiece.HOOD, variant));
 			ArmorRenderer.register(context -> new SlipperRenderer(new HumanoidModel<>(context.bakeLayer(legsLayer)),
-					new StuffedAdultAxolotlModel(context.bakeLayer(ModelLayers.AXOLOTL), 0.0F, SlipperRenderer.TAIL_LIFT), variant),
+					new StuffedAdultAxolotlModel(FlatFaces.showFrontFromBehind(context.bakeLayer(ModelLayers.AXOLOTL)), 0.0F, SlipperRenderer.TAIL_LIFT), variant),
 				AxolotlClothing.item(ClothingPiece.SLIPPERS, variant));
 			ArmorRenderer.register(context -> new PantsRenderer(context, ClothingTextures.hoodTexture(variant)), AxolotlClothing.item(ClothingPiece.PANTS, variant));
 		}

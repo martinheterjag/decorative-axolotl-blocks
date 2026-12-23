@@ -8,8 +8,10 @@
   when drawn without back-face culling (vanilla draws axolotls with `RenderTypes.entityCutout`, which
   does not cull). The gills, the tail and the back fin have a picture on one face and are clear on the
   other, so with culling (`RenderTypes.entityCutoutCull`, as `StuffedAxolotlModels.renderType` does)
-  they vanish when seen from the clear side, e.g. the gills from behind. `client/mob/AxolotlPartLayer`
-  culls the head box but draws the gills and the tail fin without culling.
+  they would vanish when seen from the clear side, e.g. the gills from behind. So bake axolotl
+  models through `FlatFaces.showFrontFromBehind`, which puts the front picture (mirrored) on the clear
+  face of flat boxes that are not legs, and draw them culled. (`client/mob/AxolotlPartLayer` instead
+  draws the gills and the tail fin without culling.)
 - Look for it in the screenshots of the new block's test group: take close-ups from the side and from
   behind, where the tail and fins are seen at an angle, and zoom in on them (flickering, or parts
   missing from one side).

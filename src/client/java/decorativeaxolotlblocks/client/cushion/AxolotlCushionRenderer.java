@@ -1,5 +1,6 @@
 package decorativeaxolotlblocks.client.cushion;
 
+import decorativeaxolotlblocks.client.FlatFaces;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -21,7 +22,7 @@ public class AxolotlCushionRenderer extends EntityRenderer<AxolotlCushion, Cushi
 
 	public AxolotlCushionRenderer(final EntityRendererProvider.Context context, final ModelLayerLocation layer, final Axolotl.Variant variant) {
 		super(context);
-		this.model = new AxolotlCushionModel(context.bakeLayer(layer));
+		this.model = new AxolotlCushionModel(FlatFaces.showFrontFromBehind(context.bakeLayer(layer)));
 	}
 
 	@Override

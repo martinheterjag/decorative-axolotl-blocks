@@ -1,5 +1,6 @@
 package decorativeaxolotlblocks.client.pot;
 
+import decorativeaxolotlblocks.client.FlatFaces;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -27,7 +28,7 @@ public final class PottedAxolotlModels {
 	}
 
 	public static EntityModel<AxolotlRenderState> bake(EntityModelSet models, boolean baby) {
-		return new SittingAxolotlModel(models.bakeLayer(baby ? ModelLayers.AXOLOTL_BABY : ModelLayers.AXOLOTL), baby, SittingAxolotlModel.Pose.POTTED);
+		return new SittingAxolotlModel(FlatFaces.showFrontFromBehind(models.bakeLayer(baby ? ModelLayers.AXOLOTL_BABY : ModelLayers.AXOLOTL)), baby, SittingAxolotlModel.Pose.POTTED);
 	}
 
 	/** Places the model in the pot, sitting on the soil, looking towards {@code facing}. */

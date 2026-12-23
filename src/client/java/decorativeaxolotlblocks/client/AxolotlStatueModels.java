@@ -39,7 +39,7 @@ public final class AxolotlStatueModels {
 	}
 
 	public static EntityModel<AxolotlRenderState> bake(EntityModelSet models) {
-		return new StuffedAdultAxolotlModel(models.bakeLayer(ModelLayers.AXOLOTL), 0.0F);
+		return new StuffedAdultAxolotlModel(FlatFaces.showFrontFromBehind(models.bakeLayer(ModelLayers.AXOLOTL)), 0.0F);
 	}
 
 	/**

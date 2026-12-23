@@ -1,5 +1,6 @@
 package decorativeaxolotlblocks.client.clothing;
 
+import decorativeaxolotlblocks.client.FlatFaces;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
@@ -32,7 +33,7 @@ public class PantsRenderer implements ArmorRenderer {
 
 	public PantsRenderer(final EntityRendererProvider.Context context, final Identifier tailTexture) {
 		this.pants = new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_ARMOR.legs()));
-		this.tail = new TailModel(context.bakeLayer(ClothingModels.TAIL_LAYER));
+		this.tail = new TailModel(FlatFaces.showFrontFromBehind(context.bakeLayer(ClothingModels.TAIL_LAYER)));
 		this.equipment = context.getEquipmentRenderer();
 		this.tailTexture = tailTexture;
 	}

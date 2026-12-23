@@ -35,13 +35,14 @@ public final class StuffedAxolotlModels {
 
 	public static EntityModel<AxolotlRenderState> bake(EntityModelSet models, boolean baby) {
 		return baby
-			? new BabyAxolotlModel(models.bakeLayer(ModelLayers.AXOLOTL_BABY))
-			: new StuffedAdultAxolotlModel(models.bakeLayer(ModelLayers.AXOLOTL));
+			? new BabyAxolotlModel(FlatFaces.showFrontFromBehind(models.bakeLayer(ModelLayers.AXOLOTL_BABY)))
+			: new StuffedAdultAxolotlModel(FlatFaces.showFrontFromBehind(models.bakeLayer(ModelLayers.AXOLOTL)));
 	}
 
 	/**
-	 * Culls back faces: the tail and fins are flat boxes whose two sides lie in the same plane, and
-	 * drawing both makes them flicker (z-fighting). Vanilla draws them without culling.
+	 * Culls back faces: the legs are flat boxes with a picture on both sides in the same plane, and
+	 * drawing both makes them flicker (z-fighting). Vanilla draws them without culling. The gills, tail
+	 * and fin show from behind as well thanks to {@link FlatFaces}, applied in {@link #bake}.
 	 */
 	public static RenderType renderType(Axolotl.Variant variant, boolean baby) {
 		return RenderTypes.entityCutoutCull(texture(variant, baby));
