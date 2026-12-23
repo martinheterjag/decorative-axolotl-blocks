@@ -313,7 +313,7 @@ of their own:
   teleport and carry blocks) and drop **axolotl pearls** instead of ender pearls.
 - **Axolotl cows**: yellow cows with golden axolotl heads, in the forests and the meadow. Milk them
   and breed them like cows.
-- **Axolotl horses**: cyan horses with cyan axolotl heads, on the meadow. Tame, saddle, armour, ride
+- **Axolotl horses**: cyan horses with cyan axolotl heads right on their bodies, with no neck, on the meadow. Tame, saddle, armour, ride
   and breed them like horses.
 - **Axolotl sheep**: sheep with blue axolotl heads, in the mountains, with wool of any of the 16
   colours, each as likely. Shear, dye and breed them like sheep.

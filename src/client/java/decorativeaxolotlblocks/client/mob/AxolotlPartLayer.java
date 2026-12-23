@@ -142,11 +142,10 @@ public class AxolotlPartLayer<S extends LivingEntityRenderState, M extends Entit
 			}
 			part = part.getChild(name);
 		}
-		part.skipDraw = true;
+		// Skipped rather than made invisible, all the way down: some models make parts visible again
+		// every frame (the horse saddle's reins when ridden).
 		for (ModelPart child : part.getAllParts()) {
-			if (child != part) {
-				child.visible = false;
-			}
+			child.skipDraw = true;
 		}
 		return model;
 	}

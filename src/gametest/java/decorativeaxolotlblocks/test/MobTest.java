@@ -28,7 +28,7 @@ public class MobTest extends AxolotlTestBase {
 
 		// Adults in front, young behind them, standing still and facing the camera (north).
 		String[] mobs = {"axolotl_cow", "axolotl_horse", "axolotl_sheep", "axolotl_turtle", "axolotl_villager", "enderlotl"};
-		String[] extra = {"", "", ",Color:4b", "", ",VillagerData:{profession:\"minecraft:librarian\",level:1,type:\"minecraft:plains\"}", ""};
+		String[] extra = {"", ",equipment:{saddle:{id:\"minecraft:saddle\",count:1}}", ",Color:4b", "", ",VillagerData:{profession:\"minecraft:librarian\",level:1,type:\"minecraft:plains\"}", ""};
 		for (int i = 0; i < mobs.length; i++) {
 			double x = -10.0 + i * 4.0;
 			String nbt = "{NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]" + extra[i] + "}";
@@ -62,6 +62,10 @@ public class MobTest extends AxolotlTestBase {
 		server.runCommand("tp @p 4.5 -58.4 40.0 160 10");
 		context.waitTicks(20);
 		context.takeScreenshot("axolotl_mobs_back");
+		// The horses from the side: the axolotl head at the front of the body, with no neck.
+		server.runCommand("tp @p -2.0 -58.6 36.0 90 8");
+		context.waitTicks(20);
+		context.takeScreenshot("axolotl_horse_side");
 		server.runCommand("tp @p 3.6 -58.4 34.5 -90 10");
 		context.waitTicks(20);
 		context.takeScreenshot("axolotl_villager_side");

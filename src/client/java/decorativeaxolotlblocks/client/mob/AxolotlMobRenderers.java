@@ -84,20 +84,21 @@ public final class AxolotlMobRenderers {
 				hideHorseHead(new BabyHorseModel(context.bakeLayer(ModelLayers.HORSE_BABY))));
 			EntityModelSet models = context.getModelSet();
 			this.addLayer(AxolotlPartLayer.head(this, models, state -> Axolotl.Variant.CYAN,
-				Placement.of(0.0F, -8.5F, -2.0F, 1.5F, "head_parts", "head"), Placement.of(0.0F, -1.9F, -2.4F, 1.05F, "head_parts", "head")));
+				// No neck: the head sits at the front of the body like an axolotl's, held level against the
+				// neck's tilt (30 degrees on the horse, 35 on the foal) but still turning and nodding with it.
+				Placement.of(0.0F, -1.1F, -4.0F, 1.5F, "head_parts").tilted(-30.0F),
+				Placement.of(0.0F, -1.7F, -2.5F, 1.05F, "head_parts").tilted(-35.0F)));
 			this.addLayer(new SimpleEquipmentLayer<>(this, context.getEquipmentRenderer(), EquipmentClientInfo.LayerType.HORSE_BODY, state -> state.bodyArmorItem,
 				hideHorseHead(new HorseModel(context.bakeLayer(ModelLayers.HORSE_ARMOR))), null, 2));
 			EquineSaddleModel saddle = new EquineSaddleModel(context.bakeLayer(ModelLayers.HORSE_SADDLE));
-			for (String part : new String[] {"head_saddle", "mouth_saddle_wrap", "left_saddle_mouth", "right_saddle_mouth"}) {
-				AxolotlPartLayer.hide(saddle, "head_parts", part);
-			}
+			AxolotlPartLayer.hide(saddle, "head_parts");
 			this.addLayer(new SimpleEquipmentLayer<>(this, context.getEquipmentRenderer(), EquipmentClientInfo.LayerType.HORSE_SADDLE, state -> state.saddle,
 				saddle, null, 2));
 		}
 
+		/** Hides the neck with the mane and the head on it. */
 		private static <T extends HorseModel> T hideHorseHead(T model) {
-			AxolotlPartLayer.hide(model, "head_parts", "head");
-			return AxolotlPartLayer.hide(model, "head_parts", "upper_mouth");
+			return AxolotlPartLayer.hide(model, "head_parts");
 		}
 
 		@Override
