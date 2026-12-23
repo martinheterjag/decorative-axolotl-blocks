@@ -916,15 +916,79 @@ def axolotl_dimension(en, sv):
     # Steps: raw generation, lakes, local modifications, underground structures, surface structures,
     # strongholds, underground ores, underground decoration, fluid springs, vegetal decoration, top layer.
     write(f'{W}/biome/axolotl_forest.json', {
-        'attributes': {'minecraft:visual/sky_color': '#ffb0d0'},
+        'attributes': {
+            'minecraft:visual/sky_color': '#ffb0d0',
+            # Lots of axolotls in the water, and nothing hostile.
+            'minecraft:gameplay/natural_mob_spawns': {'modifier': 'overlay', 'argument': {
+                'spawn_costs': {}, 'spawns_by_category': {'axolotls': [{
+                    'type': 'minecraft:axolotl', 'weight': 10,
+                    'count': {'type': 'minecraft:uniform', 'min_inclusive': 3, 'max_inclusive': 6}}]}}}},
         'carvers': ['minecraft:cave', 'minecraft:cave_extra_underground', 'minecraft:canyon'],
         'downfall': 0.4,
         'effects': {'water_color': '#5fc8ff'},
-        'features': [[], [], [], [], [], [], ores, [], ['minecraft:spring_water'], [f'{NS}:axolotl_trees'], []],
+        'features': [[], [f'{NS}:axolotl_pond'], [], [], [], [], ores, [], ['minecraft:spring_water'],
+                     [f'{NS}:axolotl_trees'] + [f'{NS}:{b}' for b, _ in BUILDINGS] + [f'{NS}:axolotl_schools'], []],
         'has_precipitation': True,
         'temperature': 0.8})
+    axolotl_dimension_life(W)
     en[f'biome.{NS}.axolotl_forest'] = 'Axolotl Forest'
     sv[f'biome.{NS}.axolotl_forest'] = 'Axolotlskog'
+
+
+# The strange buildings (features in AxolotlDimensionFeatures) and how rare each is, in chunks.
+BUILDINGS = [('axolotl_head_house', 48), ('axolotl_upside_down_tower', 64), ('axolotl_aquarium', 56)]
+
+
+def axolotl_dimension_life(W):
+    """Axolotls, ponds for them, and the strange buildings with chests of the mod's things."""
+    # Axolotls spawn on the blue river beds, as on clay in lush caves.
+    write(f'{R}/data/minecraft/tags/block/axolotls_spawnable_on.json', {'replace': False,
+          'values': [f'{NS}:blue_axolotl_head_block', f'{NS}:cyan_axolotl_head_block']})
+    write(f'{W}/feature/axolotl_pond.json', {
+        'type': 'minecraft:lake',
+        'barrier': head_block_state('blue'),
+        'can_place_feature': {'type': 'minecraft:true'},
+        'can_replace_with_air_or_fluid': {'type': 'minecraft:not', 'predicate': {
+            'type': 'minecraft:matching_block_tag', 'tag': 'minecraft:features_cannot_replace'}},
+        'can_replace_with_barrier': {'type': 'minecraft:not', 'predicate': {
+            'type': 'minecraft:matching_block_tag', 'tag': 'minecraft:features_cannot_replace'}},
+        'fluid': {'id': 'minecraft:water', 'properties': {'level': '0'}}})
+    write(f'{W}/placed_feature/axolotl_pond.json', {'feature': f'{NS}:axolotl_pond', 'placement': [
+        {'type': 'minecraft:rarity_filter', 'chance': 6}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'}, {'type': 'minecraft:biome'}]})
+    write(f'{W}/feature/axolotl_school.json', {'type': f'{NS}:axolotl_school'})
+    write(f'{W}/placed_feature/axolotl_schools.json', {'feature': f'{NS}:axolotl_school', 'placement': [
+        {'type': 'minecraft:count', 'count': 3}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'},
+        {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:matching_fluids', 'fluids': 'minecraft:water'}},
+        {'type': 'minecraft:biome'}]})
+    for name, chance in BUILDINGS:
+        write(f'{W}/feature/{name}.json', {'type': f'{NS}:{name}'})
+        write(f'{W}/placed_feature/{name}.json', {'feature': f'{NS}:{name}', 'placement': [
+            {'type': 'minecraft:rarity_filter', 'chance': chance}, {'type': 'minecraft:in_square'},
+            {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'}, {'type': 'minecraft:biome'}]})
+
+    def item(name, weight, lo=1, hi=1):
+        entry = {'type': 'minecraft:item', 'name': name, 'weight': weight}
+        if hi > 1:
+            entry['modifier'] = {'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}}
+        return entry
+    mod = []
+    for v, _, _ in VARIANTS:
+        mod += [item(f'{NS}:{v}_axolotl_{piece}', 6) for piece in ('hood', 'sweater', 'pants', 'slippers')]
+        mod += [item(f'{NS}:{v}_axolotl_boat', 5), item(f'{NS}:{v}_axolotl_minecart', 3),
+                item(f'{NS}:{v}_axolotl_bed', 4), item(f'{NS}:{v}_baby_axolotl_bed', 3),
+                item(f'{NS}:{v}_axolotl_cushion', 4), item(f'{NS}:{v}_axolotl_chest', 3),
+                item(f'{NS}:{v}_axolotl_lantern', 3, 1, 3), item(f'{NS}:{v}_baby_axolotl_lantern', 3, 1, 3),
+                item(f'{NS}:{v}_axolotl_head_block', 4, 4, 16)]
+    mod += [item(f'{NS}:{m}_axolotl_statue', w) for m, w in (('copper', 3), ('iron', 2), ('golden', 1))]
+    treasure = [item('minecraft:axolotl_bucket', 10), item('minecraft:tropical_fish_bucket', 6),
+                item('minecraft:gold_ingot', 15, 2, 7), item('minecraft:iron_ingot', 15, 2, 8),
+                item('minecraft:diamond', 5, 1, 3), item('minecraft:golden_apple', 6),
+                item('minecraft:name_tag', 6), item('minecraft:emerald', 8, 1, 5)]
+    write(f'{D}/loot_table/chests/axolotl_dimension_building.json', {'type': 'minecraft:chest', 'pools': [
+        {'rolls': {'type': 'minecraft:uniform', 'min': 3, 'max': 6}, 'entries': mod},
+        {'rolls': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}, 'entries': treasure}]})
 
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))

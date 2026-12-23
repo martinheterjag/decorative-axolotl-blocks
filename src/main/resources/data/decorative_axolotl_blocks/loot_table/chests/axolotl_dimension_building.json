@@ -1,0 +1,555 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_hood",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_sweater",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_pants",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_slippers",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_boat",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_minecart",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_bed",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_baby_axolotl_bed",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_cushion",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_chest",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_baby_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:lucy_axolotl_head_block",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 4,
+              "max": 16
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_hood",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_sweater",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_pants",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_slippers",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_boat",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_minecart",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_bed",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_baby_axolotl_bed",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_cushion",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_chest",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_baby_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:wild_axolotl_head_block",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 4,
+              "max": 16
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_hood",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_sweater",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_pants",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_slippers",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_boat",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_minecart",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_bed",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_baby_axolotl_bed",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_cushion",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_chest",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_baby_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:gold_axolotl_head_block",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 4,
+              "max": 16
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_hood",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_sweater",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_pants",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_slippers",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_boat",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_minecart",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_bed",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_baby_axolotl_bed",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_cushion",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_chest",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_baby_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:cyan_axolotl_head_block",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 4,
+              "max": 16
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_hood",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_sweater",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_pants",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_slippers",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_boat",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_minecart",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_bed",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_baby_axolotl_bed",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_cushion",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_chest",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_baby_axolotl_lantern",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:blue_axolotl_head_block",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 4,
+              "max": 16
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:copper_axolotl_statue",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:iron_axolotl_statue",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "decorative_axolotl_blocks:golden_axolotl_statue",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:axolotl_bucket",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tropical_fish_bucket",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2,
+              "max": 7
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2,
+              "max": 8
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:name_tag",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 5
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -226,8 +226,22 @@ drops itself.
 
 ![Axolotl chiseled stone with ore, underground in the Axolotl Dimension](docs/axolotl_chiseled_stone.png)
 
-Coming later: axolotls, strange buildings with chests of axolotl things, and a big flying
-axolotl.
+### Axolotls and strange buildings
+
+- Axolotls of every colour, blue as common as the rest, swim in the rivers and in ponds with blue
+  head block beds. More spawn on blue and cyan head blocks under water.
+- Three kinds of strange building stand in the forest, each with an axolotl chest of things from
+  this mod (clothing, boats, minecarts, beds, cushions, lanterns, head blocks, now and then a
+  statue) and some treasure:
+  - a giant axolotl head, with the mouth for a door;
+  - a tower standing on its tip, with a ladder up the stem to a room with axolotl windows;
+  - an aquarium full of axolotls, with the chest on the bottom.
+
+![A giant axolotl head house, with an upside-down tower behind it](docs/axolotl_head_house.png)
+
+![An aquarium of axolotls](docs/axolotl_aquarium.png)
+
+Coming later: a big flying axolotl.
 
 The terrain uses the overworld's noise settings and density functions, copied from the game to
 `tools/overworld_noise_settings.json` and `tools/overworld_density_functions/`; the generator
@@ -306,7 +320,7 @@ world of its own:
 | `cushions` | Empties a bucket on a cushion and sits on it |
 | `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
 | `lanterns` | Empties buckets on a standing lantern and a hanging soul lantern, checks the light, shows all of them by day and night |
-| `dimension` | Lights a portal frame of mixed head blocks with a bucket, travels to the Axolotl Dimension and back, checks the chiseled stone recipes, trees, stone, ores and a river bed, and takes pictures of the land |
+| `dimension` | Lights a portal frame of mixed head blocks with a bucket, travels to the Axolotl Dimension and back, checks the chiseled stone recipes, trees, stone, ores and a river bed, builds each strange building, checks the building chests' loot and the axolotls, and takes pictures |
 | `showcase` | Not a check: builds the axolotl house at the top of this README and takes its picture |
 | `icon` | Not a check: takes the picture the mod's icon is made from, with `java tools/MakeIcon.java <picture> src/main/resources/assets/decorative_axolotl_blocks/icon.png 256` |
 

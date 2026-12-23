@@ -1,6 +1,25 @@
 {
   "attributes": {
-    "minecraft:visual/sky_color": "#ffb0d0"
+    "minecraft:visual/sky_color": "#ffb0d0",
+    "minecraft:gameplay/natural_mob_spawns": {
+      "modifier": "overlay",
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "axolotls": [
+            {
+              "type": "minecraft:axolotl",
+              "weight": 10,
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 3,
+                "max_inclusive": 6
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "carvers": [
     "minecraft:cave",
@@ -13,7 +32,9 @@
   },
   "features": [
     [],
-    [],
+    [
+      "decorative_axolotl_blocks:axolotl_pond"
+    ],
     [],
     [],
     [],
@@ -41,7 +62,11 @@
       "minecraft:spring_water"
     ],
     [
-      "decorative_axolotl_blocks:axolotl_trees"
+      "decorative_axolotl_blocks:axolotl_trees",
+      "decorative_axolotl_blocks:axolotl_head_house",
+      "decorative_axolotl_blocks:axolotl_upside_down_tower",
+      "decorative_axolotl_blocks:axolotl_aquarium",
+      "decorative_axolotl_blocks:axolotl_schools"
     ],
     []
   ],

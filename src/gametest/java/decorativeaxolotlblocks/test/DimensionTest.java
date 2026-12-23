@@ -158,6 +158,38 @@ public class DimensionTest extends AxolotlTestBase {
 			throw new AssertionError("There should be trees of brown and golden head blocks: " + ores);
 		}
 
+		// Life: axolotls in the water, and the strange buildings, each built where the ground is flat.
+		String[] buildings = {"axolotl_head_house", "axolotl_upside_down_tower", "axolotl_aquarium"};
+		for (int b = 0; b < buildings.length; b++) {
+			int index = b;
+			BlockPos built = server.computeOnServer(s -> buildOnFlatGround(s.getLevel(AxolotlDimension.LEVEL), buildings[index], 400 + 200 * index));
+			System.out.println("[DimensionTest] Built " + buildings[b] + " at " + built);
+			if (built == null) {
+				throw new AssertionError("Could not find flat ground for " + buildings[b]);
+			}
+			server.runCommand("execute in decorative_axolotl_blocks:axolotl_dimension run tp @p " + (built.getX() + 13.5) + " " + (built.getY() + 9)
+				+ " " + (built.getZ() + 13.5) + " 135 25");
+			context.waitTicks(120);
+			context.takeScreenshot(TestScreenshotOptions.of(buildings[b]).withSize(1920, 1080));
+			server.runCommand("execute in decorative_axolotl_blocks:axolotl_dimension run tp @p " + (built.getX() - 12.5) + " " + (built.getY() + 6)
+				+ " " + (built.getZ() - 12.5) + " -45 20");
+			context.waitTicks(40);
+			context.takeScreenshot(TestScreenshotOptions.of(buildings[b] + "_back").withSize(1920, 1080));
+		}
+
+		// Buildings that came with the world: chests of the mod's things, and axolotls about.
+		Map<String, Integer> life = server.computeOnServer(s -> surveyLife(s.getLevel(AxolotlDimension.LEVEL)));
+		System.out.println("[DimensionTest] Within 12 chunks of the centre: " + life);
+		if (life.getOrDefault("chests", 0) == 0) {
+			throw new AssertionError("There should be buildings with axolotl chests within 12 chunks: " + life);
+		}
+		if (life.getOrDefault("mod_items", 0) == 0) {
+			throw new AssertionError("The building chests should hold things from the mod: " + life);
+		}
+		if (life.getOrDefault("axolotls", 0) < 20) {
+			throw new AssertionError("There should be lots of axolotls: " + life);
+		}
+
 		// And back, through the portal the player arrived at.
 		server.runCommand("gamemode survival @p");
 		server.runCommand("execute in decorative_axolotl_blocks:axolotl_dimension run tp @p " + (exitPortal.getX() + 0.5) + " " + exitPortal.getY()
@@ -206,6 +238,47 @@ public class DimensionTest extends AxolotlTestBase {
 			}
 		}
 		return null;
+	}
+
+	/** Tries the building along a row of spots from (start, start) until one has ground flat enough. */
+	private static BlockPos buildOnFlatGround(ServerLevel level, String name, int start) {
+		net.minecraft.world.level.levelgen.feature.Feature feature = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.FEATURE)
+			.getValueOrThrow(ResourceKey.create(net.minecraft.core.registries.Registries.FEATURE, decorativeaxolotlblocks.DecorativeAxolotlBlocks.id(name)));
+		net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create(name.hashCode());
+		for (int k = 0; k < 40; k++) {
+			int x = start + 24 * k;
+			level.getChunk(x >> 4, start >> 4);
+			BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, new BlockPos(x, 0, start));
+			if (feature.place(level, level.getChunkSource().getGenerator(), random, top)) {
+				return top;
+			}
+		}
+		return null;
+	}
+
+	private static Map<String, Integer> surveyLife(ServerLevel level) {
+		Map<String, Integer> counts = new TreeMap<>();
+		for (int cx = -12; cx <= 12; cx++) {
+			for (int cz = -12; cz <= 12; cz++) {
+				for (var blockEntity : level.getChunk(cx, cz).getBlockEntities().values()) {
+					if (blockEntity instanceof decorativeaxolotlblocks.chests.AxolotlChestBlockEntity chest
+						&& decorativeaxolotlblocks.dimension.AxolotlDimensionFeatures.BUILDING_LOOT.equals(chest.getLootTable())) {
+						counts.merge("chests", 1, Integer::sum);
+						System.out.println("[DimensionTest] Building chest at " + chest.getBlockPos());
+						chest.unpackLootTable(null);
+						for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+							ItemStack stack = chest.getItem(slot);
+							if (!stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("decorative_axolotl_blocks")) {
+								counts.merge("mod_items", 1, Integer::sum);
+							}
+						}
+					}
+				}
+			}
+		}
+		counts.put("axolotls", level.getEntities(net.minecraft.world.entity.EntityTypes.AXOLOTL,
+			new net.minecraft.world.phys.AABB(-200, -64, -200, 200, 320, 200), e -> true).size());
+		return counts;
 	}
 
 	private static Map<String, Integer> countOres(ServerLevel level) {
