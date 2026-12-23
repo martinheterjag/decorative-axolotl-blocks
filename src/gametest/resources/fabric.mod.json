@@ -17,6 +17,7 @@
       "decorativeaxolotlblocks.test.PotTest",
       "decorativeaxolotlblocks.test.DimensionTest",
       "decorativeaxolotlblocks.test.BiomeTest",
+      "decorativeaxolotlblocks.test.MobTest",
       "decorativeaxolotlblocks.test.DragonTest",
       "decorativeaxolotlblocks.test.ShowcaseTest",
       "decorativeaxolotlblocks.test.IconTest"

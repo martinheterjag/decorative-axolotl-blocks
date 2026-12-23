@@ -292,8 +292,16 @@
   "biome.decorative_axolotl_blocks.axolotl_cyan_forest": "Turkos axolotlskog",
   "biome.decorative_axolotl_blocks.axolotl_blue_forest": "Blå axolotlskog",
   "biome.decorative_axolotl_blocks.axolotl_brown_forest": "Brun axolotlskog",
+  "biome.decorative_axolotl_blocks.axolotl_meadow": "Axolotläng",
   "biome.decorative_axolotl_blocks.axolotl_desert": "Axolotlöken",
   "biome.decorative_axolotl_blocks.axolotl_mountains": "Axolotlberg",
   "biome.decorative_axolotl_blocks.axolotl_ocean": "Axolotlhav",
-  "entity.decorative_axolotl_blocks.axolotl_dragon": "Axolotldrake"
+  "entity.decorative_axolotl_blocks.axolotl_dragon": "Axolotldrake",
+  "entity.decorative_axolotl_blocks.axolotl_cow": "Axolotlko",
+  "entity.decorative_axolotl_blocks.axolotl_horse": "Axolotlhäst",
+  "entity.decorative_axolotl_blocks.axolotl_sheep": "Axolotlfår",
+  "entity.decorative_axolotl_blocks.axolotl_turtle": "Axolotlsköldpadda",
+  "entity.decorative_axolotl_blocks.enderlotl": "Enderlotl",
+  "entity.decorative_axolotl_blocks.axolotl_villager": "Axolotlbybo",
+  "item.decorative_axolotl_blocks.axolotl_pearl": "Axolotlpärla"
 }

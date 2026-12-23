@@ -88,6 +88,7 @@ def main():
     chiseled_sandstone(en, sv)
     axocactus(en, sv)
     axolotl_dimension(en, sv)
+    axolotl_mobs(en, sv)
     motion_blocking_tag()
 
     write(f'{A}/lang/en_us.json', en)
@@ -861,20 +862,26 @@ FORESTS = [
 ]
 # Ground of the mountains' lower slopes, below the snow and where it is not too steep for it.
 MOUNTAIN_GROUND = 'wild'
+# The meadow's ground: pink, with flowers.
+MEADOW_GROUND = 'lucy'
 MOUNTAIN_SNOW_LINE = 135
 # Where each biome goes: (biome, temperature, humidity, continentalness, erosion). The ocean is below the
-# coast's continentalness, the mountains inland where low erosion makes peaks; the forests and the desert share
-# the rest by temperature and humidity.
+# coast's continentalness, the mountains inland where low erosion makes peaks, the meadow where high erosion
+# makes it flattest; the forests and the desert share the rest by temperature and humidity.
 LAND = [-0.19, 1.2]
 FLAT = [-0.375, 1.2]
+# The flattest land (most eroded) is meadow; the forests and the desert have the rest.
+ROLLING = [-0.375, 0.3]
+MEADOW = [0.3, 1.2]
 BIOME_CLIMATES = [
     ('axolotl_ocean', [-1.2, 1.2], [-1.2, 1.2], [-1.2, -0.19], [-1.2, 1.2]),
     ('axolotl_mountains', [-1.2, 1.2], [-1.2, 1.2], [0.03, 1.2], [-1.2, -0.375]),
-    ('axolotl_forest', [-1.2, -0.1], [-1.2, 0.05], LAND, FLAT),
-    ('axolotl_cyan_forest', [-1.2, -0.1], [0.05, 1.2], LAND, FLAT),
-    ('axolotl_blue_forest', [-0.1, 1.2], [0.05, 1.2], LAND, FLAT),
-    ('axolotl_brown_forest', [-0.1, 0.15], [-1.2, 0.05], LAND, FLAT),
-    ('axolotl_desert', [0.15, 1.2], [-1.2, 0.05], LAND, FLAT),
+    ('axolotl_forest', [-1.2, -0.1], [-1.2, 0.05], LAND, ROLLING),
+    ('axolotl_cyan_forest', [-1.2, -0.1], [0.05, 1.2], LAND, ROLLING),
+    ('axolotl_blue_forest', [-0.1, 1.2], [0.05, 1.2], LAND, ROLLING),
+    ('axolotl_brown_forest', [-0.1, 0.15], [-1.2, 0.05], LAND, ROLLING),
+    ('axolotl_desert', [0.15, 1.2], [-1.2, 0.05], LAND, ROLLING),
+    ('axolotl_meadow', [-1.2, 1.2], [-1.2, 1.2], LAND, MEADOW),
 ]
 
 
@@ -925,6 +932,10 @@ def biome_surfaces():
             'type': 'minecraft:sequence', 'sequence': [
                 when('minecraft:not_underwater', block_rule(ground_block_state(ground))),
                 block_rule(ground_block_state(river_bed))]})))
+    rules.append(when({'type': 'minecraft:biome', 'biome_is': f'{NS}:axolotl_meadow'}, when('minecraft:on_floor', {
+        'type': 'minecraft:sequence', 'sequence': [
+            when('minecraft:not_underwater', block_rule(ground_block_state(MEADOW_GROUND))),
+            block_rule(ground_block_state('blue'))]})))
     sand = block_rule(ground_block_state('gold'))
     deep_sandstone = {'type': 'minecraft:stone_depth', 'add_surface_depth': True, 'offset': 6,
                       'secondary_depth_range': 8, 'surface_type': 'floor'}
@@ -944,10 +955,18 @@ def biome_surfaces():
     return rules
 
 
-def dimension_biome(features, temperature=0.8, downfall=0.4, precipitation=True, tropical_fish=False):
-    """A biome of the Axolotl Dimension: pink sky, lots of axolotls in the water and nothing hostile."""
-    spawns = {'axolotls': [{'type': 'minecraft:axolotl', 'weight': 10,
-                            'count': {'type': 'minecraft:uniform', 'min_inclusive': 3, 'max_inclusive': 6}}]}
+def spawn(mob, weight, lo, hi):
+    return {'type': mob if ':' in mob else f'{NS}:{mob}', 'weight': weight,
+            'count': {'type': 'minecraft:uniform', 'min_inclusive': lo, 'max_inclusive': hi}}
+
+
+def dimension_biome(features, temperature=0.8, downfall=0.4, precipitation=True, tropical_fish=False, creatures=()):
+    """A biome of the Axolotl Dimension: pink sky, lots of axolotls in the water, the biome's axolotl animals,
+    and in the dark only enderlotls."""
+    spawns = {'axolotls': [spawn('minecraft:axolotl', 10, 3, 6)],
+              'monster': [spawn('enderlotl', 10, 1, 2)]}
+    if creatures:
+        spawns['creature'] = list(creatures)
     if tropical_fish:
         spawns['water_ambient'] = [{'type': 'minecraft:tropical_fish', 'weight': 25,
                                     'count': {'type': 'minecraft:uniform', 'min_inclusive': 8, 'max_inclusive': 8}}]
@@ -1147,10 +1166,11 @@ def axolotl_dimension(en, sv):
     # strongholds, underground ores, underground decoration, fluid springs, vegetal decoration, top layer.
     buildings = [f'{NS}:{b}' for b, _ in BUILDINGS]
     schools = [f'{NS}:axolotl_schools']
+    cows = spawn('axolotl_cow', 8, 2, 4)
     for name, en_name, sv_name, *_ in FORESTS:
         write(f'{W}/biome/{name}.json', dimension_biome(
             [[], [f'{NS}:axolotl_pond'], [], [], [], [], ores, [], ['minecraft:spring_water'],
-             [f'{NS}:{forest_tree(name)}s'] + buildings + schools, []]))
+             [f'{NS}:{forest_tree(name)}s'] + buildings + schools, []], creatures=[cows]))
         en[f'biome.{NS}.{name}'] = en_name
         sv[f'biome.{NS}.{name}'] = sv_name
     write(f'{W}/biome/axolotl_desert.json', dimension_biome(
@@ -1158,11 +1178,31 @@ def axolotl_dimension(en, sv):
         temperature=2.0, downfall=0.0, precipitation=False))
     write(f'{W}/biome/axolotl_mountains.json', dimension_biome(
         [[], [], [], [], [], [], ores, [], ['minecraft:spring_water'], [f'{NS}:axolotl_mountain_trees'] + buildings + schools, []],
-        temperature=0.3))
+        temperature=0.3, creatures=[spawn('axolotl_sheep', 12, 2, 4)]))
     write(f'{W}/biome/axolotl_ocean.json', dimension_biome(
         [[], [], [], [], [], [], ores, [], [], [f'{NS}:axolotl_islands', f'{NS}:axolotl_ocean_schools'], []],
-        tropical_fish=True))
-    for name, en_name, sv_name in (('axolotl_desert', 'Axolotl Desert', 'Axolotlöken'),
+        tropical_fish=True, creatures=[spawn('axolotl_turtle', 5, 2, 5)]))
+    # The meadow: flat pink ground, flowers everywhere and a rare lone tree, with axolotl horses and cows.
+    write(f'{W}/feature/axolotl_meadow_flowers.json', {'type': 'minecraft:simple_block', 'to_place': {
+        'type': 'minecraft:weighted', 'entries': [
+            {'weight': w, 'data': f'minecraft:{flower}'} for flower, w in MEADOW_FLOWERS]}})
+    write(f'{W}/placed_feature/axolotl_meadow_flowers.json', {'feature': f'{NS}:axolotl_meadow_flowers', 'placement': [
+        {'type': 'minecraft:in_square'}, {'type': 'minecraft:heightmap', 'heightmap': 'MOTION_BLOCKING'}, {'type': 'minecraft:biome'},
+        {'type': 'minecraft:count', 'count': 128},
+        {'type': 'minecraft:offset', 'x': int_trapezoid(-6, 6), 'y': int_trapezoid(-2, 2), 'z': int_trapezoid(-6, 6)},
+        {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:matching_block_tag', 'tag': 'minecraft:air'}}]})
+    meadow_tree = {'feature': f'{NS}:axolotl_tree', 'placement': [
+        {'type': 'minecraft:rarity_filter', 'chance': 6}, *tree_placement('axolotl_tree', 1, f'{NS}:{MEADOW_GROUND}_axolotl_head_block')['placement'][1:]]}
+    write(f'{W}/placed_feature/axolotl_meadow_trees.json', meadow_tree)
+    write(f'{W}/biome/axolotl_meadow.json', dimension_biome(
+        [[], [f'{NS}:axolotl_pond'], [], [], [], [], ores, [], ['minecraft:spring_water'],
+         [f'{NS}:axolotl_meadow_trees', f'{NS}:axolotl_meadow_flowers'] + buildings + schools, []],
+        creatures=[spawn('axolotl_horse', 10, 2, 6), spawn('axolotl_cow', 4, 2, 4)]))
+    # Flowers grow on the dimension's ground: every head block supports vegetation.
+    write(f'{R}/data/minecraft/tags/block/supports_vegetation.json', {'replace': False, 'values': [
+        f'{NS}:{v}_axolotl_head_block' for v in ('lucy', 'wild', 'gold', 'cyan', 'blue')]})
+    for name, en_name, sv_name in (('axolotl_meadow', 'Axolotl Meadow', 'Axolotläng'),
+                                   ('axolotl_desert', 'Axolotl Desert', 'Axolotlöken'),
                                    ('axolotl_mountains', 'Axolotl Mountains', 'Axolotlberg'),
                                    ('axolotl_ocean', 'Axolotl Ocean', 'Axolotlhav')):
         en[f'biome.{NS}.{name}'] = en_name
@@ -1170,6 +1210,42 @@ def axolotl_dimension(en, sv):
     axolotl_dimension_life(W)
     en[f'entity.{NS}.axolotl_dragon'] = 'Axolotl Dragon'
     sv[f'entity.{NS}.axolotl_dragon'] = 'Axolotldrake'
+
+
+# The axolotl mobs: (entity, English, Swedish, vanilla mob whose loot it drops).
+MOBS = [('axolotl_cow', 'Axolotl Cow', 'Axolotlko', 'cow'),
+        ('axolotl_horse', 'Axolotl Horse', 'Axolotlhäst', 'horse'),
+        ('axolotl_sheep', 'Axolotl Sheep', 'Axolotlfår', 'sheep'),
+        ('axolotl_turtle', 'Axolotl Turtle', 'Axolotlsköldpadda', 'turtle'),
+        ('enderlotl', 'Enderlotl', 'Enderlotl', 'enderman'),
+        ('axolotl_villager', 'Axolotl Villager', 'Axolotlbybo', None)]
+
+
+def axolotl_mobs(en, sv):
+    """The Axolotl Dimension's mobs drop what the vanilla mobs do (the loot tables are read from the vanilla jar),
+    except that enderlotls drop axolotl pearls instead of ender pearls. The axolotl pearl is thrown like an
+    ender pearl (texture from tools/MakePearlTexture.java)."""
+    import zipfile
+    jar = os.path.expanduser('~/.gradle/caches/fabric-loom/26.3/minecraft-common.jar')
+    with zipfile.ZipFile(jar) as z:
+        for name, en_name, sv_name, vanilla in MOBS:
+            en[f'entity.{NS}.{name}'] = en_name
+            sv[f'entity.{NS}.{name}'] = sv_name
+            if vanilla is None:
+                continue
+            table = json.loads(z.read(f'data/minecraft/loot_table/entities/{vanilla}.json'))
+            table['random_sequence'] = f'{NS}:entities/{name}'
+            text = json.dumps(table).replace('"minecraft:ender_pearl"', f'"{NS}:axolotl_pearl"')
+            write(f'{D}/loot_table/entities/{name}.json', json.loads(text))
+    write(f'{A}/items/axolotl_pearl.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/axolotl_pearl'}})
+    write(f'{A}/models/item/axolotl_pearl.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/axolotl_pearl'}})
+    en[f'item.{NS}.axolotl_pearl'] = 'Axolotl Pearl'
+    sv[f'item.{NS}.axolotl_pearl'] = 'Axolotlpärla'
+
+
+# The meadow's flowers, mostly pink, and how common each is.
+MEADOW_FLOWERS = [('pink_tulip', 6), ('allium', 5), ('azure_bluet', 3), ('oxeye_daisy', 3), ('cornflower', 2),
+                  ('dandelion', 2), ('poppy', 1), ('short_grass', 8)]
 
 
 # The strange buildings (features in AxolotlDimensionFeatures) and how rare each is, in chunks.

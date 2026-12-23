@@ -76,7 +76,7 @@
             ],
             "erosion": [
               -0.375,
-              1.2
+              0.3
             ],
             "weirdness": [
               -1.2,
@@ -103,7 +103,7 @@
             ],
             "erosion": [
               -0.375,
-              1.2
+              0.3
             ],
             "weirdness": [
               -1.2,
@@ -130,7 +130,7 @@
             ],
             "erosion": [
               -0.375,
-              1.2
+              0.3
             ],
             "weirdness": [
               -1.2,
@@ -157,7 +157,7 @@
             ],
             "erosion": [
               -0.375,
-              1.2
+              0.3
             ],
             "weirdness": [
               -1.2,
@@ -184,6 +184,33 @@
             ],
             "erosion": [
               -0.375,
+              0.3
+            ],
+            "weirdness": [
+              -1.2,
+              1.2
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "decorative_axolotl_blocks:axolotl_meadow",
+          "parameters": {
+            "temperature": [
+              -1.2,
+              1.2
+            ],
+            "humidity": [
+              -1.2,
+              1.2
+            ],
+            "continentalness": [
+              -0.19,
+              1.2
+            ],
+            "erosion": [
+              0.3,
               1.2
             ],
             "weirdness": [

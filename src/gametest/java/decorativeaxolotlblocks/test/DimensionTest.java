@@ -176,6 +176,13 @@ public class DimensionTest extends AxolotlTestBase {
 				+ " " + (built.getZ() - 12.5) + " -45 20");
 			context.waitTicks(40);
 			context.takeScreenshot(TestScreenshotOptions.of(buildings[b] + "_back").withSize(1920, 1080));
+			// Axolotl villagers live there, with a job site block.
+			int villagers = server.computeOnServer(s -> s.getLevel(AxolotlDimension.LEVEL).getEntities(decorativeaxolotlblocks.mobs.AxolotlMobs.VILLAGER,
+				new net.minecraft.world.phys.AABB(built).inflate(24), e -> true).size());
+			System.out.println("[DimensionTest] Axolotl villagers at the " + buildings[b] + ": " + villagers);
+			if (villagers == 0) {
+				throw new AssertionError("Axolotl villagers should live at the " + buildings[b]);
+			}
 		}
 
 		// Buildings that came with the world: chests of the mod's things, and axolotls about.

@@ -3,13 +3,16 @@
 ## Checklist for new blocks, entities and models
 
 - **Z-fighting on flat parts.** The vanilla axolotl model has flat, zero-thickness boxes (the tail,
-  the fin along the back, the gills and the legs). Each has a face on both sides in the same plane,
-  with a different texture on each. Drawn without back-face culling, both sides render and flicker.
-  Vanilla draws axolotls with `RenderTypes.entityCutout`, which does not cull. Draw axolotl models
-  (and any model of our own with flat boxes) with a culling render type such as
-  `RenderTypes.entityCutoutCull`, as `StuffedAxolotlModels.renderType` does.
-- Look for it in the screenshots of the new block's test group: take a close-up from the side, where
-  the tail and fins are seen at an angle, and zoom in on them.
+  the fin along the back, the gills and the legs), each with a face on both sides in the same plane.
+  Measured on the 26.3 textures: only the **legs** have a picture on both faces, so only they flicker
+  when drawn without back-face culling (vanilla draws axolotls with `RenderTypes.entityCutout`, which
+  does not cull). The gills, the tail and the back fin have a picture on one face and are clear on the
+  other, so with culling (`RenderTypes.entityCutoutCull`, as `StuffedAxolotlModels.renderType` does)
+  they vanish when seen from the clear side, e.g. the gills from behind. `client/mob/AxolotlPartLayer`
+  culls the head box but draws the gills and the tail fin without culling.
+- Look for it in the screenshots of the new block's test group: take close-ups from the side and from
+  behind, where the tail and fins are seen at an angle, and zoom in on them (flickering, or parts
+  missing from one side).
 - **Solid blocks need `minecraft:blocks_motion`.** In 26.3 a block counts as solid ground in
   heightmaps (worldgen, rain, portal placement), for suffocation and for fluid flow only through that
   tag. `motion_blocking_tag()` in `tools/generate_resources.py` adds every block with a blockstate

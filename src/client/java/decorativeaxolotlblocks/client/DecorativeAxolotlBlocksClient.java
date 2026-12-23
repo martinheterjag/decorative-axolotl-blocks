@@ -25,6 +25,9 @@ import decorativeaxolotlblocks.client.pot.PottedAxolotlRenderer;
 import decorativeaxolotlblocks.client.pot.PottedAxolotlSpecialRenderer;
 import decorativeaxolotlblocks.pots.AxolotlPots;
 import decorativeaxolotlblocks.chests.AxolotlChests;
+import decorativeaxolotlblocks.client.mob.AxolotlMobRenderers;
+import decorativeaxolotlblocks.client.mob.MobTextures;
+import decorativeaxolotlblocks.mobs.AxolotlMobs;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import decorativeaxolotlblocks.client.clothing.ClothingModels;
 import decorativeaxolotlblocks.client.cushion.AxolotlCushionModel;
@@ -68,6 +71,12 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 		BlockEntityRenderers.register(AxolotlPots.BLOCK_ENTITY, PottedAxolotlRenderer::new);
 		registerVehicles();
 		registerClothing();
+		EntityRendererRegistry.register(AxolotlMobs.COW, AxolotlMobRenderers.Cow::new);
+		EntityRendererRegistry.register(AxolotlMobs.HORSE, AxolotlMobRenderers.Horse::new);
+		EntityRendererRegistry.register(AxolotlMobs.SHEEP, AxolotlMobRenderers.Sheep::new);
+		EntityRendererRegistry.register(AxolotlMobs.TURTLE, AxolotlMobRenderers.Turtle::new);
+		EntityRendererRegistry.register(AxolotlMobs.ENDERLOTL, AxolotlMobRenderers.Enderlotl::new);
+		EntityRendererRegistry.register(AxolotlMobs.VILLAGER, AxolotlMobRenderers.Villager::new);
 		AxolotlBedColors.register();
 		ModelLayerLocation chestLayer = new ModelLayerLocation(DecorativeAxolotlBlocks.id("axolotl_chest_lid"), "main");
 		ModelLayerRegistry.registerModelLayer(chestLayer, AxolotlChestLidModel::createLayer);
@@ -86,6 +95,12 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 			}
 			for (String block : blocks) {
 				client.getTextureManager().registerAndLoad(AxolotlStatueTexture.id(block), new AxolotlStatueTexture(block));
+			}
+			for (MobTextures texture : MobTextures.values()) {
+				registerTexture(client, texture.id(false), r -> texture.paint(r, false));
+				if (texture.hasBaby()) {
+					registerTexture(client, texture.id(true), r -> texture.paint(r, true));
+				}
 			}
 			for (Axolotl.Variant variant : Axolotl.Variant.values()) {
 				registerTexture(client, ClothingTextures.armorTexture("humanoid", variant), r -> ClothingTextures.sweater(r, variant));

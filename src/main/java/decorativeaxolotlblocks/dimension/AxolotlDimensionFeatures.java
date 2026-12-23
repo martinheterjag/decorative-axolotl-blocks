@@ -11,6 +11,9 @@ import decorativeaxolotlblocks.cacti.AxocactusBlock;
 import decorativeaxolotlblocks.block.AxolotlHeadBlock;
 import decorativeaxolotlblocks.chests.AxolotlChestBlock;
 import decorativeaxolotlblocks.chests.AxolotlChests;
+import net.minecraft.world.level.block.Block;
+import decorativeaxolotlblocks.mobs.AxolotlVillager;
+import decorativeaxolotlblocks.mobs.AxolotlMobs;
 import decorativeaxolotlblocks.heads.AxolotlHeadBlocks;
 import decorativeaxolotlblocks.lanterns.AxolotlLanternBlock;
 import decorativeaxolotlblocks.lanterns.AxolotlLanterns;
@@ -113,6 +116,11 @@ public final class AxolotlDimensionFeatures {
 	 * Places blocks relative to a building's origin and front. Local x runs to the right, y up and z
 	 * toward the front, so the same plan can face any way.
 	 */
+	/** The job site blocks a building can have. */
+	static final Block[] WORKSTATIONS = {Blocks.LECTERN, Blocks.COMPOSTER, Blocks.BARREL, Blocks.BLAST_FURNACE, Blocks.SMOKER,
+		Blocks.CARTOGRAPHY_TABLE, Blocks.FLETCHING_TABLE, Blocks.SMITHING_TABLE, Blocks.STONECUTTER, Blocks.LOOM, Blocks.BREWING_STAND,
+		Blocks.CAULDRON, Blocks.GRINDSTONE};
+
 	static final class Plan {
 		final WorldGenLevel level;
 		final BlockPos origin;
@@ -209,6 +217,29 @@ public final class AxolotlDimensionFeatures {
 				.setValue(BlockStateProperties.HORIZONTAL_FACING, front.getOpposite());
 			set(x, y, z, bed.setValue(BlockStateProperties.BED_PART, BedPart.HEAD));
 			set(x, y, z + 1, bed.setValue(BlockStateProperties.BED_PART, BedPart.FOOT));
+		}
+
+		/** A random job site block, so the axolotl villagers living here can take a job. */
+		void workstation(int x, int y, int z, RandomSource random) {
+			Block block = WORKSTATIONS[random.nextInt(WORKSTATIONS.length)];
+			BlockState state = block.defaultBlockState();
+			if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+				state = state.setValue(BlockStateProperties.HORIZONTAL_FACING, front);
+			}
+			set(x, y, z, state);
+		}
+
+		/** An axolotl villager, with no job yet: it takes the job of a free job site block nearby. */
+		void villager(int x, int y, int z, RandomSource random) {
+			BlockPos pos = at(x, y, z);
+			AxolotlVillager villager = AxolotlMobs.VILLAGER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
+			if (villager == null) {
+				return;
+			}
+			villager.setPersistenceRequired();
+			villager.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+			villager.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
+			level.addFreshEntityWithPassengers(villager);
 		}
 
 		void ladder(int x, int y, int z, Direction facing) {
@@ -324,6 +355,10 @@ public final class AxolotlDimensionFeatures {
 			plan.lantern(0, TOP - 1, 0, true, random);
 			plan.lantern(-R + 1, 0, R - 1, false, random);
 			plan.lantern(R - 1, 0, R - 1, false, random);
+			// Two axolotl villagers, one for each bed, and a job site for one of them.
+			plan.workstation(-R + 1, 0, 0, random);
+			plan.villager(-1, 0, 0, random);
+			plan.villager(1, 0, -1, random);
 			return true;
 		}
 	}
@@ -412,6 +447,8 @@ public final class AxolotlDimensionFeatures {
 			plan.lantern(R - 1, floor + 1, -R + 1, false, random);
 			plan.lantern(0, roomTop, 2, true, random);
 			plan.lantern(0, STEM + 1, 2, false, random);
+			plan.workstation(R - 1, floor + 1, 0, random);
+			plan.villager(1, floor + 1, 0, random);
 			return true;
 		}
 	}
@@ -485,6 +522,9 @@ public final class AxolotlDimensionFeatures {
 			for (int i = 0; i < 4 + random.nextInt(3); i++) {
 				spawnAxolotl(level, random, plan.at(random.nextInt(7) - 3, 2 + random.nextInt(3), random.nextInt(7) - 3));
 			}
+			// An axolotl villager keeps the aquarium, with a job site by the front.
+			plan.workstation(3, 0, R + 1, random);
+			plan.villager(-2, 0, R + 1, random);
 			return true;
 		}
 	}

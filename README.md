@@ -16,8 +16,9 @@ clothing.
 - Store things in axolotl chests, as big as a double chest: sneak and empty a bucket of axolotl on a chest.
 - Light up with axolotl lanterns, glowing axolotls sitting up: empty a bucket of axolotl on a lantern.
 - Decorate with potted axolotls: empty a bucket of axolotl on an empty flower pot.
-- Travel to the Axolotl Dimension through a portal of axolotl head blocks: forests, a desert of axocacti,
-  mountains and an ocean of palm islands. Meet the Axolotl Dragon there.
+- Travel to the Axolotl Dimension through a portal of axolotl head blocks: forests, a pink meadow, a
+  desert of axocacti, mountains and an ocean of palm islands. Meet the Axolotl Dragon there, and
+  axolotl villagers, enderlotls and axolotl cows, horses, sheep and turtles.
 - Build with axolotl chiseled stone, the Axolotl Dimension's stone.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
@@ -222,7 +223,7 @@ Dimension**, and you get the empty bucket back.
 ![A river in the Axolotl Dimension](docs/axolotl_dimension.png)
 
 - Land like the overworld's, with a few seas, made of axolotl head blocks over axolotl chiseled
-  stone and, deep down, deepslate. Seven biomes (see below), each with its own colours.
+  stone and, deep down, deepslate. Eight biomes (see below), each with its own colours.
 - Rivers and lakes run through the valleys, over a bed of head blocks in each biome's colour.
 - Three times as much ore as in the overworld: coal, copper, iron, gold, redstone, lapis and
   diamond.
@@ -239,6 +240,8 @@ Dimension**, and you get the empty bucket back.
   brown trunks, golden crowns, blue river beds), the **Cyan Axolotl Forest** (cyan, blue, pink,
   golden), the **Blue Axolotl Forest** (blue, golden, cyan, pink) and the **Brown Axolotl Forest**
   (brown, pink, blue, cyan).
+- The **Axolotl Meadow**, where the land is flattest: pink ground covered in flowers, mostly pink
+  tulips and alliums, with a rare lone tree. Axolotl horses and axolotl cows graze there.
 - The **Axolotl Desert**: golden head blocks for sand, a thick layer of axolotl chiseled sandstone
   under it, and axocacti.
 - The **Axolotl Mountains**, inland where the land rises highest: brown ground with pointed trees
@@ -246,6 +249,7 @@ Dimension**, and you get the empty bucket back.
 - The **Axolotl Ocean**: a golden sandy floor, tropical fish, and tropical islands of golden head
   blocks with axolotl palms, their leaning brown trunks crowned by drooping pink fronds.
 
+![The Axolotl Meadow](docs/axolotl_meadow.png)
 ![The Axolotl Desert](docs/axolotl_desert.png)
 ![The Axolotl Mountains](docs/axolotl_mountains.png)
 ![A tropical island in the Axolotl Ocean](docs/axolotl_ocean_island.png)
@@ -285,10 +289,46 @@ Axolotl Desert. Mined with a pickaxe, it drops itself.
   - a giant axolotl head, with the mouth for a door;
   - a tower standing on its tip, with a ladder up the stem to a room with axolotl windows;
   - an aquarium full of axolotls, with the chest on the bottom.
+- Axolotl villagers live at the buildings (see below), each building with a job site block.
 
 ![A giant axolotl head house, with an upside-down tower behind it](docs/axolotl_head_house.png)
 
 ![An aquarium of axolotls](docs/axolotl_aquarium.png)
+
+### Axolotl mobs
+
+The Axolotl Dimension has its own kinds of vanilla mobs, with axolotl heads (gills and all) in place
+of their own:
+
+![Axolotl mobs: an enderlotl, an axolotl villager, an axolotl turtle, axolotl sheep, an axolotl cow and an axolotl horse](docs/axolotl_mobs.png)
+
+- **Axolotl villagers**: villagers with an axolotl's head, in any axolotl colour, and an axolotl's
+  tail fin. They live at the strange buildings, take the job of the job site block there and trade
+  like villagers, and they breed, gossip and trade with each other (and with villagers) as villagers do.
+- **Enderlotls**: pink endermen with pink axolotl heads, only in the Axolotl Dimension and the only
+  thing there that is hostile. They behave like endermen (look at one and it comes for you; they
+  teleport and carry blocks) and drop **axolotl pearls** instead of ender pearls.
+- **Axolotl cows**: yellow cows with golden axolotl heads, in the forests and the meadow. Milk them
+  and breed them like cows.
+- **Axolotl horses**: cyan horses with cyan axolotl heads, on the meadow. Tame, saddle, armour, ride
+  and breed them like horses.
+- **Axolotl sheep**: sheep with blue axolotl heads, in the mountains, with wool of any of the 16
+  colours, each as likely. Shear, dye and breed them like sheep.
+- **Axolotl turtles**: brown turtles with brown axolotl heads, on the tropical islands of the
+  Axolotl Ocean.
+
+![Axolotl sheep with wool of different colours](docs/axolotl_sheep.png)
+
+Their bodies are the vanilla mobs', recoloured in the game from the vanilla textures (so they follow
+resource packs); the heads are the vanilla axolotl's. They drop what the vanilla mobs drop. Their
+entity ids, for `/summon`, are `decorative_axolotl_blocks:axolotl_villager`, `enderlotl`,
+`axolotl_cow`, `axolotl_horse`, `axolotl_sheep` and `axolotl_turtle`. Their young are of their own
+kind, except that axolotl turtles' eggs hatch vanilla turtles.
+
+### Axolotl pearl
+
+A pink pearl with little gills, dropped by enderlotls. Throw it like an ender pearl to teleport to
+where it lands.
 
 ### The Axolotl Dragon
 
@@ -332,6 +372,7 @@ writes them into the mod with the continents moved inland.
 | Axolotl chiseled stone | `decorative_axolotl_blocks:axolotl_chiseled_stone` |
 | Axolotl chiseled sandstone | `decorative_axolotl_blocks:axolotl_chiseled_sandstone` |
 | Axocactus | `decorative_axolotl_blocks:axocactus` |
+| Axolotl pearl (item) | `decorative_axolotl_blocks:axolotl_pearl` |
 | Axolotl portal (not obtainable) | `decorative_axolotl_blocks:axolotl_portal` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
 
@@ -391,8 +432,9 @@ world of its own:
 | `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
 | `lanterns` | Empties buckets on a standing lantern and a hanging soul lantern, checks the light, shows all of them by day and night |
 | `pots` | Empties buckets on flower pots, takes a baby out again with an empty bucket, and shows all of them |
-| `dimension` | Lights a portal frame of mixed head blocks with a bucket, travels to the Axolotl Dimension and back, checks the chiseled stone recipes, trees, stone, ores and a river bed, builds each strange building, checks the building chests' loot and the axolotls, and takes pictures |
-| `biomes` | Turns a cactus into an axocactus and checks it hurts, checks the chiseled sandstone recipes and how much each biome covers, finds each biome and checks its ground, trees, sandstone, cacti, mountains and palm islands, and takes pictures |
+| `dimension` | Lights a portal frame of mixed head blocks with a bucket, travels to the Axolotl Dimension and back, checks the chiseled stone recipes, trees, stone, ores and a river bed, builds each strange building, checks the building chests' loot, the axolotls and the axolotl villagers, and takes pictures |
+| `biomes` | Turns a cactus into an axocactus and checks it hurts, checks the chiseled sandstone recipes and how much each biome covers, finds each biome and checks its ground, trees, sandstone, cacti, mountains, meadow flowers and palm islands and its axolotl animals, and takes pictures |
+| `mobs` | Shows every axolotl mob and the sheep in all 16 colours, gives an axolotl villager a job, checks that enderlotls drop axolotl pearls, and throws one |
 | `dragon` | Waits for an Axolotl Dragon in the Axolotl Dimension, checks that it breaks no blocks and hurts nobody while calm, angers it and checks that it attacks, kills it and checks for the statue, and takes pictures |
 | `showcase` | Not a check: builds the axolotl house at the top of this README and takes its picture |
 | `icon` | Not a check: takes the picture the mod's icon is made from, with `java tools/MakeIcon.java <picture> src/main/resources/assets/decorative_axolotl_blocks/icon.png 256` |

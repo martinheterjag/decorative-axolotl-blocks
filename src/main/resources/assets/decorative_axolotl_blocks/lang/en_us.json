@@ -292,8 +292,16 @@
   "biome.decorative_axolotl_blocks.axolotl_cyan_forest": "Cyan Axolotl Forest",
   "biome.decorative_axolotl_blocks.axolotl_blue_forest": "Blue Axolotl Forest",
   "biome.decorative_axolotl_blocks.axolotl_brown_forest": "Brown Axolotl Forest",
+  "biome.decorative_axolotl_blocks.axolotl_meadow": "Axolotl Meadow",
   "biome.decorative_axolotl_blocks.axolotl_desert": "Axolotl Desert",
   "biome.decorative_axolotl_blocks.axolotl_mountains": "Axolotl Mountains",
   "biome.decorative_axolotl_blocks.axolotl_ocean": "Axolotl Ocean",
-  "entity.decorative_axolotl_blocks.axolotl_dragon": "Axolotl Dragon"
+  "entity.decorative_axolotl_blocks.axolotl_dragon": "Axolotl Dragon",
+  "entity.decorative_axolotl_blocks.axolotl_cow": "Axolotl Cow",
+  "entity.decorative_axolotl_blocks.axolotl_horse": "Axolotl Horse",
+  "entity.decorative_axolotl_blocks.axolotl_sheep": "Axolotl Sheep",
+  "entity.decorative_axolotl_blocks.axolotl_turtle": "Axolotl Turtle",
+  "entity.decorative_axolotl_blocks.enderlotl": "Enderlotl",
+  "entity.decorative_axolotl_blocks.axolotl_villager": "Axolotl Villager",
+  "item.decorative_axolotl_blocks.axolotl_pearl": "Axolotl Pearl"
 }

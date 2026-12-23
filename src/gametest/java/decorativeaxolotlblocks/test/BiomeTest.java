@@ -12,6 +12,7 @@ import decorativeaxolotlblocks.dimension.AxolotlDimension;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import decorativeaxolotlblocks.mobs.AxolotlMobs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -43,13 +44,15 @@ public class BiomeTest extends AxolotlTestBase {
 
 	@Override
 	protected void run(final ClientGameTestContext context, final TestServerContext server) {
+		// Test worlds have mob spawning off; the biomes' animals spawn as their chunks generate.
+		server.runCommand("gamerule spawn_mobs true");
 		axocactus(context, server);
 		chiseledSandstoneRecipes(server);
 
 		Map<String, Integer> share = server.computeOnServer(s -> biomeShare(dimension(s)));
 		System.out.println("[BiomeTest] Share of the dimension per biome, in %: " + share);
 		for (String biome : new String[] {"axolotl_forest", "axolotl_cyan_forest", "axolotl_blue_forest", "axolotl_brown_forest",
-				"axolotl_desert", "axolotl_mountains", "axolotl_ocean"}) {
+				"axolotl_desert", "axolotl_mountains", "axolotl_ocean", "axolotl_meadow"}) {
 			if (share.getOrDefault(biome, 0) == 0) {
 				throw new AssertionError("There should be some " + biome + ": " + share);
 			}
@@ -98,12 +101,37 @@ public class BiomeTest extends AxolotlTestBase {
 			throw new AssertionError("The mountains should be high, but the highest ground is at " + highest);
 		}
 
+		int sheep = server.computeOnServer(s -> mobs(dimension(s), mountains, 96, AxolotlMobs.SHEEP));
+		System.out.println("[BiomeTest] Axolotl sheep near the mountains: " + sheep);
+		if (sheep == 0) {
+			throw new AssertionError("Axolotl sheep should live in the mountains");
+		}
+
+		BlockPos meadow = visit(context, server, "axolotl_meadow");
+		Map<String, Integer> meadowSurface = server.computeOnServer(s -> surface(dimension(s), meadow, 24));
+		System.out.println("[BiomeTest] axolotl_meadow surface: " + meadowSurface);
+		if (!"lucy_axolotl_head_block[south]".equals(mostCommon(meadowSurface))) {
+			throw new AssertionError("The meadow's ground should be pink head blocks: " + meadowSurface);
+		}
+		int flowers = server.computeOnServer(s -> count(dimension(s), meadow, 24, "pink_tulip") + count(dimension(s), meadow, 24, "allium"));
+		int horses = server.computeOnServer(s -> mobs(dimension(s), meadow, 96, AxolotlMobs.HORSE));
+		int cows = server.computeOnServer(s -> mobs(dimension(s), meadow, 96, AxolotlMobs.COW));
+		System.out.println("[BiomeTest] Meadow: " + flowers + " pink tulips and alliums, " + horses + " axolotl horses, " + cows + " axolotl cows");
+		if (flowers < 20 || horses == 0) {
+			throw new AssertionError("The meadow should have flowers and axolotl horses");
+		}
+		server.runCommand(IN_DIMENSION + "tp @p " + (meadow.getX() + 0.5) + " " + (meadow.getY() + 4) + " " + (meadow.getZ() - 10.5) + " 0 15");
+		context.waitTicks(60);
+		context.takeScreenshot(TestScreenshotOptions.of("axolotl_meadow_close").withSize(1920, 1080));
+
 		BlockPos ocean = visit(context, server, "axolotl_ocean");
 		BlockPos palm = server.computeOnServer(s -> findPalm(dimension(s), ocean, 96));
 		System.out.println("[BiomeTest] Palm near the ocean at " + ocean + ": " + palm);
 		if (palm == null) {
 			throw new AssertionError("There should be islands with axolotl palms in the ocean near " + ocean);
 		}
+		int turtles = server.computeOnServer(s -> mobs(dimension(s), ocean, 128, AxolotlMobs.TURTLE));
+		System.out.println("[BiomeTest] Axolotl turtles near the ocean: " + turtles);
 		server.runCommand(IN_DIMENSION + "tp @p " + (palm.getX() + 14.5) + " " + (palm.getY() + 6) + " " + (palm.getZ() + 14.5) + " 135 15");
 		context.waitTicks(120);
 		context.takeScreenshot(TestScreenshotOptions.of("axolotl_ocean_island").withSize(1920, 1080));
@@ -310,6 +338,10 @@ public class BiomeTest extends AxolotlTestBase {
 			}
 		}
 		return null;
+	}
+
+	private static int mobs(ServerLevel level, BlockPos at, int radius, net.minecraft.world.entity.EntityType<?> type) {
+		return level.getEntities(type, new net.minecraft.world.phys.AABB(at).inflate(radius, 200, radius), e -> true).size();
 	}
 
 	private static int highest(ServerLevel level, BlockPos at, int radius) {
