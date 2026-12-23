@@ -360,7 +360,8 @@ def baby_axolotl_figure(c, z0, k):
         (c + 2 * k, z0 + 7 * k, c + 5 * k, z0 + 8 * k, (20, 13, 23, 14), 0, 9.02),
         (c - 5 * k, z0 + 10 * k, c - 2 * k, z0 + 11 * k, (20, 14, 23, 15), 0, 9.02),
         (c + 2 * k, z0 + 10 * k, c + 5 * k, z0 + 11 * k, (20, 14, 23, 15), 0, 9.02),
-        (c - 1.5 * k, z0 + 12 * k, c + 1.5 * k, z0 + 20 * k, (10, 17, 18, 20), 90, 9.02),     # tail
+        # The tail: as on the grown-up, the end of its texture area next to the body is the right one (u 18).
+        (c - 1.5 * k, z0 + 12 * k, c + 1.5 * k, z0 + 20 * k, (18, 17, 10, 20), 90, 9.02),     # tail
     ]
 
 
