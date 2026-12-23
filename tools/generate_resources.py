@@ -83,6 +83,7 @@ def main():
     axolotl_cushions(en, sv)
     axolotl_chests(en, sv)
     axolotl_lanterns(en, sv)
+    potted_axolotls(en, sv)
     chiseled_stone(en, sv)
     axolotl_dimension(en, sv)
     motion_blocking_tag()
@@ -764,12 +765,33 @@ def axolotl_lanterns(en, sv):
         sv[f'block.{NS}.{name}'] = f'{"Axolotlunge" if baby else "Axolotl"}{"själs" if soul else ""}lykta ({colour_sv})'
 
 
+def potted_axolotls(en, sv):
+    """Potted axolotls: an axolotl sitting up in a flower pot, made with a bucket of axolotl on an empty flower pot.
+    The pot is the vanilla flower pot with moss instead of dirt; the axolotl is drawn by a block entity renderer."""
+    model = f'{NS}:block/potted_axolotl'
+    write(f'{A}/models/block/potted_axolotl.json', {
+        'parent': 'minecraft:block/flower_pot', 'textures': {'dirt': 'minecraft:block/moss_block'}})
+    for variant, colour_en, colour_sv in VARIANTS:
+        for baby in (False, True):
+            name = f'potted_{variant}{"_baby" if baby else ""}_axolotl'
+            write(f'{A}/blockstates/{name}.json', {'variants': {f'facing={d}': {'model': model} for d in DIRECTIONS}})
+            special = {'type': f'{NS}:potted_axolotl', 'variant': variant}
+            if baby:
+                special['baby'] = True
+            write(f'{A}/items/{name}.json', {'model': {'type': 'minecraft:composite', 'models': [
+                {'type': 'minecraft:model', 'model': model},
+                {'type': 'minecraft:special', 'base': model, 'model': special}]}})
+            loot(name)
+            en[f'block.{NS}.{name}'] = f'Potted {colour_en} {"Baby " if baby else ""}Axolotl'
+            sv[f'block.{NS}.{name}'] = f'{"Axolotlunge" if baby else "Axolotl"} i kruka ({colour_sv})'
+
+
 def motion_blocking_tag():
     """In 26.3 a block only counts as solid ground in heightmaps (where trees grow, rain falls, portals
     land), for suffocation and for fluids if it is in minecraft:blocks_motion. Stairs, slabs and beds get
     there through their own tags; the portal is not solid."""
     names = sorted(f[:-5] for f in os.listdir(f'{A}/blockstates'))
-    values = [f'{NS}:{n}' for n in names if not any(k in n for k in ('_stairs', '_slab', '_bed', 'axolotl_portal'))]
+    values = [f'{NS}:{n}' for n in names if not any(k in n for k in ('_stairs', '_slab', '_bed', 'axolotl_portal', 'potted_'))]
     write(f'{R}/data/minecraft/tags/block/blocks_motion_no_leaves.json', {'replace': False, 'values': values})
 
 
@@ -982,6 +1004,7 @@ def axolotl_dimension_life(W):
                 item(f'{NS}:{v}_axolotl_bed', 4), item(f'{NS}:{v}_baby_axolotl_bed', 3),
                 item(f'{NS}:{v}_axolotl_cushion', 4), item(f'{NS}:{v}_axolotl_chest', 3),
                 item(f'{NS}:{v}_axolotl_lantern', 3, 1, 3), item(f'{NS}:{v}_baby_axolotl_lantern', 3, 1, 3),
+                item(f'{NS}:potted_{v}_axolotl', 3), item(f'{NS}:potted_{v}_baby_axolotl', 3),
                 item(f'{NS}:{v}_axolotl_head_block', 4, 4, 16)]
     mod += [item(f'{NS}:{m}_axolotl_statue', w) for m, w in (('copper', 3), ('iron', 2), ('golden', 1))]
     treasure = [item('minecraft:axolotl_bucket', 10), item('minecraft:tropical_fish_bucket', 6),

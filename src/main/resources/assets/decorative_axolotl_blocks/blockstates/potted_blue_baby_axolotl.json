@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "decorative_axolotl_blocks:block/potted_axolotl"
+    },
+    "facing=south": {
+      "model": "decorative_axolotl_blocks:block/potted_axolotl"
+    },
+    "facing=east": {
+      "model": "decorative_axolotl_blocks:block/potted_axolotl"
+    },
+    "facing=west": {
+      "model": "decorative_axolotl_blocks:block/potted_axolotl"
+    }
+  }
+}

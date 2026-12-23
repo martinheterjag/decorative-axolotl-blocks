@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "decorative_axolotl_blocks:block/potted_axolotl"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "decorative_axolotl_blocks:block/potted_axolotl",
+        "model": {
+          "type": "decorative_axolotl_blocks:potted_axolotl",
+          "variant": "lucy"
+        }
+      }
+    ]
+  }
+}

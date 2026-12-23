@@ -35,7 +35,8 @@ public final class AxolotlLanternModels {
 	}
 
 	public static EntityModel<AxolotlRenderState> bake(EntityModelSet models, boolean baby, boolean hanging) {
-		return new SittingAxolotlModel(models.bakeLayer(baby ? ModelLayers.AXOLOTL_BABY : ModelLayers.AXOLOTL), baby, hanging);
+		return new SittingAxolotlModel(models.bakeLayer(baby ? ModelLayers.AXOLOTL_BABY : ModelLayers.AXOLOTL), baby,
+			hanging ? SittingAxolotlModel.Pose.HANGING : SittingAxolotlModel.Pose.SITTING);
 	}
 
 	/** Places the model in the block, sitting on its floor (or 1 pixel up when hanging, like a lantern), looking towards {@code facing}. */

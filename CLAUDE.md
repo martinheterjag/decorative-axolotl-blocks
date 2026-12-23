@@ -13,8 +13,8 @@
 - **Solid blocks need `minecraft:blocks_motion`.** In 26.3 a block counts as solid ground in
   heightmaps (worldgen, rain, portal placement), for suffocation and for fluid flow only through that
   tag. `motion_blocking_tag()` in `tools/generate_resources.py` adds every block with a blockstate
-  except stairs, slabs and beds (which vanilla tags cover) and the portal; add new non-solid blocks to
-  its exclusions.
+  except stairs, slabs and beds (which vanilla tags cover), the portal and potted axolotls; add new
+  non-solid blocks to its exclusions.
 
 ## Tests
 

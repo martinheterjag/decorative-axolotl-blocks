@@ -8,6 +8,7 @@ import decorativeaxolotlblocks.dimension.AxolotlDimension;
 import decorativeaxolotlblocks.dimension.AxolotlDimensionFeatures;
 import decorativeaxolotlblocks.dimension.AxolotlDragons;
 import decorativeaxolotlblocks.lanterns.AxolotlLanterns;
+import decorativeaxolotlblocks.pots.AxolotlPots;
 import decorativeaxolotlblocks.heads.AxolotlHeadBlocks;
 import decorativeaxolotlblocks.vehicle.AxolotlVehicles;
 import decorativeaxolotlblocks.vehicle.VehicleConversion;
@@ -34,6 +35,7 @@ public class DecorativeAxolotlBlocks implements ModInitializer {
 		AxolotlCushions.register();
 		AxolotlChests.register();
 		AxolotlLanterns.register();
+		AxolotlPots.register();
 		AxolotlDimension.register();
 		AxolotlDimensionFeatures.register();
 		AxolotlDragons.register();

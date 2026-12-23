@@ -21,6 +21,9 @@ import decorativeaxolotlblocks.client.lantern.AxolotlLanternModels;
 import decorativeaxolotlblocks.client.lantern.AxolotlLanternRenderer;
 import decorativeaxolotlblocks.client.lantern.AxolotlLanternSpecialRenderer;
 import decorativeaxolotlblocks.lanterns.AxolotlLanterns;
+import decorativeaxolotlblocks.client.pot.PottedAxolotlRenderer;
+import decorativeaxolotlblocks.client.pot.PottedAxolotlSpecialRenderer;
+import decorativeaxolotlblocks.pots.AxolotlPots;
 import decorativeaxolotlblocks.chests.AxolotlChests;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import decorativeaxolotlblocks.client.clothing.ClothingModels;
@@ -61,6 +64,8 @@ public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("axolotl_statue"), AxolotlStatueSpecialRenderer.Unbaked.MAP_CODEC);
 		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("axolotl_lantern"), AxolotlLanternSpecialRenderer.Unbaked.MAP_CODEC);
 		BlockEntityRenderers.register(AxolotlLanterns.BLOCK_ENTITY, AxolotlLanternRenderer::new);
+		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("potted_axolotl"), PottedAxolotlSpecialRenderer.Unbaked.MAP_CODEC);
+		BlockEntityRenderers.register(AxolotlPots.BLOCK_ENTITY, PottedAxolotlRenderer::new);
 		registerVehicles();
 		registerClothing();
 		AxolotlBedColors.register();

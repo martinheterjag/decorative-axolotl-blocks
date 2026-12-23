@@ -15,6 +15,7 @@ clothing.
 - Sit on axolotl cushions: empty a bucket of axolotl on any cushion.
 - Store things in axolotl chests, as big as a double chest: sneak and empty a bucket of axolotl on a chest.
 - Light up with axolotl lanterns, glowing axolotls sitting up: empty a bucket of axolotl on a lantern.
+- Decorate with potted axolotls: empty a bucket of axolotl on an empty flower pot.
 - Travel to the Axolotl Dimension through a portal of axolotl head blocks, and meet the Axolotl Dragon.
 - Build with axolotl chiseled stone, the Axolotl Dimension's stone.
 
@@ -197,6 +198,19 @@ its front legs out to the sides, glowing from inside. You get the empty bucket b
 - The axolotl looks at you when you make or place it.
 - Thin parts (gills, legs, fins and tail) glow more, as if the light shone through them.
 
+## Potted axolotls
+
+Empty a **Bucket of Axolotl** on an empty **Flower Pot** to put the axolotl in it: it sits up in
+the pot, on moss, with its head and gills above the rim and its tail curled up behind its back. You
+get the empty bucket back.
+
+![Potted axolotls](docs/potted_axolotls.png)
+
+- A baby axolotl in the bucket gives a smaller baby axolotl in the pot.
+- The axolotl looks at you when you pot or place it.
+- Use an empty bucket on it to take the axolotl out again; the empty flower pot stays.
+- Broken, it drops itself, axolotl and pot together.
+
 ## The Axolotl Dimension
 
 Build a frame of **axolotl head blocks** like a nether portal frame (at least 4 wide and 5 high,
@@ -231,7 +245,7 @@ drops itself.
 - Axolotls of every colour, blue as common as the rest, swim in the rivers and in ponds with blue
   head block beds. More spawn on blue and cyan head blocks under water.
 - Three kinds of strange building stand in the forest, each with an axolotl chest of things from
-  this mod (clothing, boats, minecarts, beds, cushions, lanterns, head blocks, now and then a
+  this mod (clothing, boats, minecarts, beds, cushions, lanterns, potted axolotls, head blocks, now and then a
   statue) and some treasure:
   - a giant axolotl head, with the mouth for a door;
   - a tower standing on its tip, with a ladder up the stem to a room with axolotl windows;
@@ -279,6 +293,7 @@ writes them into the mod with the continents moved inland.
 | Axolotl cushion (item and entity) | `decorative_axolotl_blocks:<variant>_axolotl_cushion` |
 | Axolotl chest | `decorative_axolotl_blocks:<variant>_axolotl_chest` |
 | Axolotl lantern | `decorative_axolotl_blocks:<variant>[_baby]_axolotl_[soul_]lantern` |
+| Potted axolotl | `decorative_axolotl_blocks:potted_<variant>[_baby]_axolotl` |
 | Axolotl chiseled stone | `decorative_axolotl_blocks:axolotl_chiseled_stone` |
 | Axolotl portal (not obtainable) | `decorative_axolotl_blocks:axolotl_portal` |
 | Axolotl clothing | `decorative_axolotl_blocks:<variant>_axolotl_hood`, `_sweater`, `_pants`, `_slippers` |
@@ -338,6 +353,7 @@ world of its own:
 | `cushions` | Empties a bucket on a cushion and sits on it |
 | `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
 | `lanterns` | Empties buckets on a standing lantern and a hanging soul lantern, checks the light, shows all of them by day and night |
+| `pots` | Empties buckets on flower pots, takes a baby out again with an empty bucket, and shows all of them |
 | `dimension` | Lights a portal frame of mixed head blocks with a bucket, travels to the Axolotl Dimension and back, checks the chiseled stone recipes, trees, stone, ores and a river bed, builds each strange building, checks the building chests' loot and the axolotls, and takes pictures |
 | `dragon` | Waits for an Axolotl Dragon in the Axolotl Dimension, checks that it breaks no blocks and hurts nobody while calm, angers it and checks that it attacks, kills it and checks for the statue, and takes pictures |
 | `showcase` | Not a check: builds the axolotl house at the top of this README and takes its picture |
