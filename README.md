@@ -15,7 +15,7 @@ clothing.
 - Sit on axolotl cushions: empty a bucket of axolotl on any cushion.
 - Store things in axolotl chests, as big as a double chest: sneak and empty a bucket of axolotl on a chest.
 - Light up with axolotl lanterns, glowing axolotls sitting up: empty a bucket of axolotl on a lantern.
-- Travel to the Axolotl Dimension through a portal of axolotl head blocks.
+- Travel to the Axolotl Dimension through a portal of axolotl head blocks, and meet the Axolotl Dragon.
 - Build with axolotl chiseled stone, the Axolotl Dimension's stone.
 
 ![Stuffed axolotls in clear glass](docs/clear_glass.png)
@@ -241,7 +241,25 @@ drops itself.
 
 ![An aquarium of axolotls](docs/axolotl_aquarium.png)
 
-Coming later: a big flying axolotl.
+### The Axolotl Dragon
+
+A big flying axolotl: the ender dragon's body and wings in axolotl pink, with a big axolotl head,
+gills and all, glittering in every colour of the rainbow as it flies. One comes to circle the sky
+wherever players are in the Axolotl Dimension.
+
+![The Axolotl Dragon](docs/axolotl_dragon.png)
+
+- It is peaceful: it flies through the forest without breaking anything and does not hurt anyone.
+- Hit it, and it turns on you: it swoops at you, buffets you with its wings and spits dragon
+  fireballs. With 200 health, like the ender dragon, it fights until it has not been hit for 30
+  seconds or you are gone, and a pink boss bar shows its health while it is angry.
+- Killed, it comes down, bursts into rainbow rays, drops experience and leaves a golden axolotl
+  statue. The next one comes a day later.
+- It leaves when no player is within 256 blocks, unless it is fighting.
+- Its entity id is `decorative_axolotl_blocks:axolotl_dragon`, for `/summon`.
+
+The dragon's texture is made from the ender dragon's by `tools/MakeDragonTexture.java`, which
+recolours it and paints the axolotl head.
 
 The terrain uses the overworld's noise settings and density functions, copied from the game to
 `tools/overworld_noise_settings.json` and `tools/overworld_density_functions/`; the generator
@@ -321,6 +339,7 @@ world of its own:
 | `chests` | Sneaks and empties buckets on a single and a double chest, checks nothing is lost, opens the mouths |
 | `lanterns` | Empties buckets on a standing lantern and a hanging soul lantern, checks the light, shows all of them by day and night |
 | `dimension` | Lights a portal frame of mixed head blocks with a bucket, travels to the Axolotl Dimension and back, checks the chiseled stone recipes, trees, stone, ores and a river bed, builds each strange building, checks the building chests' loot and the axolotls, and takes pictures |
+| `dragon` | Waits for an Axolotl Dragon in the Axolotl Dimension, checks that it breaks no blocks and hurts nobody while calm, angers it and checks that it attacks, kills it and checks for the statue, and takes pictures |
 | `showcase` | Not a check: builds the axolotl house at the top of this README and takes its picture |
 | `icon` | Not a check: takes the picture the mod's icon is made from, with `java tools/MakeIcon.java <picture> src/main/resources/assets/decorative_axolotl_blocks/icon.png 256` |
 

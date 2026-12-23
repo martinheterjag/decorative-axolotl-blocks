@@ -3,6 +3,8 @@ package decorativeaxolotlblocks.client;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+import decorativeaxolotlblocks.client.dragon.AxolotlDragonRenderer;
+import decorativeaxolotlblocks.dimension.AxolotlDragons;
 import decorativeaxolotlblocks.DecorativeAxolotlBlocks;
 import decorativeaxolotlblocks.ModBlocks;
 import decorativeaxolotlblocks.StatueMaterial;
@@ -50,6 +52,9 @@ import net.minecraft.client.renderer.special.SpecialModelRenderers;
 public class DecorativeAxolotlBlocksClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		ModelLayerLocation dragonLayer = new ModelLayerLocation(DecorativeAxolotlBlocks.id("axolotl_dragon"), "main");
+		ModelLayerRegistry.registerModelLayer(dragonLayer, decorativeaxolotlblocks.client.dragon.AxolotlDragonModel::createLayer);
+		EntityRendererRegistry.register(AxolotlDragons.TYPE, context -> new AxolotlDragonRenderer(context, dragonLayer));
 		BlockEntityRenderers.register(ModBlocks.AXOLOTL_GLASS_BLOCK_ENTITY, AxolotlGlassRenderer::new);
 		BlockEntityRenderers.register(ModBlocks.AXOLOTL_STATUE_BLOCK_ENTITY, AxolotlStatueRenderer::new);
 		SpecialModelRenderers.ID_MAPPER.put(DecorativeAxolotlBlocks.id("stuffed_axolotl"), StuffedAxolotlSpecialRenderer.Unbaked.MAP_CODEC);

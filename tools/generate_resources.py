@@ -931,6 +931,8 @@ def axolotl_dimension(en, sv):
         'has_precipitation': True,
         'temperature': 0.8})
     axolotl_dimension_life(W)
+    en[f'entity.{NS}.axolotl_dragon'] = 'Axolotl Dragon'
+    sv[f'entity.{NS}.axolotl_dragon'] = 'Axolotldrake'
     en[f'biome.{NS}.axolotl_forest'] = 'Axolotl Forest'
     sv[f'biome.{NS}.axolotl_forest'] = 'Axolotlskog'
 
